@@ -321,7 +321,7 @@ function mapW(rows){return rows.filter(r=>r.title&&!NO.test(r.visible||"")).sort
 function ap(){if(S.wa)WA=String(S.wa).replace(/\D/g,"");$("fl").href=wl("أهلاً فوش برنت");$("ft").innerHTML=esc(S.addr||ADDR)+"<br>"+(S.ig?`<a href="${esc(S.ig)}" target="_blank" rel="noopener">Instagram</a> `:"")+(S.fb?`<a href="${esc(S.fb)}" target="_blank" rel="noopener">Facebook</a> `:"")+`<a href="#faq">الأسئلة الشائعة</a>`}
 /* ===== fast boot: cache + progressive load ===== */
 const CACHE_KEY="fpd",CACHE_TTL=10*60*1000,t0=Date.now();
-function hideLoader(){const l=$("ld");if(!l||l.classList.contains("off"))return;const d=Math.max(0,350-(Date.now()-t0));setTimeout(()=>{l.classList.add("off");setTimeout(()=>l.remove(),600)},d)}
+function hideLoader(inst){const l=$("ld");if(!l)return;if(inst){l.remove();return}if(l.classList.contains("off"))return;const d=Math.max(0,350-(Date.now()-t0));setTimeout(()=>{l.classList.add("off");setTimeout(()=>l.remove(),600)},d)}
 function readCache(stale){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(c&&c.t&&c.csv&&(stale||Date.now()-c.t<CACHE_TTL))return c}catch(e){}return null}
 function writeCache(o){try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),csv:o}))}catch(e){}}
 function applyData(o){
@@ -333,10 +333,11 @@ function applyData(o){
 async function fetchAll(){const[p,w,s,dz]=await Promise.all([ld(C.PRODUCTS_CSV),ld(C.PORTFOLIO_CSV),ld(C.SETTINGS_CSV),ld(C.DESIGN_CSV).catch(()=>null)]);return{p,w,s,dz}}
 (async()=>{let er=false,shown=false;
  if(C.PRODUCTS_CSV){items=[];all=[]}if(C.PORTFOLIO_CSV)WORKS=[];
- const show=o=>{applyData(o);ap();ah();thm();route();lz();hideLoader();shown=true};
+ const show=(o,inst)=>{applyData(o);ap();ah();thm();route();lz();hideLoader(inst);shown=true};
  const cached=readCache(false);
- if(cached){try{show(cached.csv)}catch(e){shown=false}}
+ if(cached){try{show(cached.csv,true)}catch(e){shown=false}}
  if(!shown){
+  hideLoader();
   try{
    const[pr,st]=await Promise.all([ld(C.PRODUCTS_CSV),ld(C.SETTINGS_CSV).catch(()=>null)]);
    show({p:pr,s:st});
