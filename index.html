@@ -8,6 +8,10 @@
 <meta name="description" content="فوش برنت: طباعة كروت بيزنس، استيكرات وليبلز، طباعة هاند ميد، ومطبوعات مدارس في الإسكندرية. اطلب عرض سعر على واتساب.">
 <meta property="og:title" content="Foush Print | فوش برنت"><meta property="og:description" content="WE PRINT YOUR IDEAS INTO REALITY"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"PrintShop","name":"Foush Print","telephone":"+201003757434","address":{"@type":"PostalAddress","streetAddress":"398 شارع الحرية، شارع أبو قير الرئيسي","addressLocality":"الإسكندرية","addressCountry":"EG"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://docs.google.com">
+<link rel="preconnect" href="https://drive.google.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Inter:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{--f:Cairo;--bg:#faf9fc;--ink:#18151f;--mut:#6b6776;--card:#fff;--line:#e8e5ee;--acc:#6d28d9;--acc2:#ede7fb;--dark:#18151f;--on-dark:#fff;color-scheme:light}
@@ -103,7 +107,7 @@ nav a.on{color:var(--acc)}.bc{font-size:13px;color:var(--mut);padding:18px 0 0}.
 .ci{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
 
 .logo{display:inline-flex;align-items:center;gap:10px}.logo img{display:block}.logo .li{height:38px;width:auto}.logo .lt{height:19px;width:auto}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img{filter:invert(1)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo img,#ld img{filter:invert(1)}}
 .fl svg{width:32px;height:32px;fill:#fff}.tot{font-weight:800;color:var(--acc);font-size:18px;margin:6px 0}
 .an-fade{animation:anF .8s both}@keyframes anF{from{opacity:0;transform:translateY(14px)}}
 .an-slide{animation:anL .8s both}@keyframes anL{from{opacity:0;transform:translateX(-30px)}}
@@ -121,16 +125,34 @@ body.ed .sel{outline:3px solid var(--acc)!important;outline-offset:2px}
 .edc{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;background:var(--card)}.edr{display:flex;gap:6px;margin-bottom:6px;align-items:center}.edr input,.edc>input{flex:1;min-width:0;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px var(--f)}.edc>input{width:100%;margin-bottom:6px}.edr.sub{margin-inline-start:18px}
 .edc.hid,.edr.hid{opacity:.45}
 .p[data-go]{cursor:pointer}
+#ld{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .45s}
+#ld.off{opacity:0;pointer-events:none}
+.ld-in{display:grid;justify-items:center;gap:14px}
+.ld-in img{height:64px;width:auto}.ld-in .ld-t{height:26px}
+.ld-s{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:ldsp .8s linear infinite}
+@keyframes ldsp{to{rotate:360deg}}
+.sk{border-radius:12px;background:linear-gradient(90deg,var(--line) 25%,var(--acc2) 50%,var(--line) 75%);background-size:200% 100%;animation:shm 1.2s linear infinite}
+@keyframes shm{to{background-position:-200% 0}}
+.sk-t{height:52px;max-width:520px;margin-bottom:16px}
+.sk-p{height:20px;max-width:420px;margin-bottom:28px}
+.sk-b{height:46px;width:180px;border-radius:999px}
+.sk-h{height:34px;max-width:280px;margin-bottom:24px}
+.skc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sk-im{aspect-ratio:4/3;border-radius:0}
+.sk-l{height:16px;margin:14px 16px 0}
+.sk-l.s{max-width:60%;margin-bottom:16px}
 </style>
 </head>
 <body>
+<div id="ld"><div class="ld-in"><img src="images/logo-icon.png" alt="Foush Print"><img class="ld-t" src="images/logo-text.png" alt="Foush Print"><div class="ld-s"></div></div></div>
+<script>setTimeout(function(){var l=document.getElementById("ld");if(l)l.classList.add("off")},6000)</script>
 <header><div class="w">
 <a class="logo" href="#home" aria-label="Foush Print"><img class="li" src="images/logo-icon.png" alt="Foush Print"><img class="lt" src="images/logo-text.png" alt="Foush Print"></a>
 <nav id="nav"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#products">المنتجات</a><a href="#portfolio">أعمالنا</a><a href="#about">من نحن</a><a href="#contact">تواصل</a></nav>
 <div style="display:flex;gap:8px"><button class="btn o cart" id="cartBtn">قائمة الطلب<i id="cc">0</i></button></div>
 </div></header>
 <div class="w"><div class="bc" id="bc"></div></div>
-<main id="app"></main>
+<main id="app"><div class="w" style="padding:72px 20px 0"><div class="sk sk-t"></div><div class="sk sk-p"></div><div class="sk sk-b"></div></div><section><div class="w"><div class="sk sk-h"></div><div class="grid"><div class="skc"><div class="sk sk-im"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="skc"><div class="sk sk-im"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="skc"><div class="sk sk-im"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div><div class="skc"><div class="sk sk-im"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div></div></div></div></section></main>
 <footer><div class="w"><div><span class="logo"><img class="li" src="images/logo-icon.png" alt="Foush Print"><img class="lt" src="images/logo-text.png" alt="Foush Print"></span><br>WE PRINT YOUR IDEAS INTO REALITY</div><div id="ft"></div><div>© Foush Print</div></div></footer>
 <a class="fl" id="fl" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <div class="mod" id="mod"><div id="modc"></div></div>
@@ -153,7 +175,13 @@ const sv=()=>{try{localStorage.setItem("fpc",JSON.stringify(cart))}catch(e){}};
 const opts=s=>String(s||"").split(/[,،]/).map(x=>x.trim()).filter(Boolean);
 const pc=i=>i.p&&i.pm!="quote"?(pn(i.p)!=null?fmt(pn(i.p))+" جنيه":esc(i.p)):"اطلب عرض سعر";
 const img=i=>i.img?`style="background-image:url(${esc(i.img)})"`:"";
-const card=i=>`<div class="p" data-go="${i.id}"><div class="im" ${img(i)}>${i.img?"":"FP"}</div><div class="b"><small>${CATS[i.c]?CATS[i.c][0]:esc(i.c)}${i.sc?" · "+esc(i.sc):""}</small><h4>${esc(i.n)}</h4><div class="pr">${pc(i)}</div><small>${esc(i.d)}</small><br><a href="#product-${i.id}">التفاصيل</a> · <a href="#" data-q="${i.id}">نظرة سريعة</a></div></div>`;
+const imgL=i=>i.img?`data-bg="${esc(i.img)}"`:"";
+let _io=null;
+function lz(){const els=[...document.querySelectorAll(".im[data-bg]")];if(!els.length)return;
+ if(!("IntersectionObserver" in window)){els.forEach(el=>{el.style.backgroundImage="url("+el.dataset.bg+")";el.removeAttribute("data-bg")});return}
+ if(!_io)_io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){const el=x.target;el.style.backgroundImage="url("+el.dataset.bg+")";el.removeAttribute("data-bg");_io.unobserve(el)}})},{rootMargin:"200px"});
+ els.forEach(el=>_io.observe(el))}
+const card=i=>`<div class="p" data-go="${i.id}"><div class="im" ${imgL(i)}>${i.img?"":"FP"}</div><div class="b"><small>${CATS[i.c]?CATS[i.c][0]:esc(i.c)}${i.sc?" · "+esc(i.sc):""}</small><h4>${esc(i.n)}</h4><div class="pr">${pc(i)}</div><small>${esc(i.d)}</small><br><a href="#product-${i.id}">التفاصيل</a> · <a href="#" data-q="${i.id}">نظرة سريعة</a></div></div>`;
 const hero=(t,s)=>`<div class="w" style="padding-top:28px"><h2>${t}</h2><p class="sub">${s}</p></div>`;
 const sg=(k,v)=>items.filter(i=>i.c==k&&(!v||i.sc==v)).map(card).join("")||"<p class='sub'>لا توجد منتجات في هذا التصنيف بعد.</p>";
 const V={
@@ -173,11 +201,11 @@ nf(){return hero("الصفحة غير موجودة","")+`<div class="w"><a class
 const NAMES={home:"الرئيسية",about:"من نحن",services:"الخدمات",service:"الخدمات",products:"المنتجات",product:"المنتجات",portfolio:"أعمالنا",contact:"تواصل",faq:"الأسئلة الشائعة"};
 function route(){if(location.hash=="#edit"){history.replaceState(null,"","#home");setTimeout(login,0)}
 const h=location.hash.slice(1)||"home",ix=h.indexOf("-"),r=ix<0?h:h.slice(0,ix),a=ix<0?"":h.slice(ix+1);
- const f=V[r]||V.nf;$("app").innerHTML="<div class='w' style='padding:20px'>جاري التحميل…</div>";$("app").innerHTML=f(a);if(window.desel)desel();if(r!="service"&&r!="product")ds($("app"),"v"+r);if(r=="product")tot();
+ const f=V[r]||V.nf;$("app").innerHTML=f(a);if(window.desel)desel();if(r!="service"&&r!="product")ds($("app"),"v"+r);if(r=="product")tot();
  $("bc").innerHTML=r=="home"?"":`<a href="#home">الرئيسية</a> / ${r=="service"||r=="product"?`<a href="#${r}s">${NAMES[r]}</a> / `:""}${NAMES[r]||""}`;
  document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+(r=="service"?"services":r=="product"?"products":r)));
- scrollTo(0,0);if(r=="products"){ps();pl()}if(r=="portfolio")pf("");}
-function pl(){const q=($("sq").value||"").trim(),c=$("sc").value,sbv=$("ssub").value,s=$("ss").value;let l=items.filter(i=>(!c||i.c==c)&&(!sbv||i.sc==sbv)&&(!q||(i.n+i.d).includes(q)));l.sort((a,b)=>s=="n"?a.n.localeCompare(b.n,"ar"):(b.t||0)-(a.t||0));$("pg").innerHTML=l.map(card).join("")||"<p class='sub'>مفيش نتائج. جرب كلمة تانية.</p>"}
+ scrollTo(0,0);if(r=="products"){ps();pl()}if(r=="portfolio")pf("");lz();}
+function pl(){const q=($("sq").value||"").trim(),c=$("sc").value,sbv=$("ssub").value,s=$("ss").value;let l=items.filter(i=>(!c||i.c==c)&&(!sbv||i.sc==sbv)&&(!q||(i.n+i.d).includes(q)));l.sort((a,b)=>s=="n"?a.n.localeCompare(b.n,"ar"):(b.t||0)-(a.t||0));$("pg").innerHTML=l.map(card).join("")||"<p class='sub'>مفيش نتائج. جرب كلمة تانية.</p>";lz()}
 function ps(){const c=$("sc").value,L=c?CATS[c][2].split("|").filter(Boolean):[...new Set(items.map(i=>i.sc).filter(Boolean))];$("ssub").innerHTML='<option value="">كل التصنيفات الفرعية</option>'+L.map(x=>`<option>${esc(x)}</option>`).join("")}
 function pf(f){$("mg").innerHTML=WORKS.filter(w=>!f||w[1]==f).map((w,i)=>`<div style="height:${150+(i%3)*60}px;background:${w[2]?`url(${esc(w[2])}) center/cover`:["#6d28d9","#18151f","#8b5cf6"][i%3]}" data-w="${esc(w[0])}">${w[0]}</div>`).join("")||"<p class='sub'>الأعمال قريبًا.</p>"}
 function mod(h){$("modc").innerHTML=h+`<br><button class="btn o" data-x="1">إغلاق</button>`;$("mod").classList.add("on")}
@@ -196,7 +224,7 @@ document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
  if(d.f!==undefined){document.querySelectorAll("#pf button").forEach(b=>b.classList.toggle("on",b==t));pf(d.f)}
  if(d.w){const w=WORKS.find(x=>x[0]==d.w)||[d.w,"","",""];mod(`<div class="big" style="${w[2]?`background-image:url(${esc(w[2])})`:"background:var(--acc)"}"></div><h3>${esc(w[0])}</h3><p class="sub">${w[2]?esc(w[3]):"صورة مؤقتة تُستبدل بالعمل الحقيقي."}</p>`)}
  if(d.gi)$("bigi").style.backgroundImage=`url(${d.gi})`;
- if(d.sv!==undefined){document.querySelectorAll("#sch button").forEach(b=>b.classList.toggle("on",b==t));$("sg").innerHTML=sg($("sch").dataset.k,d.sv)}
+ if(d.sv!==undefined){document.querySelectorAll("#sch button").forEach(b=>b.classList.toggle("on",b==t));$("sg").innerHTML=sg($("sch").dataset.k,d.sv);lz()}
  if(t.id=="qgo"){const n=$("qn").value.trim(),p=$("qp").value.replace(/\D/g,""),m=$("qm").value.trim();let er="";if(n.length<2)er="اكتب الاسم";else if(!/^01\d{9}$/.test(p))er="رقم الهاتف لازم يكون 11 رقم يبدأ بـ 01";else if(!m)er="اكتب المنتج المطلوب";$("qe").textContent=er;if(er)return;
   window.open(wl(`طلب عرض سعر\nالاسم: ${n}\nالهاتف: ${p}\nالخدمة: ${CATS[$("qs").value][0]}\nالمنتج: ${m}\nالكمية: ${$("qq").value||"-"}\nالمقاس: ${$("qz").value||"-"}\nالخامة: ${$("qx").value||"-"}\nتفاصيل: ${$("qd").value||"-"}`),"_blank");$("qf").innerHTML=`<div class="ok">تم تجهيز طلبك وفتح واتساب. لو ماظهرش، اضغط الزرار تاني.</div>`}
 });
@@ -286,19 +314,45 @@ function pn(p){p=dg(p).replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/٫/g,".").trim
 function qo(s){return[...new Set(dg(s).split(/[,،|;؛\-–\s]+/).map(Number).filter(n=>n>0))].sort((a,b)=>a-b)}
 function ck(cn){cn=(cn||"عام").trim();let k=Object.keys(CATS).find(x=>x==cn||fz(CATS[x][0],cn)||fz(CATS[x][1],cn)||(CAL[x]&&CAL[x].a.some(a=>fz(a,cn))));if(!k){k=km[cn]||(km[cn]="x"+hs(nz(cn)));CATS[k]=[cn,cn,"","",false]}return k}
 function sb(k,s){s=(s||"").trim();if(!s)return"";const m=CAL[k]&&Object.entries(CAL[k].s).find(([n,o])=>[n,...o.al].some(x=>fz(x,s)));if(m)return m[0];const L=CATS[k][2].split("|").filter(Boolean),f=L.find(x=>fz(x,s));if(f)return f;CATS[k][2]=L.concat(s).join("|");return s}
-function iu(s){s=s.trim();if(!s)return"";const m=s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);if(m)return"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";return/^https?:/.test(s)?s:"images/"+s}
+function iu(s){s=s.trim();if(!s)return"";const m=s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);if(m)return"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w800";return/^https?:/.test(s)?s:"images/"+s}
 const NO=/^(no|لا|false|0|hidden|مخفي)$/i,YES=/^(yes|نعم|1|true|y)$/i;
 function mapP(rows){return rows.filter(r=>r.name&&!NO.test(r.visible||"")).map((r,k)=>{const imgs=(r.image_urls||r.images||"").split(/\s*[|\n;]\s*|\s*,\s+(?=\S)/).map(iu).filter(Boolean),c=ck(r.category);return{id:/^[\w-]+$/.test(r.id||"")?r.id:"p"+k,n:r.name,c,sc:sb(c,r.subcategory),d:r.description||"",p:r.price||"",pm:r.price?"fixed":"quote",s:r.sizes||"",m:r.materials||"",q:r.quantities||"",f:YES.test(r.featured||""),o:+r.order||0,t:k,imgs,img:imgs[0]||""}}).sort((a,b)=>(a.o||999)-(b.o||999)||a.t-b.t)}
 function mapW(rows){return rows.filter(r=>r.title&&!NO.test(r.visible||"")).sort((a,b)=>(YES.test(b.featured||"")?1:0)-(YES.test(a.featured||"")?1:0)).map(r=>[r.title,ck(r.category),iu(r.image||""),r.description||""])}
 function ap(){if(S.wa)WA=String(S.wa).replace(/\D/g,"");$("fl").href=wl("أهلاً فوش برنت");$("ft").innerHTML=esc(S.addr||ADDR)+"<br>"+(S.ig?`<a href="${esc(S.ig)}" target="_blank" rel="noopener">Instagram</a> `:"")+(S.fb?`<a href="${esc(S.fb)}" target="_blank" rel="noopener">Facebook</a> `:"")+`<a href="#faq">الأسئلة الشائعة</a>`}
-(async()=>{let er=false;if(C.PRODUCTS_CSV){items=[];all=[]}if(C.PORTFOLIO_CSV)WORKS=[];
- try{const[p,w,s,dz]=await Promise.all([ld(C.PRODUCTS_CSV),ld(C.PORTFOLIO_CSV),ld(C.SETTINGS_CSV),ld(C.DESIGN_CSV).catch(()=>null)]);
-  if(dz)try{D=JSON.parse(dz.map(r=>r.json||"").join(""))}catch(e){D={}}
-  applyCats();
-  if(s)s.forEach(r=>{const k=KM[(r.key||"").toLowerCase()];if(k&&r.value)S[k]=r.value});
-  if(w){WORKS=mapW(w);rw=WORKS.length>0}
-  if(p){window.__p0=p[0];all=mapP(p);items=all.filter(vis)}}catch(e){er=true}
- ap();ah();thm();route();let m=er?"تعذر تحميل الشيت. تأكد إن الرابط في config.js هو رابط Publish to web بصيغة CSV وإن التاب منشور.":!C.PRODUCTS_CSV?"ملف config.js مفيهوش رابط المنتجات، فده عرض تجريبي.":"";
+/* ===== fast boot: cache + progressive load ===== */
+const CACHE_KEY="fpd",CACHE_TTL=10*60*1000,t0=Date.now();
+function hideLoader(){const l=$("ld");if(!l||l.classList.contains("off"))return;const d=Math.max(0,350-(Date.now()-t0));setTimeout(()=>{l.classList.add("off");setTimeout(()=>l.remove(),600)},d)}
+function readCache(stale){try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(c&&c.t&&c.csv&&(stale||Date.now()-c.t<CACHE_TTL))return c}catch(e){}return null}
+function writeCache(o){try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),csv:o}))}catch(e){}}
+function applyData(o){
+ if(o.dz)try{D=JSON.parse(o.dz.map(r=>r.json||"").join(""))}catch(e){D={}}
+ applyCats();
+ if(o.s)o.s.forEach(r=>{const k=KM[(r.key||"").toLowerCase()];if(k&&r.value)S[k]=r.value});
+ if(o.w){WORKS=mapW(o.w);rw=WORKS.length>0}
+ if(o.p){window.__p0=o.p[0];all=mapP(o.p);items=all.filter(vis)}}
+async function fetchAll(){const[p,w,s,dz]=await Promise.all([ld(C.PRODUCTS_CSV),ld(C.PORTFOLIO_CSV),ld(C.SETTINGS_CSV),ld(C.DESIGN_CSV).catch(()=>null)]);return{p,w,s,dz}}
+(async()=>{let er=false,shown=false;
+ if(C.PRODUCTS_CSV){items=[];all=[]}if(C.PORTFOLIO_CSV)WORKS=[];
+ const show=o=>{applyData(o);ap();ah();thm();route();lz();hideLoader();shown=true};
+ const cached=readCache(false);
+ if(cached){try{show(cached.csv)}catch(e){shown=false}}
+ if(!shown){
+  try{
+   const[pr,st]=await Promise.all([ld(C.PRODUCTS_CSV),ld(C.SETTINGS_CSV).catch(()=>null)]);
+   show({p:pr,s:st});
+   Promise.all([ld(C.PORTFOLIO_CSV).catch(()=>null),ld(C.DESIGN_CSV).catch(()=>null)]).then(([w,dz])=>{
+    const before=JSON.stringify({D,all});
+    applyData({w,dz});writeCache({p:pr,w,s:st,dz});
+    if(JSON.stringify({D,all})!==before){const y=scrollY;ap();ah();thm();route();lz();scrollTo(0,y)}});
+  }catch(e){
+   const stale=readCache(true);
+   if(stale){try{show(stale.csv)}catch(e2){er=true}}else er=true;
+  }
+ }else{
+  fetchAll().then(o=>{const before=JSON.stringify({D,all});applyData(o);writeCache(o);if(JSON.stringify({D,all})!==before){const y=scrollY;ap();ah();thm();route();lz();scrollTo(0,y)}}).catch(()=>{});
+ }
+ if(!shown){ap();ah();thm();route();lz();hideLoader()}
+ let m=er?"تعذر تحميل الشيت. تأكد إن الرابط في config.js هو رابط Publish to web بصيغة CSV وإن التاب منشور.":!C.PRODUCTS_CSV?"ملف config.js مفيهوش رابط المنتجات، فده عرض تجريبي.":"";
  if(!er&&C.PRODUCTS_CSV&&!all.length)m="الشيت اتقرا لكن مفيش منتجات صالحة. الأعمدة اللي لقيتها: "+Object.keys(window.__p0||{}).join(", ")+". لازم يكون فيه عمود name، وعمود visible مايكونش \"لا\".";
  if(m)$("bc").innerHTML='<span style="color:#dc2626">'+m+'</span>'})();
 </script>
