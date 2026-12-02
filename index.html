@@ -290,7 +290,7 @@ header .w{height:60px}
 .bdg2{z-index:3}
 .slides{padding-top:60px}
 .vshow .vslides{padding-top:64px}
-html.novhead,body.novhead{overscroll-behavior-y:none}
+html.novhead,body.novhead{overscroll-behavior-y:none}html.novhead.allow-ptr,body.novhead.show-head{overscroll-behavior-y:auto}
 body.novhead header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;transform:translateY(-110%);transition:transform .35s ease}
 body.novhead.show-head header{transform:translateY(0)}
 body.novhead #bc{display:none}
@@ -435,7 +435,7 @@ nf(){return hero("الصفحة غير موجودة","")+`<div class="w"><a class
 const NAMES={home:"الرئيسية",about:"من نحن",services:"الخدمات",service:"الخدمات",products:"المنتجات",product:"المنتجات",portfolio:"أعمالنا",contact:"تواصل",faq:"الأسئلة الشائعة"};
 function route(){if(location.hash=="#edit"){history.replaceState(null,"","#home");setTimeout(login,0)}
 const h=location.hash.slice(1)||"home",ix=h.indexOf("-"),r=ix<0?h:h.slice(0,ix),a=ix<0?"":h.slice(ix+1);
- const f=V[r]||V.nf;$("app").innerHTML=f(a);var nh=r==="product"&&typeof VARIANTS!=="undefined"&&!!VARIANTS[a];document.body.classList.toggle("novhead",nh);document.documentElement.classList.toggle("novhead",nh);if(nh)document.body.classList.remove("show-head");if(window.desel)desel();if(r!="service"&&r!="product")ds($("app"),"v"+r);if(r=="product"){tot();if(typeof refreshVadd==="function")refreshVadd();}
+ const f=V[r]||V.nf;$("app").innerHTML=f(a);var nh=r==="product"&&typeof VARIANTS!=="undefined"&&!!VARIANTS[a];document.body.classList.toggle("novhead",nh);document.documentElement.classList.toggle("novhead",nh);if(nh){document.body.classList.remove("show-head");document.documentElement.classList.remove("allow-ptr");}if(window.desel)desel();if(r!="service"&&r!="product")ds($("app"),"v"+r);if(r=="product"){tot();if(typeof refreshVadd==="function")refreshVadd();}
  const allS=document.querySelectorAll("#slides .slide");const sc0=allS[Math.floor(allS.length/3)];if(sc0)sc0.scrollIntoView({inline:"center",block:"nearest"});const vs0=document.querySelector("#vslides");if(vs0){const n3v=vs0.children.length/3;const cc=vs0.children[(+vs0.dataset.sel||0)+n3v];if(cc)cc.scrollIntoView({inline:"center",block:"nearest"})}
  let bn=NAMES[r]||"";if(r=="product"){const pi=items.find(x=>x.id==a);if(pi)bn=esc(pi.n)}$("bc").innerHTML=r=="home"?"":`<a href="#home">الرئيسية</a> / ${r=="service"||r=="product"?`<a href="#${r}s">${NAMES[r]}</a> / `:""}${bn}`;
  document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on",x.getAttribute("href")=="#"+(r=="service"?"services":r=="product"?"products":r)));
@@ -853,7 +853,7 @@ async function fetchAll(){const[p,w,s,dz,n]=await Promise.all([ld(C.PRODUCTS_CSV
     }
   });
   /* ===== header reveal on scroll up (v15) ===== */
-  var lastY=0, headBound=false, navT=0, headTimer=0;function showHead(){document.body.classList.add("show-head");clearTimeout(headTimer);headTimer=setTimeout(function(){document.body.classList.remove("show-head");},3000);}function hideHead(){clearTimeout(headTimer);document.body.classList.remove("show-head");}
+  var lastY=0, headBound=false, navT=0, headTimer=0;function showHead(){document.body.classList.add("show-head");document.documentElement.classList.add("allow-ptr");clearTimeout(headTimer);headTimer=setTimeout(hideHead,3000);}function hideHead(){clearTimeout(headTimer);document.body.classList.remove("show-head");document.documentElement.classList.remove("allow-ptr");}
   function bindHeadScroll(){if(headBound)return;headBound=true;window.addEventListener('hashchange',function(){navT=Date.now();});window.addEventListener('scroll',function(){var y=window.scrollY||0;var up=y<lastY;lastY=y;if(Date.now()-navT<500)return;if(document.body.classList.contains('novhead')){if(up)showHead();else hideHead();}else{hideHead();}},{passive:true});var pullY=0;window.addEventListener('touchstart',function(e){pullY=e.touches[0].clientY;},{passive:true});window.addEventListener('touchmove',function(e){if(!document.body.classList.contains('novhead'))return;if((window.scrollY||0)<60&&e.touches[0].clientY-pullY>50)showHead();},{passive:true});}
   bindHeadScroll();
   function boot(){if(document.getElementById('vfanstack'))init();}
