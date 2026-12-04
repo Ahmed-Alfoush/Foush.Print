@@ -395,6 +395,45 @@ html,body{overflow-x:clip}
 /* ===== v43: block image saving (context menu / long-press / drag) ===== */
 img,.im,.big,.pimg,.vimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .spot .vcard{cursor:zoom-in}
+/* ===== v45: glass product cards with cut-outs (products page only) ===== */
+.grid.glass{background:radial-gradient(600px 300px at 20% 0%,rgba(255,255,255,.14),transparent 60%),linear-gradient(165deg,#1c1033,#4c1d95 55%,#7c3aed);border-radius:24px;padding:18px;gap:18px}
+.grid.glass .p{position:relative;background:radial-gradient(140% 90% at 50% 0%,rgba(255,255,255,.20),rgba(255,255,255,0) 55%),radial-gradient(120px 120px at 88% 12%,rgba(255,215,0,.16),rgba(255,215,0,0) 70%),linear-gradient(160deg,rgba(124,58,237,.30),rgba(28,16,51,.45));border:1px solid rgba(255,255,255,.20);border-radius:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.grid.glass .p:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3)}
+.grid.glass .p .im{background-color:transparent;background-size:contain;background-repeat:no-repeat;background-position:top center;margin:10px 28px 56px;border-radius:14px;transform:perspective(500px) rotateX(4deg) rotate(2deg)}
+.grid.glass .p h4{color:#fff}
+.grid.glass .p small{color:rgba(255,255,255,.65)}
+.grid.glass .p .pr{color:var(--gold)}
+.grid.glass .p a{color:var(--gold)}
+.grid.glass .p .b a{font-size:0}
+.grid.glass .p .b a::after{content:"شوف المنتج ←";font-size:13px}
+.grid.glass .p .b{position:relative;z-index:2;text-align:center}
+/* ===== v48: circular frosted-glass disc behind the product ===== */
+.grid.glass .p::before{content:"";position:absolute;top:14px;left:50%;width:76%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.30),rgba(255,255,255,.10) 55%,rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.28);box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.40);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+/* ===== v60: white ring around the circle (slab layer) + no shadow on the back copy ===== */
+/* ===== v59: holed frosted slab fills the WHOLE card (no separate rectangle inside) ===== */
+/* ===== v58: front copy masked to top-rectangle + LOWER half-circle only (whole top of the sheet blur-free) ===== */
+/* ===== v57: holed frosted glass slab + two product copies (blur OUTSIDE the circle, sharp INSIDE) ===== */
+.grid.glass .p::before{content:none;display:none}
+.grid .p.gcard{position:relative;border-radius:28px;padding:28px 20px 26px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(10,0,40,.55),inset 0 1px 0 rgba(255,255,255,.35);text-align:center;overflow:visible}
+.grid .p.gcard:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.4)}
+.grid .p.gcard .stage{--circle:270px;--cy:50%;position:relative;width:300px;height:330px;max-width:100%;margin:0 auto 14px}
+.grid .p.gcard .prod{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform:rotate(-6deg);transition:transform .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 16px rgba(10,0,40,.55));pointer-events:none}
+.grid .p.gcard .prod-back{z-index:1}
+.grid .p.gcard .prod-back{filter:none}
+.grid .p.gcard .glassslab{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:28px;background:rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);-webkit-mask-image:radial-gradient(circle 135px at 50% 193px,transparent 0,transparent 134px,#000 135px);mask-image:radial-gradient(circle 135px at 50% 193px,transparent 0,transparent 134px,#000 135px)}
+.grid .p.gcard .prod-front{z-index:3;clip-path:path("M 0,0 L 300,0 L 300,165 L 285,165 A 135,135 0 0 1 15,165 L 0,165 Z")}
+.grid .p.gcard .ring{position:absolute;left:50%;top:193px;transform:translate(-50%,-50%);width:278px;height:278px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;pointer-events:none;z-index:2}
+.grid .p.gcard:hover .prod{transform:rotate(-6deg) scale(1.05) translateY(-6px)}
+.grid .p.gcard .name{font-size:20px;font-weight:700;line-height:1.5;min-height:3em;display:flex;align-items:center;justify-content:center;color:#fff;position:relative;z-index:4}
+.grid .p.gcard .price{font-size:24px;font-weight:800;color:var(--gold);margin-top:6px;position:relative;z-index:4}.grid .p.gcard .bdg{z-index:4}
+:root[data-theme="light"] .grid .p.gcard .name{color:#1c1033}
+@media(max-width:420px){.grid .p.gcard .stage{--circle:240px;width:260px;height:290px}.grid .p.gcard .prod-front{clip-path:path("M 0,0 L 260,0 L 260,145 L 250,145 A 120,120 0 0 1 10,145 L 0,145 Z")}.grid .p.gcard .glassslab{-webkit-mask-image:radial-gradient(circle 120px at 50% 173px,transparent 0,transparent 119px,#000 120px);mask-image:radial-gradient(circle 120px at 50% 173px,transparent 0,transparent 119px,#000 120px)}.grid .p.gcard .ring{top:173px;width:248px;height:248px}}
+@media(prefers-reduced-motion:reduce){.grid .p.gcard .prod{transition:none}}
+/* ===== v46: light mode — the glass shows what is behind it ===== */
+:root[data-theme="light"] .grid.glass{background:radial-gradient(600px 300px at 20% 0%,rgba(124,58,237,.14),transparent 60%),linear-gradient(165deg,#f6f2ff,#ece5ff 55%,#ddd2ff)}
+:root[data-theme="light"] .grid.glass .p{background:radial-gradient(140% 90% at 50% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),radial-gradient(120px 120px at 88% 12%,rgba(255,215,0,.20),rgba(255,215,0,0) 70%),rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.65);box-shadow:0 18px 40px rgba(76,29,149,.18)}
+:root[data-theme="light"] .grid.glass .p h4{color:#1c1033}
+:root[data-theme="light"] .grid.glass .p small{color:rgba(28,16,51,.62)}
 </style>
 </head>
 <body><div class="ticker" id="ticker" dir="ltr"></div>
@@ -463,7 +502,7 @@ function lz(){const els=[...document.querySelectorAll(".im[data-bg]")];if(!els.l
  if(!("IntersectionObserver" in window)){els.forEach(el=>{el.style.backgroundImage="url("+el.dataset.bg+")";el.removeAttribute("data-bg")});return}
  if(!_io)_io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){const el=x.target;el.style.backgroundImage="url("+el.dataset.bg+")";el.removeAttribute("data-bg");_io.unobserve(el)}})},{rootMargin:"200px"});
  els.forEach(el=>_io.observe(el))}
-const card=i=>`<div class="p" data-go="${i.id}"><div class="im" ${imgL(i)}>${i.f?'<span class="bdg">مميز</span>':""}${i.img?"":"FP"}</div><div class="b"><small>${CATS[i.c]?CATS[i.c][0]:esc(i.c)}${i.sc?" · "+esc(i.sc):""}</small><h4>${esc(i.n)}</h4><div class="pr">${pc(i)}</div><small class="dsc">${esc(i.d)}</small><br><a href="#product-${i.id}">التفاصيل ←</a></div></div>`;
+const card=i=>{const src=esc(i.cut||i.img||"");if(!src)return `<div class="p" data-go="${i.id}"><div class="im">${i.f?'<span class="bdg">مميز</span>':""}FP</div><div class="b"><small>${CATS[i.c]?CATS[i.c][0]:esc(i.c)}${i.sc?" · "+esc(i.sc):""}</small><h4>${esc(i.n)}</h4><div class="pr">${pc(i)}</div><small class="dsc">${esc(i.d)}</small><br><a href="#product-${i.id}">التفاصيل ←</a></div></div>`;return `<div class="p gcard" data-go="${i.id}">${i.f?'<span class="bdg">مميز</span>':""}<div class="stage"><img class="prod prod-back" loading="lazy" src="${src}" alt=""><img class="prod prod-front" loading="lazy" src="${src}" alt="${esc(i.n)}"></div><div class="glassslab"></div><div class="ring"></div><div class="name">${esc(i.n)}</div><div class="price">${pc(i)}</div></div>`};
 const hero=(t,s)=>`<div class="w" style="padding-top:28px"><h2>${t}</h2><p class="sub">${s}</p></div>`;
 const sg=(k,v)=>items.filter(i=>i.c==k&&(!v||i.sc==v)).map(card).join("")||"<p class='sub'>لا توجد منتجات في هذا التصنيف بعد.</p>";
 const V={
@@ -474,7 +513,7 @@ home(){const hv=items.find(x=>x.id===CARD_ID)||items.find(x=>x.img);const mq=["�
 about(){return hero("من نحن","Foush Print مشروع تصميم وطباعة مصري لأصحاب المشاريع والأفراد.")+`<div class="w"><p>بنقدم التصميم والطباعة والتجهيز والقص والتشطيب حسب نوع المنتج والخامة، وبنكمل معاك الطلب على واتساب.</p></div>`},
 services(){return hero("الخدمات","خمس تصنيفات تغطي احتياجك.")+`<div class="w"><div class="svc">${CE().map(([k,c],i)=>`<div data-go-svc="${k}"><em>0${i+1} · ${c[1]}</em><h3>${c[0]}</h3><p>${c[3]}</p><a href="#service-${k}" style="color:var(--acc);font-weight:700;text-decoration:none">التفاصيل ←</a></div>`).join("")}</div><br><a class="btn" href="https://ahmed-alfoush.github.io/foush-print/">اطلب عرض سعر</a></div>`},
 service(k){const c=CATS[k];if(!c||c[4])return V.nf();const L=c[2].split("|").filter(Boolean);return hero(c[0],c[3])+`<div class="w"><div class="chips" id="sch" data-k="${k}"><button class="on" data-sv="">الكل</button>${L.map(x=>`<button data-sv="${esc(x)}">${esc(x)}</button>`).join("")}</div><div class="grid" id="sg">${sg(k,"")}</div><br><a class="btn" href="https://ahmed-alfoush.github.io/foush-print/">اطلب عرض سعر</a></div>`},
-products(){return hero("المنتجات","ابحث وفلتر وقارن.")+`<div class="w"><div class="bar"><input id="sq" placeholder="ابحث عن منتج"><select id="sc"><option value="">كل التصنيفات</option>${CE().map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("")}</select><select id="ssub"><option value="">كل التصنيفات الفرعية</option></select><select id="ss"><option value="t">الأحدث</option><option value="n">الاسم</option><option value="pl">السعر: من الأقل</option><option value="ph">السعر: من الأعلى</option></select></div><div class="grid" id="pg"></div><p class="sub" id="pcn" style="margin:16px 0 0"></p></div>`},
+products(){return hero("المنتجات","ابحث وفلتر وقارن.")+`<div class="w"><div class="bar"><input id="sq" placeholder="ابحث عن منتج"><select id="sc"><option value="">كل التصنيفات</option>${CE().map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("")}</select><select id="ssub"><option value="">كل التصنيفات الفرعية</option></select><select id="ss"><option value="t">الأحدث</option><option value="n">الاسم</option><option value="pl">السعر: من الأقل</option><option value="ph">السعر: من الأعلى</option></select></div><div class="grid glass" id="pg"></div><p class="sub" id="pcn" style="margin:16px 0 0"></p></div>`},
 product(id){const i=items.find(x=>x.id==id);if(!i)return V.nf();gi=0;if(VARIANTS[i.id]&&VARIANTS[i.id].length>1)return vshowPage(i);return spotPage(i);},
 portfolio(){return hero("معرض الأعمال",rw?"من أعمال Foush Print.":"أعمال مؤقتة تُستبدل بصور أعمالنا الحقيقية.")+`<div class="w"><div class="chips" id="pf"><button class="on" data-f="">الكل</button>${CE().filter(([k])=>WORKS.some(w=>w[1]==k)).map(([k,c])=>`<button data-f="${k}">${c[0]}</button>`).join("")}</div><div class="mas" id="mg"></div></div>`},
 faq(){return hero("الأسئلة الشائعة","")+`<div class="w">${FAQ.map(f=>`<details class="q"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>`},
