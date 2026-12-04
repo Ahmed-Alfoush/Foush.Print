@@ -392,6 +392,9 @@ html,body{overflow-x:clip}
 #vcart{position:fixed}
 #app{padding-bottom:90px}
 @media (min-width:768px){.spotlamp img{width:110px}.vshow.spotshow{padding-top:180px}.stagebeam{top:145px}}
+/* ===== v43: block image saving (context menu / long-press / drag) ===== */
+img,.im,.big,.pimg,.vimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.spot .vcard{cursor:zoom-in}
 </style>
 </head>
 <body><div class="ticker" id="ticker" dir="ltr"></div>
@@ -469,7 +472,7 @@ home(){const hv=items.find(x=>x.id===CARD_ID)||items.find(x=>x.img);const mq=["�
 <section><div class="w"><h2>منتجات مختارة</h2><p class="sub">&nbsp;</p><div class="grid">${(items.filter(i=>i.f).length?items.filter(i=>i.f):items.slice(0,4)).map(card).join("")}</div></div></section>
 <section><div class="w"><div class="cta"><h2>جاهز نطبع فكرتك؟</h2><p>ابعتلنا التفاصيل ونرد بعرض سعر.</p><a class="btn" href="https://ahmed-alfoush.github.io/foush-print/">اطلب عرض سعر</a></div></div></section><section><div class="w"><h2>ازاي تطلب؟</h2><p class="sub">أربع خطوات وبس.</p><div class="svc">${[["الخطوة 1","ابعت تصميمك","ابعت ملف التصميم أو فكرتك على واتساب."],["الخطوة 2","نراجع معاك","نأكد المقاس والكمية والسعر قبل ما نطبع."],["الخطوة 3","نطبع","طباعة بجودة عالية وتشطيب نظيف."],["الخطوة 4","تستلم","استلم من المطبعة أو نوصّلك لأي مكان في الجمهورية."]].map(s=>`<div><em>${s[0]}</em><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("")}</div></div></section>`},
 about(){return hero("من نحن","Foush Print مشروع تصميم وطباعة مصري لأصحاب المشاريع والأفراد.")+`<div class="w"><p>بنقدم التصميم والطباعة والتجهيز والقص والتشطيب حسب نوع المنتج والخامة، وبنكمل معاك الطلب على واتساب.</p></div>`},
-services(){return hero("الخدمات","خمس تصنيفات تغطي احتياجك.")+`<div class="w"><div class="svc">${CE().map(([k,c],i)=>`<div><em>0${i+1} · ${c[1]}</em><h3>${c[0]}</h3><p>${c[3]}</p><a href="#service-${k}" style="color:var(--acc);font-weight:700;text-decoration:none">التفاصيل ←</a></div>`).join("")}</div><br><a class="btn" href="https://ahmed-alfoush.github.io/foush-print/">اطلب عرض سعر</a></div>`},
+services(){return hero("الخدمات","خمس تصنيفات تغطي احتياجك.")+`<div class="w"><div class="svc">${CE().map(([k,c],i)=>`<div data-go-svc="${k}"><em>0${i+1} · ${c[1]}</em><h3>${c[0]}</h3><p>${c[3]}</p><a href="#service-${k}" style="color:var(--acc);font-weight:700;text-decoration:none">التفاصيل ←</a></div>`).join("")}</div><br><a class="btn" href="https://ahmed-alfoush.github.io/foush-print/">اطلب عرض سعر</a></div>`},
 service(k){const c=CATS[k];if(!c||c[4])return V.nf();const L=c[2].split("|").filter(Boolean);return hero(c[0],c[3])+`<div class="w"><div class="chips" id="sch" data-k="${k}"><button class="on" data-sv="">الكل</button>${L.map(x=>`<button data-sv="${esc(x)}">${esc(x)}</button>`).join("")}</div><div class="grid" id="sg">${sg(k,"")}</div><br><a class="btn" href="https://ahmed-alfoush.github.io/foush-print/">اطلب عرض سعر</a></div>`},
 products(){return hero("المنتجات","ابحث وفلتر وقارن.")+`<div class="w"><div class="bar"><input id="sq" placeholder="ابحث عن منتج"><select id="sc"><option value="">كل التصنيفات</option>${CE().map(([k,c])=>`<option value="${k}">${c[0]}</option>`).join("")}</select><select id="ssub"><option value="">كل التصنيفات الفرعية</option></select><select id="ss"><option value="t">الأحدث</option><option value="n">الاسم</option><option value="pl">السعر: من الأقل</option><option value="ph">السعر: من الأعلى</option></select></div><div class="grid" id="pg"></div><p class="sub" id="pcn" style="margin:16px 0 0"></p></div>`},
 product(id){const i=items.find(x=>x.id==id);if(!i)return V.nf();gi=0;if(VARIANTS[i.id]&&VARIANTS[i.id].length>1)return vshowPage(i);return spotPage(i);},
@@ -518,7 +521,7 @@ document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
 });
 document.addEventListener("scroll",e=>{const sl=e.target;if(!sl||(sl.id!=="slides"&&sl.id!=="vslides"))return;const ch=[...sl.children];if(!ch.length)return;const cr=sl.getBoundingClientRect();let bi=0,bd=1e9;ch.forEach((c,k)=>{const r=c.getBoundingClientRect();const d=Math.abs((r.left+r.width/2)-(cr.left+cr.width/2));if(d<bd){bd=d;bi=k}});if(sl.id==="slides"){const ms=document.querySelectorAll("#mstrip button");if(ms.length)ms.forEach((b,k)=>b.classList.toggle("on",k===bi%ms.length));const n3=ch.length/3;if(bi<n3){ch[bi+n3].scrollIntoView({inline:"center",block:"nearest"})}else if(bi>=2*n3){ch[bi-n3].scrollIntoView({inline:"center",block:"nearest"})}}else{const n3=ch.length/3,ai=bi%n3;if(+sl.dataset.sel!==ai){sl.dataset.sel=ai;selShape(ai)}}},true);
 document.addEventListener("input",e=>{const i=e.target.id;if(i=="sc")ps();if(["sq","sc","ssub","ss"].includes(i))pl();if(["oq","ow","ol","ot","oc"].includes(i))tot()});document.addEventListener("change",e=>{if(["oq","ow","ol","ot","oc"].includes(e.target.id))tot()});
-addEventListener("hashchange",route);
+document.addEventListener("contextmenu",e=>{if(e.target.closest("img,.im,.big,.pimg,.vimg"))e.preventDefault()});document.addEventListener("dragstart",e=>{if(e.target.closest("img,.im,.big,.pimg,.vimg"))e.preventDefault()});addEventListener("hashchange",route);
 $("fl").href=wl("أهلاً فوش برنت");rc();
 /* ===== design layer (visual editor) ===== */
 let PW="",PH=document.querySelector("header").innerHTML,PF=document.querySelector("footer").innerHTML,dirty=false,sel=null,hist=[];
@@ -741,6 +744,9 @@ async function fetchAll(){const[p,w,s,dz,n,v]=await Promise.all([ld(C.PRODUCTS_C
             });
             var ix=parseInt(card.dataset.vs||'0',10);
             open(list,ix,pid);
+          }else{
+            var it=pid?items.find(function(x){return x.id===pid}):null;
+            if(it)open([{src:it.cut||it.img,name:it.n,price:it.p?fmt(it.p)+' جنيه':''}],0,pid);
           }
           return;
         }
