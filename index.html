@@ -1138,6 +1138,8 @@ async function fetchAll(){const[p,w,s,dz,n,v]=await Promise.all([ld(C.PRODUCTS_C
     if(document.querySelector('#vfanstack .vcard.is-front .sten-film')||document.querySelector('.spot .sten-film')) return false;
     return !!(document.querySelector('#vfanstack .vcard.is-front img.vcut')||document.querySelector('.spot img.vcut'));
   }
+  function floodFillWhite(data,w,h){const N=w*h,visited=new Uint8Array(N),stack=[];function lum(i){return 0.299*data[i*4]+0.587*data[i*4+1]+0.114*data[i*4+2];}function isW(i){return data[i*4+3]>0&&lum(i)>=240;}for(let x=0;x<w;x++){if(isW(x)&&!visited[x]){visited[x]=1;stack.push(x);}const b=(h-1)*w+x;if(isW(b)&&!visited[b]){visited[b]=1;stack.push(b);}}for(let y=0;y<h;y++){const l=y*w;if(isW(l)&&!visited[l]){visited[l]=1;stack.push(l);}const r=y*w+w-1;if(isW(r)&&!visited[r]){visited[r]=1;stack.push(r);}}while(stack.length){const i=stack.pop();data[i*4+3]=0;const x=i%w,y=(i/w)|0;if(x>0){const j=i-1;if(!visited[j]&&isW(j)){visited[j]=1;stack.push(j);}}if(x<w-1){const j=i+1;if(!visited[j]&&isW(j)){visited[j]=1;stack.push(j);}}if(y>0){const j=i-w;if(!visited[j]&&isW(j)){visited[j]=1;stack.push(j);}}if(y<h-1){const j=i+w;if(!visited[j]&&isW(j)){visited[j]=1;stack.push(j);}}}}
+  function floodSticker(imgEl){const src=imgEl.currentSrc||imgEl.src;const im=new Image();im.crossOrigin='anonymous';im.onload=function(){try{const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;const cx=cv.getContext('2d');cx.drawImage(im,0,0);const d=cx.getImageData(0,0,cv.width,cv.height);floodFillWhite(d.data,cv.width,cv.height);cx.putImageData(d,0,0);imgEl.style.filter='';imgEl.src=cv.toDataURL('image/png');}catch(e){imgEl.style.filter='url(#stenFNoWhite)';}};im.onerror=function(){imgEl.style.filter='url(#stenFNoWhite)';};im.src=src;}
   function circlePx(){
     var c=$('measure-circle');
     return c?c.getBoundingClientRect().width:200;
@@ -1192,7 +1194,7 @@ async function fetchAll(){const[p,w,s,dz,n,v]=await Promise.all([ld(C.PRODUCTS_C
     img.setAttribute('src', u);
     measureIsSticker=stik;
     var cr=document.getElementById('measure-colour-row');
-    if(stik){ img.style.filter='url(#stenFNoWhite)'; if(cr) cr.style.display='none'; }
+    if(stik){ floodSticker(img); if(cr) cr.style.display='none'; }
     else { if(cr) cr.style.display=''; setColour(curColour()); }
     $('measure').hidden=false;
     document.body.style.overflow='hidden';
