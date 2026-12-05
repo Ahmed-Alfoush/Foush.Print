@@ -409,6 +409,11 @@ img,.im,.big,.pimg,.vimg{-webkit-touch-callout:none;-webkit-user-select:none;use
 .grid.glass .p .b{position:relative;z-index:2;text-align:center}
 /* ===== v48: circular frosted-glass disc behind the product ===== */
 .grid.glass .p::before{content:"";position:absolute;top:14px;left:50%;width:76%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.30),rgba(255,255,255,.10) 55%,rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.28);box-shadow:0 14px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.40);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+/* ===== v72: top layer NEVER disappears + always synchronized with the bottom layer — sinkFade REMOVED, front stays opacity 1 (goes into the blur via the re-clip only) ===== */
+/* ===== v71: REVERT to v69 + ring FIXED on the edge + re-clip at the return peak so no blur appears in the top half (v70 reverted: no mask feather, no ring fade) ===== */
+/* ===== v69: gradual blur (crossfade, no sudden blur on return) + slower + higher rise + movement visible behind the blur (out AND in) ===== */
+/* ===== v68: choreographed pop-out — RISE out of the blur, SETTLE in front; reverse on leave (no piercing) ===== */
+/* ===== v67: hover/tap POP-OUT (both copies out of the circle, big, complete) + WIDE products fully outside the circle (static) ===== */
 /* ===== v66: back copy UNCLIPPED — the FULL sheet shows (blurred) behind the glass ===== */
 /* ===== v65: desktop circle BACK to 270px — bigger than the product, smaller than the glass card (grid fix + no drop-shadow kept) ===== */
 /* ===== v64: desktop grid fits the 300px stage (minmax 340px) + desktop circle 200px + NO drop-shadow anywhere ===== */
@@ -423,18 +428,25 @@ img,.im,.big,.pimg,.vimg{-webkit-touch-callout:none;-webkit-user-select:none;use
 .grid .p.gcard{position:relative;border-radius:28px;padding:28px 20px 26px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(10,0,40,.55),inset 0 1px 0 rgba(255,255,255,.35);text-align:center;overflow:visible}
 .grid .p.gcard:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.4)}
 .grid .p.gcard .stage{--circle:270px;--cy:50%;position:relative;width:300px;height:330px;max-width:100%;margin:0 auto 14px}
-.grid .p.gcard .prod{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform:rotate(-6deg);transition:transform .45s cubic-bezier(.2,.8,.2,1);filter:none;pointer-events:none}
+.grid .p.gcard .prod{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;transform:rotate(-6deg);filter:none;pointer-events:none}
+@keyframes popOut{0%{transform:rotate(-6deg) scale(1) translateY(0)}45%{transform:rotate(-6deg) scale(1.15) translateY(-55px)}100%{transform:rotate(-6deg) scale(1.15) translateY(-10px)}}
+@keyframes sinkIn{0%{transform:rotate(-6deg) scale(1.15) translateY(-10px)}45%{transform:rotate(-6deg) scale(1.15) translateY(-55px)}100%{transform:rotate(-6deg) scale(1) translateY(0)}}
+.grid .p.gcard.pop .prod{animation:popOut .85s cubic-bezier(.2,.8,.2,1) forwards}
+.grid .p.gcard.pop.out .prod-front{clip-path:none}
+.grid .p.gcard.sink .prod{animation:sinkIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+.grid .p.gcard.sink .prod-front{animation:sinkIn .8s cubic-bezier(.2,.8,.2,1) forwards}
 
 .grid .p.gcard .glassslab{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:28px;background:rgba(255,255,255,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);-webkit-mask-image:radial-gradient(circle 135px at 50% 193px,transparent 0,transparent 134px,#000 135px);mask-image:radial-gradient(circle 135px at 50% 193px,transparent 0,transparent 134px,#000 135px)}
 .grid .p.gcard .prod-back{z-index:1;filter:none}
 .grid .p.gcard .prod-front{z-index:3;clip-path:path("M 0,0 L 300,0 L 300,165 L 285,165 A 135,135 0 0 1 15,165 L 0,165 Z")}
+.grid .p.gcard.wide .prod-front{clip-path:none}
 .grid .p.gcard .ring{position:absolute;left:50%;top:193px;transform:translate(-50%,-50%);width:278px;height:278px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:transparent;pointer-events:none;z-index:2}
-.grid .p.gcard:hover .prod{transform:rotate(-6deg) scale(1.05) translateY(-6px)}
+
 .grid .p.gcard .name{font-size:20px;font-weight:700;line-height:1.5;min-height:3em;display:flex;align-items:center;justify-content:center;color:#fff;position:relative;z-index:4}
 .grid .p.gcard .price{font-size:24px;font-weight:800;color:var(--gold);margin-top:6px;position:relative;z-index:4}.grid .p.gcard .bdg{z-index:4}
 :root[data-theme="light"] .grid .p.gcard .name{color:#1c1033}
 @media(max-width:420px){.grid .p.gcard .stage{--circle:240px;width:260px;height:290px}.grid .p.gcard .prod-front{clip-path:path("M 0,0 L 260,0 L 260,145 L 250,145 A 120,120 0 0 1 10,145 L 0,145 Z")}.grid .p.gcard .glassslab{-webkit-mask-image:radial-gradient(circle 120px at 50% 173px,transparent 0,transparent 119px,#000 120px);mask-image:radial-gradient(circle 120px at 50% 173px,transparent 0,transparent 119px,#000 120px)}.grid .p.gcard .ring{top:173px;width:248px;height:248px}}
-@media(prefers-reduced-motion:reduce){.grid .p.gcard .prod{transition:none}}
+@media(prefers-reduced-motion:reduce){.grid .p.gcard.pop .prod,.grid .p.gcard.sink .prod{animation:none}}
 /* ===== v46: light mode — the glass shows what is behind it ===== */
 :root[data-theme="light"] .grid.glass{background:radial-gradient(600px 300px at 20% 0%,rgba(124,58,237,.14),transparent 60%),linear-gradient(165deg,#f6f2ff,#ece5ff 55%,#ddd2ff)}
 :root[data-theme="light"] .grid.glass .p{background:radial-gradient(140% 90% at 50% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),radial-gradient(120px 120px at 88% 12%,rgba(255,215,0,.20),rgba(255,215,0,0) 70%),rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.65);box-shadow:0 18px 40px rgba(76,29,149,.18)}
@@ -508,7 +520,16 @@ function lz(){const els=[...document.querySelectorAll(".im[data-bg]")];if(!els.l
  if(!("IntersectionObserver" in window)){els.forEach(el=>{el.style.backgroundImage="url("+el.dataset.bg+")";el.removeAttribute("data-bg")});return}
  if(!_io)_io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){const el=x.target;el.style.backgroundImage="url("+el.dataset.bg+")";el.removeAttribute("data-bg");_io.unobserve(el)}})},{rootMargin:"200px"});
  els.forEach(el=>_io.observe(el))}
-const card=i=>{const src=esc(i.cut||i.img||"");if(!src)return `<div class="p" data-go="${i.id}"><div class="im">${i.f?'<span class="bdg">مميز</span>':""}FP</div><div class="b"><small>${CATS[i.c]?CATS[i.c][0]:esc(i.c)}${i.sc?" · "+esc(i.sc):""}</small><h4>${esc(i.n)}</h4><div class="pr">${pc(i)}</div><small class="dsc">${esc(i.d)}</small><br><a href="#product-${i.id}">التفاصيل ←</a></div></div>`;return `<div class="p gcard" data-go="${i.id}">${i.f?'<span class="bdg">مميز</span>':""}<div class="stage"><img class="prod prod-back" loading="lazy" src="${src}" alt=""><img class="prod prod-front" loading="lazy" src="${src}" alt="${esc(i.n)}"></div><div class="glassslab"></div><div class="ring"></div><div class="name">${esc(i.n)}</div><div class="price">${pc(i)}</div></div>`};
+function markWide(im){try{var c=im.closest('.p.gcard');if(c&&im.naturalWidth>0){c.classList.toggle('wide',im.naturalWidth>im.naturalHeight)}}catch(e){}}
+// v68: pop-out / sink-in choreography — rise out of the blur, settle in front; reverse on leave.
+(function(){function popOut(c){if(c._outT)clearTimeout(c._outT);c.classList.remove('sink');c.classList.add('pop');c._outT=setTimeout(function(){c.classList.add('out')},380)}
+function sinkIn(c){if(c._outT){clearTimeout(c._outT);c._outT=null}if(!c.classList.contains('pop'))return;c.classList.add('sink');c._outT=setTimeout(function(){c.classList.remove('out')},360)}
+document.addEventListener('mouseover',function(e){var c=e.target.closest?e.target.closest('.p.gcard'):null;if(!c)return;if(c.contains(e.relatedTarget))return;popOut(c)});
+document.addEventListener('mouseout',function(e){var c=e.target.closest?e.target.closest('.p.gcard'):null;if(!c)return;if(c.contains(e.relatedTarget))return;sinkIn(c)});
+document.addEventListener('touchstart',function(e){var c=e.target.closest?e.target.closest('.p.gcard'):null;if(c)popOut(c)},{passive:true});
+document.addEventListener('touchend',function(e){var c=e.target.closest?e.target.closest('.p.gcard'):null;if(c)sinkIn(c)},{passive:true});
+document.addEventListener('animationend',function(e){if(e.animationName!=='sinkIn')return;var c=e.target.closest?e.target.closest('.p.gcard'):null;if(c){c.classList.remove('pop');c.classList.remove('sink');c.classList.remove('out');if(c._outT){clearTimeout(c._outT);c._outT=null}}});})();
+const card=i=>{const src=esc(i.cut||i.img||"");if(!src)return `<div class="p" data-go="${i.id}"><div class="im">${i.f?'<span class="bdg">مميز</span>':""}FP</div><div class="b"><small>${CATS[i.c]?CATS[i.c][0]:esc(i.c)}${i.sc?" · "+esc(i.sc):""}</small><h4>${esc(i.n)}</h4><div class="pr">${pc(i)}</div><small class="dsc">${esc(i.d)}</small><br><a href="#product-${i.id}">التفاصيل ←</a></div></div>`;return `<div class="p gcard" data-go="${i.id}">${i.f?'<span class="bdg">مميز</span>':""}<div class="stage"><img class="prod prod-back" loading="lazy" src="${src}" alt=""><img class="prod prod-front" loading="lazy" src="${src}" alt="${esc(i.n)}" onload="markWide(this)"></div><div class="glassslab"></div><div class="ring"></div><div class="name">${esc(i.n)}</div><div class="price">${pc(i)}</div></div>`};
 const hero=(t,s)=>`<div class="w" style="padding-top:28px"><h2>${t}</h2><p class="sub">${s}</p></div>`;
 const sg=(k,v)=>items.filter(i=>i.c==k&&(!v||i.sc==v)).map(card).join("")||"<p class='sub'>لا توجد منتجات في هذا التصنيف بعد.</p>";
 const V={
