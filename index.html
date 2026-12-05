@@ -347,7 +347,7 @@ body.novhead .vshow{min-height:calc(100svh - 40px)}
 .vfan-stack .vcard .vcut{height:300px;top:-100px}
 .vfan-stack .vcard .vname,.vfan-stack .vcard .vprice,.vfan-stack .vcard .vadd{opacity:0;pointer-events:none;transition:opacity .35s}
 .vfan-stack .vcard.is-front .vname,.vfan-stack .vcard.is-front .vprice,.vfan-stack .vcard.is-front .vadd{opacity:1;pointer-events:auto}
-@media(min-width:700px){.vfan-stage{height:720px}.vfan-stack .vcard{width:520px;left:-260px;top:220px;padding-top:300px;padding-bottom:36px;transform-origin:50% 780px}.vfan-stack .vcard .vcut{height:460px;top:-150px}.vfan-stack .vcard .vname{font-size:22px}.vfan-stack .vcard .vprice{font-size:26px}.vfan-stack .vcard .vadd{width:72px;height:72px;bottom:-32px}.vhint{font-size:26px;bottom:8px}}
+@media(min-width:700px){.vfan-stage{height:720px}.vfan-stack .vcard{width:520px;left:-260px;top:220px;padding-top:335px;padding-bottom:36px;transform-origin:50% 780px}.vfan-stack .vcard .vcut{height:460px;top:-150px}.vfan-stack .vcard .vcut.sten{width:325px}.vshow .vfan-stage .sten-pick{right:calc(50% - 320px)}.vfan-stack .vcard .vname{font-size:22px}.vfan-stack .vcard .vprice{font-size:26px}.vfan-stack .vcard .vadd{width:72px;height:72px;bottom:-32px}.vhint{font-size:26px;bottom:8px}}
 
 /* ===== v32: spotlight single-product stage + share ===== */
 .spot{display:flex;justify-content:center;padding:72px 16px 8px;margin-top:auto;animation:vpop .9s cubic-bezier(.2,.7,.2,1) .2s both}
@@ -1044,11 +1044,26 @@ async function fetchAll(){const[p,w,s,dz,n,v]=await Promise.all([ld(C.PRODUCTS_C
       if(k!==active()){goTo(k);}
       return;
     }
+    var stage=t.closest('#vslides');
+    if(stage && !t.closest('button') && !t.closest('.sten-pick')){
+      if(justDragged)return;
+      var r=stage.getBoundingClientRect();
+      var x=e.clientX-r.left;
+      if(x<r.width*0.35){stepBy(-1);}
+      else if(x>r.width*0.65){stepBy(1);}
+    }
   });
   /* ===== header reveal on scroll up (v15) ===== */
   var lastY=0, headBound=false, navT=0, headTimer=0;function showHead(){document.body.classList.add("show-head");document.documentElement.classList.add("allow-ptr");clearTimeout(headTimer);headTimer=setTimeout(hideHead,3000);}function hideHead(){clearTimeout(headTimer);document.body.classList.remove("show-head");document.documentElement.classList.remove("allow-ptr");}
   function bindHeadScroll(){if(headBound)return;headBound=true;window.addEventListener('hashchange',function(){navT=Date.now();});window.addEventListener('scroll',function(){var y=window.scrollY||0;var up=y<lastY;lastY=y;if(Date.now()-navT<500)return;if(document.body.classList.contains('novhead')){if(up)showHead();else hideHead();}else{hideHead();}},{passive:true});var pullY=0;window.addEventListener('touchstart',function(e){pullY=e.touches[0].clientY;},{passive:true});window.addEventListener('touchmove',function(e){if(!document.body.classList.contains('novhead'))return;if((window.scrollY||0)<60&&e.touches[0].clientY-pullY>50)showHead();},{passive:true});}
   bindHeadScroll();
+  document.addEventListener('keydown',function(e){
+    if(!document.getElementById('vfanstack'))return;
+    var tg=e.target;
+    if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.tagName==='SELECT'||tg.isContentEditable))return;
+    if(e.key==='ArrowLeft'){stepBy(-1);}
+    else if(e.key==='ArrowRight'){stepBy(1);}
+  });
   function boot(){if(document.getElementById('vfanstack'))init();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
   var app=document.getElementById('app');
