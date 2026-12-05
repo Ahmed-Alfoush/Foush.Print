@@ -404,7 +404,7 @@ html,body{overflow-x:clip}
 #measure-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
 #measure-nocam{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(0,0,0,.65);color:#fff;font:700 13px/1.5 inherit;padding:12px 16px;border-radius:16px;max-width:92vw;text-align:center}
 #measure-retry{display:none;margin:10px 6px 0;padding:10px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);background:rgba(124,58,237,.9);color:#fff;font:800 14px/1 inherit;cursor:pointer}
-#measure-sheet{position:absolute;z-index:2;touch-action:none;cursor:grab;border-radius:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 30px rgba(0,0,0,.45);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+#measure-sheet{position:absolute;z-index:2;touch-action:none;cursor:grab;border-radius:10px;border:1px solid rgba(255,255,255,.55)}
 #measure-sheet:active{cursor:grabbing}
 #measure-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #measure-circle{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(68vw,300px);height:min(68vw,300px);border:2px dashed rgba(255,255,255,.95);border-radius:50%;z-index:3;pointer-events:none;box-shadow:0 0 0 4000px rgba(0,0,0,.18)}
@@ -412,7 +412,7 @@ html,body{overflow-x:clip}
 #measure-ui{position:absolute;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85));padding:34px 16px 16px;color:#fff;text-align:center}
 #measure-ui .mrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0;flex-wrap:wrap}
 #measure-ui label{font:800 14px/1 inherit}
-#measure-d{width:76px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font:800 16px/1 inherit;text-align:center}
+#measure-d{width:76px;padding:8px 10px;border-radius:10px;border:2px solid #fff;background:#fff;color:#111;font:800 16px/1 inherit;text-align:center;outline:none}
 #measure-ui .preset{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:800 14px/1 inherit;cursor:pointer}
 #measure-ui .preset.on{background:#fff;color:#111}
 #measure-dots{display:flex;gap:10px}
@@ -1097,7 +1097,7 @@ async function fetchAll(){const[p,w,s,dz,n,v]=await Promise.all([ld(C.PRODUCTS_C
   <div id="measure-sheet"><img id="measure-img" class="sten-film" src="" alt=""></div>
   <div id="measure-circle"><span id="measure-circle-lab">قطر القالب: ٥ سم</span></div>
   <div id="measure-ui">
-    <div class="mrow"><label>قطر القالب (سم)</label><input id="measure-d" type="number" min="1" max="30" step="0.5" value="5"><button class="preset on" data-d="5">٥ سم</button><button class="preset" data-d="7">٧ سم</button><button class="preset" data-d="10">١٠ سم</button></div>
+    <div class="mrow"><label>مقاسات جاهزة</label><button class="preset on" data-d="5">٥ سم</button><button class="preset" data-d="7">٧ سم</button><button class="preset" data-d="10">١٠ سم</button></div><div class="mrow"><label>اكتب مقاس القالب هنا</label><input id="measure-d" type="number" min="1" max="30" step="0.5" value="5"><span>سم</span></div>
     <div class="mrow"><label>اللون</label><div id="measure-dots"><button class="sten-dot" data-col="أسود" style="--dot:#141414" aria-label="أسود"></button><button class="sten-dot on" data-col="ذهبي" style="--dot:linear-gradient(135deg,#f9e08a,#d4af37 30%,#b8860b 55%,#f5d76e 80%,#c9a227)" aria-label="ذهبي"></button><button class="sten-dot" data-col="فضي" style="--dot:linear-gradient(135deg,#ffffff,#c0c0c0 30%,#8a8a8a 55%,#e8e8e8 80%,#a8a8a8)" aria-label="فضي"></button></div></div>
     <p id="measure-hint">حط القالب بتاعك على الدايرة المنقطة في الكاميرا، واسحب الشيت عشان تشوف باقي الأشكال — الدايرة ثابتة والشيت بيتحرك</p>
     <button id="measure-retry">📷 جرّب الكاميرا تاني</button><button id="measure-close">إغلاق ✕</button>
