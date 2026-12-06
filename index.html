@@ -873,7 +873,7 @@ const NO=/^(no|لا|false|0|hidden|مخفي)$/i,YES=/^(yes|نعم|1|true|y)$/i;
    v112 detections are used as fallback (colours=stencil, mold=sticker/stencil).
    When the table loads, it is the ONLY source. */
 const CATOPT_CSV=(C.CATOPT_CSV||"").trim();
-const CATOPT_URL=CATOPT_CSV||"https://docs.google.com/spreadsheets/d/1sTECr2HV9DmhWv69lvvsGP8eZc3X8rOEzfk4rfaLHRs/gviz/tq?tqx=out:csv&sheet=CategoryOptions"; /* v114 fix: gviz — publish CSV unreliable (400/stale) */
+const CATOPT_URL=CATOPT_CSV||"https://docs.google.com/spreadsheets/d/e/2PACX-1vSCZ66_p4K4L45omRQAYRiM-m4nkbFiwjT0_I2sSjfEYrHPvj4qikraTIoN2eZ9NNYeNmssPTs4GYQO/pub?gid=1393306076&single=true&output=csv"; /* v113 update: real CategoryOptions tab (gid 1393306076, published 2026-12-06) */
 let CATOPT=[],CATOPT_LOADED=false;
 function ldCO(){if(!CATOPT_URL)return Promise.resolve(null);return ld(CATOPT_URL).catch(()=>null);}
 function applyCatOpt(rows){CATOPT=[];CATOPT_LOADED=false;if(!rows||!rows.length)return;rows.forEach(r=>{const opt=String(r.option||"").trim();if(!opt)return;const en=String(r.enabled||"").trim();CATOPT.push({opt,cat:String(r.category||"").trim(),sub:String(r.subcategory||"").split("|").pop().trim(),on:en===""?true:YES.test(en)});});if(CATOPT.length)CATOPT_LOADED=true;}
