@@ -23,6 +23,10 @@ window.CONFIG = {
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vSCZ66_p4K4L45omRQAYRiM-m4nkbFiwjT0_I2sSjfEYrHPvj4qikraTIoN2eZ9NNYeNmssPTs4GYQO/pub?gid=6553256&single=true&output=csv",
    // رابط CSV لتاب Variants (أشكال المنتجات)
 
+  CATOPT_CSV: 
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vSCZ66_p4K4L45omRQAYRiM-m4nkbFiwjT0_I2sSjfEYrHPvj4qikraTIoN2eZ9NNYeNmssPTs4GYQO/pub?gid=1393306076&single=true&output=csv",
+   // رابط CSV لتاب CategoryOptions (خيارات التصنيفات — v113)
+
   ADMIN_API: "https://script.google.com/macros/s/AKfycbwyPDy7E_DGYFwCnXV3akpr8X5FbU3gt4PVW1xLxdVMQsSjUK11fsQ2YBfy5RtZHk_d/exec"     // رابط Web App من Apps Script (راجع README)
 
 };
