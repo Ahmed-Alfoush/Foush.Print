@@ -1985,9 +1985,15 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var tsl=$('ds-textsize');if(tsl&&parseInt(tsl.value,10)!==txtSize)tsl.value=txtSize;
     var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;
     document.querySelectorAll('.ds-shape').forEach(function(x){x.classList.toggle('on',x.dataset.shape===shape);});
-    document.querySelectorAll('.ds-dot').forEach(function(x){x.classList.toggle('on',x.dataset.col===txtColor);});
+    document.querySelectorAll('.ds-dot').forEach(function(x){x.classList.toggle('on',x.dataset.col===dsActiveColor());});
     var b=$('ds-bgbtn');if(b){b.disabled=!imgActive;b.textContent=bgRemoved?'✓ الخلفية متشالة':'شيل الخلفية';}
-    if(imgActive)setImgSrc(bgRemoved&&imgProc?imgProc:imgOrig);
+    if(imgActive){
+      var base0=dsCurrentImgBase();
+      if(imgColor){
+        if(imgRecolored&&imgRecolorFor===base0&&imgRecolorCol===imgColor)setImgSrc(imgRecolored);
+        else{setImgSrc(base0);if(imgRecolorBusy!==base0)dsRecolorImg();}
+      }else setImgSrc(base0);
+    }
     var im=$('ds-img');if(im)im.onload=function(){layoutImg();};
     layoutImg();layoutTxt();
     var emp=$('ds-empty');if(emp)emp.style.display=(imgActive||txt||editingTxt)?'none':'block';
@@ -2027,7 +2033,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   /* v121 (3): delete the selected element (text or design). */
   function dsDeleteSel(){
     if(sel==='txt'){txt='';txtX=0;txtY=0;}
-    else if(sel==='img'){imgActive=false;imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgScale=0.8;imgX=0;imgY=0;}
+    else if(sel==='img'){imgActive=false;imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgScale=0.8;imgX=0;imgY=0;imgColor=null;imgRecolored=null;imgRecolorFor=null;imgRecolorBusy=null;imgRecolorCol=null;}
     else return;
     sel=null;dsLayout();
   }
@@ -2037,10 +2043,10 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     SHAPES.box.w=18;SHAPES.box.h=10;SHAPES.stand.w=25;SHAPES.stand.h=11;
     SHAPES.circle.w=10;SHAPES.circle.h=10;SHAPES.square.w=10;SHAPES.square.h=10;
     SHAPES.rect.w=15;SHAPES.rect.h=10;SHAPES.heart.w=10;SHAPES.heart.h=10;
-    imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=false;
+    imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=false;imgColor=null;imgRecolored=null;imgRecolorFor=null;imgRecolorBusy=null;imgRecolorCol=null;
     imgScale=0.8;imgX=0;imgY=0;
     txt='';txtFont='A Suls';txtSize=28;txtColor='black';txtX=0;txtY=0;
-    sel=null;editingTxt=false;pinchDist=0;dragTarget=null;pointers.clear();
+    sel=null;editingTxt=false;pinchDist=0;pinchTarget=null;dragTarget=null;pointers.clear();
     var ed=$('ds-txtedit');if(ed)ed.classList.remove('on');
     dsSnap=null;
     var si=$('ds-snapimg');if(si){si.classList.remove('on');si.hidden=true;si.removeAttribute('src');}
@@ -2126,8 +2132,13 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     dsStartCamera();
   }
   window.dsLeaveStudio=function(){dsStopTracks();dsCamTried=false;var nocam=$('ds-nocam');if(nocam)nocam.hidden=true;};
-  function dsFloodBg(data,w,h){
-    var N=w*h,visited=new Uint8Array(N),stack=[];
+  /* v123 (3a): remove the detected background colour EVERYWHERE in the
+     image — all pixels within tolerance, including enclosed areas inside
+     letters/shapes (e.g. the inside of an "O"). The detected border colour
+     is still the reference; only the old "border-connected" flood-fill
+     restriction is gone. */
+  function dsRemoveBgColor(data,w,h){
+    var N=w*h;
     function qk(i){return ((data[i*4]>>4)<<8)|((data[i*4+1]>>4)<<4)|(data[i*4+2]>>4);}
     var counts={},x,y,i,k,best=null,bestN=0;
     function addB(i){if(data[i*4+3]===0)return;var c=(counts[k=qk(i)]||0)+1;counts[k]=c;if(c>bestN){bestN=c;best=k;}}
@@ -2140,14 +2151,12 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     for(y=0;y<h;y++){accB(y*w);accB(y*w+w-1);}
     if(!n)return;
     r0/=n;g0/=n;b0/=n;
-    function isB(i){if(data[i*4+3]===0)return false;if(Math.abs(data[i*4]-r0)>32)return false;if(Math.abs(data[i*4+1]-g0)>32)return false;return Math.abs(data[i*4+2]-b0)<=32;}
-    for(x=0;x<w;x++){if(isB(x)&&!visited[x]){visited[x]=1;stack.push(x);}var b=(h-1)*w+x;if(isB(b)&&!visited[b]){visited[b]=1;stack.push(b);}}
-    for(y=0;y<h;y++){var l=y*w;if(isB(l)&&!visited[l]){visited[l]=1;stack.push(l);}var r=y*w+w-1;if(isB(r)&&!visited[r]){visited[r]=1;stack.push(r);}}
-    while(stack.length){var j=stack.pop();data[j*4+3]=0;x=j%w;y=(j/w)|0;
-      if(x>0){var p=j-1;if(!visited[p]&&isB(p)){visited[p]=1;stack.push(p);}}
-      if(x<w-1){var q=j+1;if(!visited[q]&&isB(q)){visited[q]=1;stack.push(q);}}
-      if(y>0){var u=j-w;if(!visited[u]&&isB(u)){visited[u]=1;stack.push(u);}}
-      if(y<h-1){var v=j+w;if(!visited[v]&&isB(v)){visited[v]=1;stack.push(v);}}
+    for(i=0;i<N;i++){
+      if(data[i*4+3]===0)continue;
+      if(Math.abs(data[i*4]-r0)>32)continue;
+      if(Math.abs(data[i*4+1]-g0)>32)continue;
+      if(Math.abs(data[i*4+2]-b0)>32)continue;
+      data[i*4+3]=0;
     }
   }
   function dsBBoxFrac(data,w,h){
@@ -2164,18 +2173,101 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       cv.width=img.naturalWidth;cv.height=img.naturalHeight;
       var cx=cv.getContext('2d');cx.drawImage(img,0,0);
       var id=cx.getImageData(0,0,cv.width,cv.height);
-      dsFloodBg(id.data,cv.width,cv.height);
-      cx.putImageData(id,0,0);
-      cb(cv.toDataURL('image/png'),dsBBoxFrac(id.data,cv.width,cv.height));
+      dsRemoveBgColor(id.data,cv.width,cv.height);
+      /* v123 (3b): crop to the remaining visible content's bounding box,
+         so the design's size is the size of what is left after the
+         background is removed — not the original image size. */
+      var x0=cv.width,y0=cv.height,x1=-1,y1=-1,i,x,y;
+      for(i=0;i<cv.width*cv.height;i++){
+        if(id.data[i*4+3]>0){x=i%cv.width;y=(i/cv.width)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+      }
+      if(x1<0){cb(null,1);return;}
+      var cw=x1-x0+1,ch=y1-y0+1;
+      var cv2=document.createElement('canvas');cv2.width=cw;cv2.height=ch;
+      cv2.getContext('2d').putImageData(id,-x0,-y0);
+      cb(cv2.toDataURL('image/png'),1);
     };
     img.onerror=function(){cb(null,1);};
     img.src=src;
   }
-  /* v121: drag (one finger) + pinch (two fingers) for the SELECTED element
-     only (text or design). The stage has touch-action:none, so a pinch never
-     zooms the page; with no element selected a pinch does nothing.
+  /* v123 (1): drag (one finger) + pinch (two fingers). The stage has
+     touch-action:none, so a pinch never zooms the page. A pinch scales the
+     text at ANY time — even with no selection: the selected element if
+     there is one, else the text if it exists, else the design.
      Pointer Events with a per-pointer map so two simultaneous touches work.
-     Tapping an empty part of the stage deselects. */
+     Tapping an empty part of the stage acts on tap release (deselect, or
+     open the inline editor right away when there is no text yet — v123 (2));
+     acting on release (not on touch-down) is what lets a two-finger pinch
+     starting on the empty stage keep the selection. */
+  /* v123 (1): what the current pinch scales. */
+  var pinchTarget=null;
+  /* v123 (2): tap-on-empty-stage candidate (opens the editor if the tap
+     ends with no text yet). */
+  var tapStagePID=null,tapStageSX=0,tapStageSY=0;
+  function dsPinchTarget(){
+    if(sel)return sel;
+    if(txt)return 'txt';
+    if(imgActive)return 'img';
+    return null;
+  }
+  function dsMaybeStartPinch(){
+    if(pointers.size!==2)return;
+    tapPID=null;tapStagePID=null;
+    var pt=dsPinchTarget();
+    if(!pt){pinchDist=0;pinchTarget=null;return;}
+    var ps=Array.from(pointers.values());
+    pinchTarget=pt;
+    pinchDist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+    pinchSize=(pt==='txt'?txtSize:imgScale);
+    pinchMidX=(ps[0].x+ps[1].x)/2;pinchMidY=(ps[0].y+ps[1].y)/2;
+    pinchTX=(pt==='txt'?txtX:imgX);pinchTY=(pt==='txt'?txtY:imgY);
+    dragTarget=null;
+  }
+  /* v123 (3c): the 4 colours work on the DESIGN too — recolour ALL of the
+     remaining design content to the chosen colour, exactly like text
+     (gold/silver use the same metallic gradients as dsTextFill). */
+  var imgColor=null,imgRecolored=null,imgRecolorFor=null,imgRecolorBusy=null,imgRecolorCol=null;
+  function dsCurrentImgBase(){return (bgRemoved&&imgProc)?imgProc:imgOrig;}
+  function dsRecolorImg(){
+    var base=dsCurrentImgBase();
+    if(!base||!imgColor||imgRecolorBusy===base)return;
+    imgRecolorBusy=base;
+    var col=imgColor;
+    var im2=new Image();
+    im2.onload=function(){
+      imgRecolorBusy=null;
+      var cv=document.createElement('canvas');cv.width=im2.naturalWidth;cv.height=im2.naturalHeight;
+      var cx=cv.getContext('2d');
+      cx.drawImage(im2,0,0);
+      cx.globalCompositeOperation='source-in';
+      if(col==='gold'){var g=cx.createLinearGradient(0,0,0,cv.height);g.addColorStop(0,'#f9e08a');g.addColorStop(0.35,'#b8860b');g.addColorStop(0.55,'#fff3b0');g.addColorStop(0.75,'#c9a227');g.addColorStop(1,'#8a6d1a');cx.fillStyle=g;}
+      else if(col==='silver'){var g2=cx.createLinearGradient(0,0,0,cv.height);g2.addColorStop(0,'#ffffff');g2.addColorStop(0.35,'#9ca3af');g2.addColorStop(0.55,'#f8fafc');g2.addColorStop(0.75,'#c0c0c0');g2.addColorStop(1,'#6b7280');cx.fillStyle=g2;}
+      else cx.fillStyle=(col==='white')?'#ffffff':'#111111';
+      cx.fillRect(0,0,cv.width,cv.height);
+      imgRecolored=cv.toDataURL('image/png');
+      imgRecolorFor=base;
+      imgRecolorCol=col;
+      setImgSrc(imgRecolored);
+      layoutImg();
+      if(imgColor&&imgColor!==col)dsRecolorImg();
+    };
+    im2.onerror=function(){imgRecolorBusy=null;};
+    im2.src=base;
+  }
+  /* Which element the colour dots act on: the selected element; with no
+     selection, the text if it exists, else the design. */
+  function dsActiveColor(){
+    if(sel==='img')return imgColor;
+    if(sel==='txt')return txtColor;
+    if(txt)return txtColor;
+    if(imgActive)return imgColor;
+    return txtColor;
+  }
+  function dsApplyColor(col){
+    var target=sel||(txt?'txt':(imgActive?'img':null));
+    if(target==='img'){imgColor=col;dsLayout();}
+    else{txtColor=col;layoutTxt();dsLayout();}
+  }
   var pointers=new Map();
   var pinchDist=0,pinchSize=0,pinchMidX=0,pinchMidY=0,pinchTX=0,pinchTY=0;
   var dragTarget=null,dragSX=0,dragSY=0,dragOX=0,dragOY=0;
@@ -2191,21 +2283,18 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     if(im&&imgActive)target='img';
     else if(tx&&txt)target='txt';
     else{
-      /* tap on empty stage (not on a stage control) -> deselect */
-      if(e.target.closest('#ds-stage')&&!e.target.closest('.ds-topbtns')&&!e.target.closest('.ds-shapes')&&!e.target.closest('#ds-rotate')&&!e.target.closest('#ds-close')&&!e.target.closest('#ds-fontbtn')&&!e.target.closest('#ds-colors')&&!e.target.closest('#ds-sel')){if(sel){sel=null;layoutSel();}}
+      /* v123 (2): tap on empty stage (not on a stage control). The tap is
+         acted on at release (dsEndPointer) — NOT on touch-down, so a
+         two-finger pinch starting here keeps the selection; with no text
+         yet it opens the inline editor right away. The pointer is
+         registered so a pinch works from the empty stage too (v123 (1)). */
+      if(e.target.closest('#ds-stage')&&!e.target.closest('.ds-topbtns')&&!e.target.closest('.ds-shapes')&&!e.target.closest('#ds-rotate')&&!e.target.closest('#ds-close')&&!e.target.closest('#ds-fontbtn')&&!e.target.closest('#ds-colors')&&!e.target.closest('#ds-sel')){if(!editingTxt){tapStagePID=e.pointerId;tapStageSX=e.clientX;tapStageSY=e.clientY;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:'stage'});dsMaybeStartPinch();}}
       return;
     }
     sel=target;
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:target});
-    var sp=selPointers();
-    if(sp.length===2){
-      tapPID=null;
-      pinchDist=Math.hypot(sp[0].x-sp[1].x,sp[0].y-sp[1].y);
-      pinchSize=(target==='txt'?txtSize:imgScale);
-      pinchMidX=(sp[0].x+sp[1].x)/2;pinchMidY=(sp[0].y+sp[1].y)/2;
-      pinchTX=(target==='txt'?txtX:imgX);pinchTY=(target==='txt'?txtY:imgY);
-      dragTarget=null;
-    }else{
+    dsMaybeStartPinch();
+    if(!(pinchDist>0&&pinchTarget)){
       dragTarget=target;dragSX=e.clientX;dragSY=e.clientY;
       dragOX=(target==='txt'?txtX:imgX);dragOY=(target==='txt'?txtY:imgY);
       if(target==='txt'){tx.classList.add('dragging');tapPID=e.pointerId;tapSX=e.clientX;tapSY=e.clientY;}
@@ -2218,12 +2307,13 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     if(!pointers.has(e.pointerId))return;
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:pointers.get(e.pointerId).target});
     if(tapPID===e.pointerId&&Math.hypot(e.clientX-tapSX,e.clientY-tapSY)>10)tapPID=null;
-    var sp=selPointers();
-    if(sp.length===2&&pinchDist>0){
-      var d=Math.hypot(sp[0].x-sp[1].x,sp[0].y-sp[1].y);
-      var midX=(sp[0].x+sp[1].x)/2,midY=(sp[0].y+sp[1].y)/2;
+    if(tapStagePID===e.pointerId&&Math.hypot(e.clientX-tapStageSX,e.clientY-tapStageSY)>10)tapStagePID=null;
+    if(pointers.size===2&&pinchDist>0&&pinchTarget){
+      var pp=Array.from(pointers.values());
+      var d=Math.hypot(pp[0].x-pp[1].x,pp[0].y-pp[1].y);
+      var midX=(pp[0].x+pp[1].x)/2,midY=(pp[0].y+pp[1].y)/2;
       var ratio=d/pinchDist;
-      if(sel==='txt'){
+      if(pinchTarget==='txt'){
         var ns=Math.round(pinchSize*ratio);
         txtSize=Math.max(12,Math.min(120,ns));
         txtX=pinchTX+(midX-pinchMidX);
@@ -2246,10 +2336,19 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   });
   function dsEndPointer(e){
     var wasTap=(tapPID===e.pointerId);
-    tapPID=null;
+    var wasStageTap=(tapStagePID===e.pointerId);
+    tapPID=null;tapStagePID=null;
     pointers.delete(e.pointerId);
-    if(selPointers().length<2)pinchDist=0;
+    if(pointers.size<2){pinchDist=0;pinchTarget=null;}
     if(wasTap&&txt&&e.type==='pointerup')dsEditTxt();
+    /* v123 (2): a tap on the empty stage acts on release (not on
+       touch-down, so a two-finger pinch starting on the empty stage keeps
+       the selection): with no text yet it opens the inline editor right
+       away — no need to press "أضف نص" first; otherwise it deselects. */
+    if(wasStageTap&&e.type==='pointerup'){
+      if(!txt&&!editingTxt){if(sel){sel=null;}dsEditTxt();}
+      else if(sel){sel=null;layoutSel();}
+    }
     if(pointers.size===0){
       dragTarget=null;
       var im=$('ds-img'),tx=$('ds-txt');
@@ -2288,7 +2387,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       return;
     }
     var dot=t.closest?t.closest('.ds-dot'):null;
-    if(dot){txtColor=dot.dataset.col;layoutTxt();dsLayout();return;}
+    if(dot){dsApplyColor(dot.dataset.col);return;}
     if(t.id==='ds-save'){dsSend();return;}
     if(t.id==='ds-retry'){dsSend();return;}
     if(t.id==='ds-addtext'){dsEditTxt();return;}
@@ -2324,7 +2423,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var f=e.target.files&&e.target.files[0];if(!f)return;
     var rd=new FileReader();
     rd.onload=function(){
-      imgOrig=rd.result;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=true;
+      imgOrig=rd.result;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=true;imgColor=null;imgRecolored=null;imgRecolorFor=null;imgRecolorBusy=null;imgRecolorCol=null;
       imgX=0;imgY=0;
       setImgSrc(imgOrig);
       dsLayout();
