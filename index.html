@@ -524,7 +524,7 @@ html,body{overflow-x:clip}
 #ds-camvid.on{display:block}
 #ds-snapimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111;display:none;z-index:0}
 #ds-snapimg.on{display:block}
-#ds-mold{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.92);background:transparent;overflow:hidden;z-index:2;pointer-events:none}
+#ds-mold{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.92);background:transparent;overflow:hidden;z-index:2}
 #ds-mold.ds-circle{border-radius:50%}
 #ds-mold.ds-heart{border:none;overflow:visible}
 #ds-heartline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
@@ -535,9 +535,9 @@ html,body{overflow-x:clip}
 #ds-txt.dragging{cursor:grabbing}
 #ds-txt.col-gold{background:linear-gradient(180deg,#f9e08a,#b8860b 35%,#fff3b0 55%,#c9a227 75%,#8a6d1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 #ds-txt.col-silver{background:linear-gradient(180deg,#ffffff,#9ca3af 35%,#f8fafc 55%,#c0c0c0 75%,#6b7280);-webkit-background-clip:text;background-clip:text;color:transparent}
-#ds-txt.col-black{color:#111}
+#ds-txt.col-black{color:#111;text-shadow:0 0 7px rgba(255,255,255,.55),0 0 2px rgba(255,255,255,.8)}
 #ds-txt.col-white{color:#fff}
-.ds-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85);font-size:13px;line-height:1.7;pointer-events:none;white-space:nowrap}
+.ds-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85);font-size:13px;line-height:1.7;white-space:nowrap}
 #ds-nocam{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;text-align:center;max-width:92%;line-height:1.5}
 #ds-nocam[hidden]{display:none}
 #ds-close{position:absolute;top:10px;left:10px;z-index:7;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;font:800 16px/1 inherit;cursor:pointer}
@@ -1832,7 +1832,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   var shape='domino', dominoLandscape=true; /* v119: domino is landscape by default — width is the longer side */
   var imgOrig=null, imgProc=null, imgFracW=1, bgRemoved=false, imgActive=false;
   var imgScale=0.8, imgX=0, imgY=0;
-  var txt='', txtFont='A Suls', txtSize=28, txtColor='black', txtX=0, txtY=0;
+  var txt='', txtFont='A Suls', txtSize=28, txtColor='gold', txtX=0, txtY=0;
   /* v121: selection state + fonts split by language (Arabic vs Latin) */
   var sel=null; /* null | 'img' | 'txt' — the element the user controls */
   var ARABIC_FONTS=['A Suls','A Thuluth','Af Diwani','Az Topaz','Abdo Free','Aldahpi'];
@@ -2045,7 +2045,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     SHAPES.rect.w=15;SHAPES.rect.h=10;SHAPES.heart.w=10;SHAPES.heart.h=10;
     imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=false;imgColor=null;imgRecolored=null;imgRecolorFor=null;imgRecolorBusy=null;imgRecolorCol=null;
     imgScale=0.8;imgX=0;imgY=0;
-    txt='';txtFont='A Suls';txtSize=28;txtColor='black';txtX=0;txtY=0;
+    txt='';txtFont='A Suls';txtSize=28;txtColor='gold';txtX=0;txtY=0;
     sel=null;editingTxt=false;pinchDist=0;pinchTarget=null;dragTarget=null;pointers.clear();
     var ed=$('ds-txtedit');if(ed)ed.classList.remove('on');
     dsSnap=null;
