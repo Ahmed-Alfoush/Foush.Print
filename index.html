@@ -519,7 +519,7 @@ html,body{overflow-x:clip}
 /* Fullscreen studio: camera fills the whole screen; controls in a bottom panel */
 #ds-full{position:fixed;inset:0;z-index:300;background:#111;display:flex;flex-direction:column}
 #ds-full [hidden]{display:none!important}
-#ds-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#111}
+#ds-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#111;touch-action:none}
 #ds-camvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111;display:none;z-index:0}
 #ds-camvid.on{display:block}
 #ds-snapimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111;display:none;z-index:0}
@@ -542,20 +542,27 @@ html,body{overflow-x:clip}
 #ds-nocam[hidden]{display:none}
 #ds-close{position:absolute;top:10px;left:10px;z-index:7;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;font:800 16px/1 inherit;cursor:pointer}
 .ds-topbtns{position:absolute;top:10px;left:52px;z-index:7;display:flex;gap:8px;flex-wrap:wrap}
-.ds-topbtns button{border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:8px 12px;font:800 12px/1 inherit;cursor:pointer}
+.ds-topbtns button{border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:6px 9px;font:800 11px/1 inherit;cursor:pointer}
 .ds-topbtns button[hidden]{display:none}
 /* v120: small floating rotate icon, top-left of the stage (TikTok-style: transparent, no border, no background) */
 #ds-rotate{position:absolute;top:52px;left:10px;z-index:8;width:40px;height:40px;padding:0;border:none;background:transparent;cursor:pointer;opacity:.9;display:flex;align-items:center;justify-content:center}
 #ds-rotate svg{width:24px;height:24px;display:block;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 #ds-rotate:active{opacity:1;transform:scale(.92)}
+/* v121: selection outline + delete button, colour dots above the mold, 'غيّر الفونت' button below it */
+#ds-sel{position:absolute;z-index:6;border:2px dashed rgba(255,255,255,.95);border-radius:6px;pointer-events:none}
+#ds-del{position:absolute;top:-14px;right:-14px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(220,38,38,.92);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:0}
+#ds-del svg{width:16px;height:16px;display:block;pointer-events:none}
+#ds-colors{position:absolute;z-index:7;display:flex;gap:8px;left:50%;transform:translateX(-50%)}
+#ds-fontbtn{position:absolute;z-index:7;left:50%;transform:translateX(-50%);border:1px solid rgba(255,255,255,.65);background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:8px 16px;font:800 13px/1 inherit;cursor:pointer;white-space:nowrap}
+.ds-shapes::-webkit-scrollbar{display:none}
 /* TikTok-style shape toolbar: floats over the camera, right side, transparent, no borders */
-.ds-shapes{position:absolute;top:50%;right:6px;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:10px;background:transparent}
+.ds-shapes{position:absolute;top:50%;right:6px;transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;max-height:calc(100% - 12px);overflow-y:auto;scrollbar-width:none}
 .ds-shapes .tb-title{font-size:10px;color:rgba(255,255,255,.75);font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5)}
-.ds-shape{width:62px;padding:2px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.ds-shape svg{width:26px;height:26px;display:block;opacity:.8;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
-.ds-shape.on svg{width:28px;height:28px;opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
-.ds-shape span{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.85);text-align:center;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-.ds-shape .size{font-size:9px;font-weight:600;color:rgba(255,255,255,.75);direction:ltr;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.ds-shape{width:60px;padding:1px;border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.ds-shape svg{width:22px;height:22px;display:block;opacity:.8;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.ds-shape.on svg{width:24px;height:24px;opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.ds-shape span{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.85);text-align:center;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.ds-shape .size{font-size:8px;font-weight:600;color:rgba(255,255,255,.75);direction:ltr;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 .ds-shape.on span,.ds-shape.on .size{color:#fff}
 /* Bottom control panel */
 #ds-panel{background:rgba(20,16,30,.94);color:#fff;padding:6px 14px calc(10px + env(safe-area-inset-bottom));overflow-y:auto;max-height:46vh;flex:0 0 auto}
@@ -833,10 +840,11 @@ studio(){return `<div id="ds-full">
 <button type="button" id="ds-camoff" hidden>✕ اقفل الكاميرا</button>
 <button type="button" id="ds-snap">📸 خد لقطة</button>
 <button type="button" id="ds-backcam" hidden>🔄 ارجع للكاميرا</button>
+<button type="button" id="ds-reset">↺ ابدأ من الأول</button>
 </div>
 <div class="ds-shapes" id="ds-shapes">
 <div class="tb-title">الشكل</div>
-<button type="button" class="ds-shape on" data-shape="domino"><svg viewBox="0 0 48 48"><rect x="4" y="15" width="40" height="18" rx="5" fill="#fff"/><rect x="22.5" y="15" width="2.5" height="18" fill="#1f2937"/><circle cx="13" cy="24" r="2.8" fill="#1f2937"/><circle cx="33" cy="19" r="2.8" fill="#1f2937"/><circle cx="33" cy="29" r="2.8" fill="#1f2937"/></svg><span>قطع دومينو</span><span class="size">4.7 × 2.3 سم</span></button>
+<button type="button" class="ds-shape on" data-shape="domino"><svg viewBox="0 0 48 48"><g transform="rotate(13 30 22)"><rect x="21" y="6" width="18" height="32" rx="4" fill="#d1d5db"/><rect x="21" y="21" width="18" height="2" fill="#9ca3af"/><circle cx="34" cy="13" r="2.4" fill="#9ca3af"/><circle cx="34" cy="31" r="2.4" fill="#9ca3af"/></g><rect x="9" y="10" width="18" height="32" rx="4" fill="#fff"/><rect x="9" y="25" width="18" height="2" fill="#1f2937"/><circle cx="18" cy="18" r="2.6" fill="#1f2937"/><circle cx="14" cy="31" r="2.4" fill="#1f2937"/><circle cx="22" cy="37" r="2.4" fill="#1f2937"/></svg><span>قطع دومينو</span><span class="size">4.7 × 2.3 سم</span></button>
 <button type="button" class="ds-shape" data-shape="box"><svg viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="14" rx="1.5" fill="#fff"/><path d="M10 22 L38 22 L42 37 L6 37 Z" fill="#fff"/><path d="M14 25.5 L34 25.5 L37 34 L11 34 Z" fill="#1f2937" fill-opacity="0.55"/><rect x="20" y="3" width="8" height="3" rx="1.5" fill="#c9a227"/><rect x="14" y="19.5" width="5" height="3" rx="1.5" fill="#c9a227"/><rect x="29" y="19.5" width="5" height="3" rx="1.5" fill="#c9a227"/><circle cx="24" cy="35.5" r="1.8" fill="#c9a227"/></svg><span>علبة دومينو</span><span class="size">18 × 10 سم</span></button>
 <button type="button" class="ds-shape" data-shape="stand"><svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="15" rx="2" fill="#fff"/><path d="M6 29 L3 36 L45 36 L42 29 Z" fill="#fff"/></svg><span>استاند مكتب</span><span class="size">25 × 11 سم</span></button>
 <button type="button" class="ds-shape" data-shape="circle"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#fff"/></svg><span>دايرة</span><span class="size">طول × عرض</span></button>
@@ -844,6 +852,9 @@ studio(){return `<div id="ds-full">
 <button type="button" class="ds-shape" data-shape="rect"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="20" rx="4" fill="#fff"/></svg><span>مستطيل</span><span class="size">طول × عرض</span></button>
 <button type="button" class="ds-shape" data-shape="heart"><svg viewBox="0 0 48 48"><path d="M24 41 C12 32 7 25 7 17.5 C7 11.5 11.5 7.5 16.5 7.5 C20 7.5 22.8 9.5 24 12.5 C25.2 9.5 28 7.5 31.5 7.5 C36.5 7.5 41 11.5 41 17.5 C41 25 36 32 24 41 Z" fill="#fff"/></svg><span>قلب</span><span class="size">طول × عرض</span></button>
 </div>
+<div id="ds-colors"><button type="button" class="ds-dot gold" data-col="gold" aria-label="ذهبي لامع"></button><button type="button" class="ds-dot silver" data-col="silver" aria-label="فضي لامع"></button><button type="button" class="ds-dot black on" data-col="black" aria-label="أسود"></button><button type="button" class="ds-dot white" data-col="white" aria-label="أبيض"></button></div>
+<button type="button" id="ds-fontbtn" hidden>غيّر الفونت</button>
+<div id="ds-sel" hidden><button type="button" id="ds-del" aria-label="احذف العنصر"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="#fff"/></svg></button></div>
 </div>
 <div id="ds-panel">
 <button type="button" class="ds-panel-toggle" id="ds-ptoggle">⌄ إخفاء اللوحة</button>
@@ -865,8 +876,7 @@ studio(){return `<div id="ds-full">
 <div class="ds-row"><label style="margin:0">الخط</label><select id="ds-font" style="flex:1"><option value="A Suls">A Suls</option><option value="A Thuluth">A Thuluth</option><option value="Af Diwani">Af Diwani</option><option value="Az Topaz">Az Topaz</option><option value="Abdo Free">Abdo Free</option><option value="Aldahpi">Aldahpi</option><option value="Milkshake">Milkshake</option><option value="Joseph Sophia">Joseph Sophia</option><option value="Alex Brush">Alex Brush</option><option value="Amoresa">Amoresa</option><option value="Amoitar">Amoitar</option></select></div>
 <label>حجم النص</label>
 <div class="ds-row"><input id="ds-textsize" type="range" min="12" max="120" step="1" value="28"><b id="ds-textsize-lab">28</b></div>
-<label>لون النص</label>
-<div class="ds-row" id="ds-colors"><button type="button" class="ds-dot gold" data-col="gold" aria-label="ذهبي لامع"></button><button type="button" class="ds-dot silver" data-col="silver" aria-label="فضي لامع"></button><button type="button" class="ds-dot black on" data-col="black" aria-label="أسود"></button><button type="button" class="ds-dot white" data-col="white" aria-label="أبيض"></button></div>
+
 <div class="ds-row" style="margin-top:14px"><button type="button" class="btn" id="ds-save">💾 احفظ وابعت واتساب</button><button type="button" class="btn o" id="ds-retry" hidden>🔄 حاول تاني</button></div>
 <p class="ds-ok" id="ds-ok"></p>
 
@@ -1823,6 +1833,13 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   var imgOrig=null, imgProc=null, imgFracW=1, bgRemoved=false, imgActive=false;
   var imgScale=0.8, imgX=0, imgY=0;
   var txt='', txtFont='A Suls', txtSize=28, txtColor='black', txtX=0, txtY=0;
+  /* v121: selection state + fonts split by language (Arabic vs Latin) */
+  var sel=null; /* null | 'img' | 'txt' — the element the user controls */
+  var ARABIC_FONTS=['A Suls','A Thuluth','Af Diwani','Az Topaz','Abdo Free','Aldahpi'];
+  var LATIN_FONTS=['Milkshake','Joseph Sophia','Alex Brush','Amoresa','Amoitar'];
+  function dsIsArabic(s){return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(s||'');}
+  function dsFontSet(){if(dsIsArabic(txt))return ARABIC_FONTS;if(/[A-Za-z]/.test(txt||''))return LATIN_FONTS;return ARABIC_FONTS;}
+  function dsSyncFontOptions(){var fs=$('ds-font');if(!fs)return;var set=dsFontSet();if(set.indexOf(txtFont)<0)txtFont=set[0];var cur=[];for(var i=0;i<fs.options.length;i++)cur.push(fs.options[i].value);if(cur.length===set.length&&cur.every(function(v,j){return v===set[j];})){if(fs.value!==txtFont)fs.value=txtFont;return;}fs.innerHTML=set.map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('');fs.value=txtFont;}
   var dsStream=null, dsCamOn=false, dsCamTried=false, dsSnap=null;
   var jspdfLoading=null;
   function $(id){return document.getElementById(id);}
@@ -1834,7 +1851,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   function moldRect(){
     var st=$('ds-stage');if(!st)return {w:280,h:280};
     var sw=st.clientWidth, shh=st.clientHeight;
-    var availW=Math.max(100,sw-104), availH=Math.max(100,shh-72);
+    var availW=Math.max(100,sw-104), availH=Math.max(100,shh-150); /* v121: room for the colour dots above the mold + the font button below it */
     var wh=shapeWH();
     var s=Math.min(availW/wh.w,availH/wh.h);
     return {w:Math.max(40,Math.round(wh.w*s)),h:Math.max(40,Math.round(wh.h*s))};
@@ -1851,6 +1868,8 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var mr=moldRect();
     var w=imgScale*Math.min(mr.w,mr.h);if(bgRemoved&&imgFracW>0&&imgFracW<1)w=w/imgFracW;
     var nat=imgNat();var h=nat?w*nat.h/nat.w:w;
+    /* v121: the design must never grow bigger than the mold */
+    var k2=Math.min(1,mr.w/w,mr.h/h);w*=k2;h*=k2;
     return {w:w,h:h,mw:mr.w,mh:mr.h};
   }
   function clampImg(){
@@ -1868,6 +1887,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     clampImg();
     im.style.left='calc(50% + '+imgX+'px)';
     im.style.top='calc(50% + '+imgY+'px)';
+    layoutSel();
   }
   function layoutTxt(){
     var t=$('ds-txt');if(!t)return;
@@ -1881,11 +1901,15 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     t.className='col-'+txtColor;
     var mr=moldRect();
     var tw=t.offsetWidth||0,th=t.offsetHeight||0;
+    /* v121: the text must never grow bigger than the mold */
+    for(var ci=0;ci<3&&(tw>mr.w||th>mr.h)&&txtSize>12;ci++){txtSize=Math.max(12,Math.floor(txtSize*Math.min(mr.w/tw,mr.h/th)));t.style.fontSize=txtSize+'px';tw=t.offsetWidth||0;th=t.offsetHeight||0;}
+    var tsl2=$('ds-textsize');if(tsl2)tsl2.value=txtSize;var tlab2=$('ds-textsize-lab');if(tlab2)tlab2.textContent=txtSize;
     var mx=Math.max(0,(mr.w-tw)/2),my=Math.max(0,(mr.h-th)/2);
     if(txtX>mx)txtX=mx;if(txtX<-mx)txtX=-mx;
     if(txtY>my)txtY=my;if(txtY<-my)txtY=-my;
     t.style.left='calc(50% + '+txtX+'px)';
     t.style.top='calc(50% + '+txtY+'px)';
+    layoutSel();
   }
   /* v117: inline on-stage text editing — tap the text to edit it where it is. */
   var editingTxt=false;
@@ -1957,7 +1981,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var isl=$('ds-imgsize');if(isl&&parseFloat(isl.value)!==imgScale)isl.value=imgScale;
     var ilab=$('ds-imgsize-lab');if(ilab)ilab.textContent=Math.round(imgScale*100)+'%';
     /* v117: panel text input removed — text is edited on the stage */
-    var fs=$('ds-font');if(fs&&fs.value!==txtFont)fs.value=txtFont;
+    dsSyncFontOptions(); /* v121: font list follows the text language */
     var tsl=$('ds-textsize');if(tsl&&parseInt(tsl.value,10)!==txtSize)tsl.value=txtSize;
     var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;
     document.querySelectorAll('.ds-shape').forEach(function(x){x.classList.toggle('on',x.dataset.shape===shape);});
@@ -1968,6 +1992,60 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     layoutImg();layoutTxt();
     var emp=$('ds-empty');if(emp)emp.style.display=(imgActive||txt||editingTxt)?'none':'block';
     dsCamUI();dsSnapUI();
+    layoutStageChrome();
+  }
+  /* v121 (1): selection outline — a dashed border around the selected
+     element (text or design), positioned over it on the stage. */
+  function layoutSel(){
+    var s=$('ds-sel');if(!s)return;
+    if(editingTxt||!sel||(sel==='txt'&&!txt)||(sel==='img'&&!imgActive)){s.hidden=true;return;}
+    var st=$('ds-stage');if(!st){s.hidden=true;return;}
+    var mr=moldRect();
+    var ml=(st.clientWidth-mr.w)/2,mt=(st.clientHeight-mr.h)/2;
+    var w,h,ox,oy;
+    if(sel==='img'){var d=imgDims();w=d.w;h=d.h;ox=imgX;oy=imgY;}
+    else{var t=$('ds-txt');if(!t){s.hidden=true;return;}w=t.offsetWidth;h=t.offsetHeight;ox=txtX;oy=txtY;}
+    if(!(w>0&&h>0)){s.hidden=true;return;}
+    s.hidden=false;
+    s.style.left=(ml+mr.w/2+ox-w/2-6)+'px';
+    s.style.top=(mt+mr.h/2+oy-h/2-6)+'px';
+    s.style.width=(w+12)+'px';
+    s.style.height=(h+12)+'px';
+  }
+  /* v121 (7)(5): colour dots float just above the mold's top edge;
+     the "غيّر الفونت" button sits just below the mold's bottom edge. */
+  function layoutStageChrome(){
+    var st=$('ds-stage');if(!st)return;
+    var mr=moldRect();
+    var mTop=(st.clientHeight-mr.h)/2,mBot=(st.clientHeight+mr.h)/2;
+    var cols=$('ds-colors');
+    if(cols)cols.style.top=Math.max(44,mTop-38)+'px';
+    var fb=$('ds-fontbtn');
+    if(fb){fb.hidden=!txt;fb.style.top=(mBot+8)+'px';}
+    layoutSel();
+  }
+  /* v121 (3): delete the selected element (text or design). */
+  function dsDeleteSel(){
+    if(sel==='txt'){txt='';txtX=0;txtY=0;}
+    else if(sel==='img'){imgActive=false;imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgScale=0.8;imgX=0;imgY=0;}
+    else return;
+    sel=null;dsLayout();
+  }
+  /* v121 (10): start over — everything back to the initial state. */
+  function dsReset(){
+    shape='domino';dominoLandscape=true;
+    SHAPES.box.w=18;SHAPES.box.h=10;SHAPES.stand.w=25;SHAPES.stand.h=11;
+    SHAPES.circle.w=10;SHAPES.circle.h=10;SHAPES.square.w=10;SHAPES.square.h=10;
+    SHAPES.rect.w=15;SHAPES.rect.h=10;SHAPES.heart.w=10;SHAPES.heart.h=10;
+    imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=false;
+    imgScale=0.8;imgX=0;imgY=0;
+    txt='';txtFont='A Suls';txtSize=28;txtColor='black';txtX=0;txtY=0;
+    sel=null;editingTxt=false;pinchDist=0;dragTarget=null;pointers.clear();
+    var ed=$('ds-txtedit');if(ed)ed.classList.remove('on');
+    dsSnap=null;
+    var si=$('ds-snapimg');if(si){si.classList.remove('on');si.hidden=true;si.removeAttribute('src');}
+    dsErr('');var okEl=$('ds-ok');if(okEl)okEl.textContent='';
+    dsStartCamera();dsLayout();
   }
   window.dsLayout=dsLayout;
   /* If the studio route was already rendered before this IIFE defined
@@ -2093,14 +2171,17 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     img.onerror=function(){cb(null,1);};
     img.src=src;
   }
-  /* Drag (one finger) + pinch (two fingers) for the text; drag for the image.
-     Pointer Events with a per-pointer map so two simultaneous touches work. */
+  /* v121: drag (one finger) + pinch (two fingers) for the SELECTED element
+     only (text or design). The stage has touch-action:none, so a pinch never
+     zooms the page; with no element selected a pinch does nothing.
+     Pointer Events with a per-pointer map so two simultaneous touches work.
+     Tapping an empty part of the stage deselects. */
   var pointers=new Map();
   var pinchDist=0,pinchSize=0,pinchMidX=0,pinchMidY=0,pinchTX=0,pinchTY=0;
   var dragTarget=null,dragSX=0,dragSY=0,dragOX=0,dragOY=0;
-  function txtPointers(){
+  function selPointers(){
     var out=[];
-    pointers.forEach(function(p){if(p.target==='txt')out.push(p);});
+    pointers.forEach(function(p){if(p.target===sel)out.push(p);});
     return out;
   }
   document.addEventListener('pointerdown',function(e){
@@ -2109,43 +2190,55 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var target=null;
     if(im&&imgActive)target='img';
     else if(tx&&txt)target='txt';
-    else return;
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:target});
-    if(target==='txt'){
-      var tp=txtPointers();
-      if(tp.length===2){
-        tapPID=null;
-        pinchDist=Math.hypot(tp[0].x-tp[1].x,tp[0].y-tp[1].y);
-        pinchSize=txtSize;
-        pinchMidX=(tp[0].x+tp[1].x)/2;pinchMidY=(tp[0].y+tp[1].y)/2;
-        pinchTX=txtX;pinchTY=txtY;
-        dragTarget=null;
-      }else if(tp.length===1){
-        dragTarget='txt';dragSX=e.clientX;dragSY=e.clientY;dragOX=txtX;dragOY=txtY;
-        tx.classList.add('dragging');
-        tapPID=e.pointerId;tapSX=e.clientX;tapSY=e.clientY;
-      }
-    }else{
-      dragTarget='img';dragSX=e.clientX;dragSY=e.clientY;dragOX=imgX;dragOY=imgY;
-      im.classList.add('dragging');
+    else{
+      /* tap on empty stage (not on a stage control) -> deselect */
+      if(e.target.closest('#ds-stage')&&!e.target.closest('.ds-topbtns')&&!e.target.closest('.ds-shapes')&&!e.target.closest('#ds-rotate')&&!e.target.closest('#ds-close')&&!e.target.closest('#ds-fontbtn')&&!e.target.closest('#ds-colors')&&!e.target.closest('#ds-sel')){if(sel){sel=null;layoutSel();}}
+      return;
     }
+    sel=target;
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:target});
+    var sp=selPointers();
+    if(sp.length===2){
+      tapPID=null;
+      pinchDist=Math.hypot(sp[0].x-sp[1].x,sp[0].y-sp[1].y);
+      pinchSize=(target==='txt'?txtSize:imgScale);
+      pinchMidX=(sp[0].x+sp[1].x)/2;pinchMidY=(sp[0].y+sp[1].y)/2;
+      pinchTX=(target==='txt'?txtX:imgX);pinchTY=(target==='txt'?txtY:imgY);
+      dragTarget=null;
+    }else{
+      dragTarget=target;dragSX=e.clientX;dragSY=e.clientY;
+      dragOX=(target==='txt'?txtX:imgX);dragOY=(target==='txt'?txtY:imgY);
+      if(target==='txt'){tx.classList.add('dragging');tapPID=e.pointerId;tapSX=e.clientX;tapSY=e.clientY;}
+      else im.classList.add('dragging');
+    }
+    layoutSel();
     e.preventDefault();
   });
   window.addEventListener('pointermove',function(e){
     if(!pointers.has(e.pointerId))return;
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:pointers.get(e.pointerId).target});
     if(tapPID===e.pointerId&&Math.hypot(e.clientX-tapSX,e.clientY-tapSY)>10)tapPID=null;
-    var tp=txtPointers();
-    if(tp.length===2&&pinchDist>0){
-      var d=Math.hypot(tp[0].x-tp[1].x,tp[0].y-tp[1].y);
-      var midX=(tp[0].x+tp[1].x)/2,midY=(tp[0].y+tp[1].y)/2;
-      var ns=Math.round(pinchSize*d/pinchDist);
-      txtSize=Math.max(12,Math.min(120,ns));
-      txtX=pinchTX+(midX-pinchMidX);
-      txtY=pinchTY+(midY-pinchMidY);
-      layoutTxt();
-      var tsl=$('ds-textsize');if(tsl)tsl.value=txtSize;
-      var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;
+    var sp=selPointers();
+    if(sp.length===2&&pinchDist>0){
+      var d=Math.hypot(sp[0].x-sp[1].x,sp[0].y-sp[1].y);
+      var midX=(sp[0].x+sp[1].x)/2,midY=(sp[0].y+sp[1].y)/2;
+      var ratio=d/pinchDist;
+      if(sel==='txt'){
+        var ns=Math.round(pinchSize*ratio);
+        txtSize=Math.max(12,Math.min(120,ns));
+        txtX=pinchTX+(midX-pinchMidX);
+        txtY=pinchTY+(midY-pinchMidY);
+        layoutTxt();
+        var tsl=$('ds-textsize');if(tsl)tsl.value=txtSize;
+        var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;
+      }else{
+        var ns2=pinchSize*ratio;
+        imgScale=Math.max(0.2,Math.min(1.5,ns2));
+        imgX=pinchTX+(midX-pinchMidX);imgY=pinchTY+(midY-pinchMidY);
+        layoutImg();
+        var isl=$('ds-imgsize');if(isl)isl.value=imgScale;
+        var ilab=$('ds-imgsize-lab');if(ilab)ilab.textContent=Math.round(imgScale*100)+'%';
+      }
       return;
     }
     if(dragTarget==='img'){imgX=dragOX+(e.clientX-dragSX);imgY=dragOY+(e.clientY-dragSY);layoutImg();}
@@ -2155,7 +2248,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var wasTap=(tapPID===e.pointerId);
     tapPID=null;
     pointers.delete(e.pointerId);
-    if(txtPointers().length<2)pinchDist=0;
+    if(selPointers().length<2)pinchDist=0;
     if(wasTap&&txt&&e.type==='pointerup')dsEditTxt();
     if(pointers.size===0){
       dragTarget=null;
@@ -2175,12 +2268,13 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       return;
     }
     var sh=t.closest?t.closest('.ds-shape'):null;
-    if(sh){shape=sh.dataset.shape;imgX=0;imgY=0;txtX=0;txtY=0;dsLayout();return;}
-    if(t.id==='ds-rotate'){if(shape==='domino')dominoLandscape=!dominoLandscape;else if(shape==='box'||shape==='rect'){var s2=SHAPES[shape];var tw=s2.w;s2.w=s2.h;s2.h=tw;}imgX=0;imgY=0;txtX=0;txtY=0;dsLayout();return;}
+    if(sh){shape=sh.dataset.shape;imgX=0;imgY=0;txtX=0;txtY=0;sel=null;dsLayout();return;}
+    if(t.id==='ds-rotate'){if(shape==='domino')dominoLandscape=!dominoLandscape;else if(shape==='box'||shape==='rect'){var s2=SHAPES[shape];var tw=s2.w;s2.w=s2.h;s2.h=tw;}imgX=0;imgY=0;txtX=0;txtY=0;sel=null;dsLayout();return;}
     if(t.id==='ds-cam'){dsStartCamera();return;}
     if(t.id==='ds-camoff'){dsStopCamera();return;}
     if(t.id==='ds-snap'){dsSnapshot();return;}
     if(t.id==='ds-backcam'){dsBackToCam();return;}
+    if(t.id==='ds-reset'){dsReset();return;}
     if(t.id==='ds-trybtn'){var f=$('ds-file');if(f)f.click();return;}
     if(t.id==='ds-bgbtn'){
       if(!imgActive)return;
@@ -2198,6 +2292,9 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     if(t.id==='ds-save'){dsSend();return;}
     if(t.id==='ds-retry'){dsSend();return;}
     if(t.id==='ds-addtext'){dsEditTxt();return;}
+    if(t.id==='ds-fontbtn'){if(!txt)return;var fset=dsFontSet();var fi=fset.indexOf(txtFont);txtFont=fset[(fi+1)%fset.length];loadFonts();layoutTxt();dsLayout();return;}
+    var del=t.closest?t.closest('#ds-del'):null;
+    if(del){dsDeleteSel();return;}
   });
   document.addEventListener('input',function(e){
     var id=e.target.id;
@@ -2216,7 +2313,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       dsLayout();return;
     }
     if(id==='ds-imgsize'){var s2=parseFloat(e.target.value);if(s2>0){imgScale=s2;layoutImg();var ilab=$('ds-imgsize-lab');if(ilab)ilab.textContent=Math.round(imgScale*100)+'%';}return;}
-    if(id==='ds-txtedit'){txt=e.target.value;layoutTxt();e.target.size=Math.max(3,e.target.value.length+4);return;}
+    if(id==='ds-txtedit'){txt=e.target.value;layoutTxt();dsSyncFontOptions();e.target.size=Math.max(3,e.target.value.length+4);return;}
     if(id==='ds-font'){txtFont=e.target.value;loadFonts();layoutTxt();return;}
     if(id==='ds-textsize'){var ts=parseInt(e.target.value,10);if(ts>0){txtSize=ts;layoutTxt();var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;}return;}
   });
