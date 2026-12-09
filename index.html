@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>try{var _t=localStorage.getItem("fp-theme");document.documentElement.dataset.theme=(_t==="light"||_t==="dark")?_t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <title>Foush Print | مطبعة وطباعة استيكرات وكروت بيزنس في الإسكندرية</title>
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/Ahmed-Alfoush/Foush.Print/main/images/logo-icon.png">
@@ -241,7 +241,7 @@ header .w{height:60px}
 .morebar>span{font-weight:800;font-size:14px;white-space:nowrap}
 .mstrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
 .mstrip::-webkit-scrollbar{display:none}
-.mstrip button{flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:2px solid transparent;background-size:cover;background-position:center;cursor:pointer;padding:0}
+.mstrip button{flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:2px solid transparent;background-color:#241f31;background-size:cover;background-position:center;cursor:pointer;padding:0}
 .mstrip button.on{border-color:var(--gold)}
 .show-trust{margin-top:18px;font-size:13px;font-weight:700;color:#ffffffb3}
 @media(max-width:640px){.pcard{max-width:340px}.pname{font-size:18px}.pprice{font-size:20px}}
@@ -416,6 +416,11 @@ body.novhead .vshow{min-height:calc(100svh - 40px)}
 #fp-install span{flex:1}
 #fp-install-btn{flex:none;background:#fff;color:#7c3aed;border:0;border-radius:999px;padding:8px 16px;font:800 13px/1 var(--fd);cursor:pointer}
 #fp-install-close{flex:none;background:transparent;color:#fff;border:0;font-size:18px;line-height:1;cursor:pointer;padding:4px}
+#fp-notify{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:998;display:flex;align-items:center;gap:10px;background:#7c3aed;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);font:700 14px/1.5 var(--fd)}
+#fp-notify[hidden]{display:none}
+#fp-notify span{flex:1}
+#fp-notify-btn{flex:none;background:#fff;color:#7c3aed;border:0;border-radius:999px;padding:8px 16px;font:800 13px/1 var(--fd);cursor:pointer}
+#fp-notify-close{flex:none;background:transparent;color:#fff;border:0;font-size:18px;line-height:1;cursor:pointer;padding:4px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#171207;color:#fff;padding:12px 20px;border-radius:999px;font:700 15px var(--fd);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -426,7 +431,7 @@ body.novhead .vshow{min-height:calc(100svh - 40px)}
 .spotglow{position:absolute;left:50%;top:80px;transform:translateX(-50%);width:520px;height:520px;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,236,190,.28),rgba(255,236,190,0) 65%)}
 
 /* ===== v34: real lamp fixture + stage beam, overflow fix, order button ===== */
-html,body{overflow-x:clip}
+html,body{overflow-x:clip;touch-action:pan-x pan-y} /* v128 (4): scroll kept, browser pinch/double-tap zoom off site-wide */
 .vshow.spotshow{padding-top:88px}
 .spotlamp{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none}
 .stagebeam{position:absolute;top:72px;bottom:0;left:50%;transform:translateX(-50%);width:340px;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,244,214,.34),rgba(255,244,214,.12) 55%,rgba(255,244,214,0));clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(2px)}
@@ -464,7 +469,7 @@ html,body{overflow-x:clip}
 #logomeasure input[type=number]{width:84px;padding:8px 10px;border-radius:10px;border:2px solid #fff;background:#fff;color:#111;font:800 16px/1 inherit;text-align:center}
 #logomeasure .lm-sizebtn{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:800 14px/1 inherit;cursor:pointer}
 #logomeasure .lm-sizebtn.on{background:#fff;color:#111}
-#logomeasure .lm-stage{position:relative;width:min(92vw,460px);height:min(52vh,360px);margin:14px auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden}
+#logomeasure .lm-stage{position:relative;width:min(92vw,460px);height:min(52vh,360px);margin:14px auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;touch-action:none} /* v129 (2): two-finger pinch on the stage scales the logo — the browser must not take the gesture */
 #lm-rect{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.95);background:transparent;border-radius:6px}
 #lm-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
 #logomeasure .lm-hint{font-size:13px;opacity:.9;max-width:420px;margin:10px auto 0;line-height:1.7}
@@ -548,13 +553,13 @@ html,body{overflow-x:clip}
 #ds-heartline[hidden]{display:none}
 #ds-img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;z-index:2;pointer-events:auto}
 #ds-img.dragging{cursor:grabbing}
-#ds-txt{position:absolute;width:max-content;left:50%;top:50%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;white-space:pre-wrap;overflow-wrap:break-word;direction:rtl;unicode-bidi:plaintext;text-align:center;line-height:1.25;user-select:none;z-index:2;pointer-events:auto;font-weight:700}
-#ds-txt.dragging{cursor:grabbing}
-#ds-txt.col-gold{background:linear-gradient(180deg,#f9e08a,#b8860b 35%,#fff3b0 55%,#c9a227 75%,#8a6d1a);-webkit-background-clip:text;background-clip:text;color:transparent}
-#ds-txt.col-silver{background:linear-gradient(180deg,#ffffff,#9ca3af 35%,#f8fafc 55%,#c0c0c0 75%,#6b7280);-webkit-background-clip:text;background-clip:text;color:transparent}
-#ds-txt.col-gold,#ds-txt.col-silver{padding:.14em .18em}
-#ds-txt.col-black{color:#111;text-shadow:0 0 7px rgba(255,255,255,.55),0 0 2px rgba(255,255,255,.8)}
-#ds-txt.col-white{color:#fff}
+.ds-txt{position:absolute;width:max-content;left:50%;top:50%;transform:translate(-50%,-50%);cursor:grab;touch-action:none;white-space:pre-wrap;overflow-wrap:break-word;direction:rtl;unicode-bidi:plaintext;text-align:center;line-height:1.25;user-select:none;z-index:2;pointer-events:auto;font-weight:700}
+.ds-txt.dragging{cursor:grabbing}
+.ds-txt.col-gold{background:linear-gradient(180deg,#f9e08a,#b8860b 35%,#fff3b0 55%,#c9a227 75%,#8a6d1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ds-txt.col-silver{background:linear-gradient(180deg,#ffffff,#9ca3af 35%,#f8fafc 55%,#c0c0c0 75%,#6b7280);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ds-txt.col-gold,.ds-txt.col-silver{padding:.14em .18em}
+.ds-txt.col-black{color:#111;text-shadow:0 0 7px rgba(255,255,255,.55),0 0 2px rgba(255,255,255,.8)}
+.ds-txt.col-white{color:#fff}
 .ds-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85);font-size:13px;line-height:1.7;white-space:nowrap}
 #ds-nocam{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;text-align:center;max-width:92%;line-height:1.5}
 #ds-nocam[hidden]{display:none}
@@ -611,7 +616,7 @@ html,body{overflow-x:clip}
 #ds-panel select,#ds-panel input[type=text]{background:#fff;color:#111}
 #ds-panel .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 /* v117: inline on-stage text editor + Drive-submit success line */
-#ds-txtedit{position:absolute;z-index:5;display:none;background:rgba(0,0,0,.55);color:#fff;border:1.5px dashed rgba(255,255,255,.85);border-radius:8px;padding:2px 10px;text-align:center;font-weight:700;outline:none;min-width:140px;pointer-events:auto;resize:none;overflow:hidden;white-space:pre-wrap;line-height:1.25;direction:rtl;unicode-bidi:plaintext}
+#ds-txtedit{position:absolute;z-index:5;display:none;background:rgba(0,0,0,.55);color:#fff;border:1.5px dashed rgba(255,255,255,.85);border-radius:8px;padding:2px 10px;text-align:center;font-weight:700;outline:none;min-width:140px;pointer-events:auto;resize:none;overflow:hidden;white-space:pre-wrap;line-height:1.25;min-height:1.4em;direction:rtl;unicode-bidi:plaintext} /* v128 (2): the editor can never render as a thin strip */
 #ds-txtedit.on{display:block}
 .ds-ok{color:#4ade80;font-size:13px;min-height:18px;margin:6px 0 0}
 #lm-pop-x{position:absolute;top:8px;inset-inline-end:10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:14px;cursor:pointer;line-height:1}
@@ -745,6 +750,7 @@ img,.im,.big,.pimg,.vimg{-webkit-touch-callout:none;-webkit-user-select:none;use
 <script>try{var c=JSON.parse(localStorage.getItem("fpd")||"null");if(c&&c.t&&Date.now()-c.t<600000&&c.csv)document.getElementById("ld").remove()}catch(e){}</script>
 <script>setTimeout(function(){var l=document.getElementById("ld");if(l)l.classList.add("off")},6000)</script>
 <div id="fp-install" hidden><span id="fp-install-text">ثبّت تطبيق فوش برنت على موبايلك</span><button type="button" id="fp-install-btn">ثبّت التطبيق</button><button type="button" id="fp-install-close" aria-label="إغلاق">×</button></div>
+<div id="fp-notify" hidden><span>فعّل الإشعارات عشان توصلك عروض وخصومات فوش برنت</span><button type="button" id="fp-notify-btn">فعّل الإشعارات</button><button type="button" id="fp-notify-close" aria-label="إغلاق">×</button></div>
 <header><div class="w">
 <a class="logo" href="#home" aria-label="Foush Print"><img class="li" src="https://raw.githubusercontent.com/Ahmed-Alfoush/Foush.Print/main/images/logo-icon.png" alt="Foush Print"><img class="lt" src="https://raw.githubusercontent.com/Ahmed-Alfoush/Foush.Print/main/images/logo-text.png" alt="Foush Print"></a>
 <nav id="nav"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#products">المنتجات</a><a href="#portfolio">أعمالنا</a><a href="#about">من نحن</a><a href="https://ahmed-alfoush.github.io/foush-print/">تواصل</a></nav>
@@ -804,7 +810,7 @@ function renderTicker(list){const tk=document.getElementById("ticker");if(!tk)re
 
 
 function cutFor(u){const f=s=>{const m=String(s).match(/[?&]id=([\w-]+)/);return m?m[1]:""};const id=f(u);const it=id?items.find(x=>f(x.img)===id):null;return (it&&it.cut)||u}
-function showcase(){const F=items.filter(x=>x.f);if(!F.length)return"";return `<section class="show"><div class="w"><div class="show-tag">✦ الأكثر طلباً</div><h1 class="show-h">${S.ht?esc(S.ht):"بنطبع <span>فكرتك</span><br>وتبقى حقيقة في إيدك"}</h1><div class="fan-stage" id="fanstage"><div class="fan-stack" id="fanstack">${F.map((i,k)=>`<div class="rcard" data-go="${i.id}" data-k="${k}">${i.f?'<span class="bdg2">مميز</span>':""}${(isStencil(i)&&i.cut&&i.dimg)?stenFanImg(i):`<img class="pcut" src="${i.cut?esc(i.cut):esc(i.img)}" alt="">`}<div class="pname">${esc(i.n)}</div><div class="pprice">${pc(i)}</div><button class="radd" data-qa="${i.id}" aria-label="أضف لقائمة الطلب"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button></div>`).join("")}</div></div><div class="fan-nav"><button class="rnav" data-fan-prev aria-label="السابق">›</button><button class="rnav" data-fan-next aria-label="التالي">‹</button></div><div class="morebar"><span>تسوق المزيد</span><div class="mstrip" id="mstrip">${F.map((i,k)=>`<button data-fan="${k}" class="${k===0?"on":""}" style="background-image:url(\"${esc(i.img)}\")" aria-label="${esc(i.n)}"></button>`).join("")}</div></div><div class="show-trust">توصيل لجميع أنحاء الجمهورية · الدفع عند الاستلام داخل الإسكندرية أو إنستا باي</div></div></section>`}
+function showcase(){const F=items.filter(x=>x.f);if(!F.length)return"";return `<section class="show"><div class="w"><div class="show-tag">✦ الأكثر طلباً</div><h1 class="show-h">${S.ht?esc(S.ht):"بنطبع <span>فكرتك</span><br>وتبقى حقيقة في إيدك"}</h1><div class="fan-stage" id="fanstage"><div class="fan-stack" id="fanstack">${F.map((i,k)=>`<div class="rcard" data-go="${i.id}" data-k="${k}">${i.f?'<span class="bdg2">مميز</span>':""}${(isStencil(i)&&i.cut&&i.dimg)?stenFanImg(i):`<img class="pcut" src="${i.cut?esc(i.cut):esc(i.img)}" alt="">`}<div class="pname">${esc(i.n)}</div><div class="pprice">${pc(i)}</div><button class="radd" data-qa="${i.id}" aria-label="أضف لقائمة الطلب"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button></div>`).join("")}</div></div><div class="fan-nav"><button class="rnav" data-fan-prev aria-label="السابق">›</button><button class="rnav" data-fan-next aria-label="التالي">‹</button></div><div class="morebar"><span>تسوق المزيد</span><div class="mstrip" id="mstrip">${F.map((i,k)=>`<button data-fan="${k}" class="${k===0?"on":""}" style="background-image:url('${esc(i.cut||i.img)}')" aria-label="${esc(i.n)}"></button>`).join("")}</div></div><div class="show-trust">توصيل لجميع أنحاء الجمهورية · الدفع عند الاستلام داخل الإسكندرية أو إنستا باي</div></div></section>`}
 function quickAdd(id){const i=items.find(x=>x.id==id);if(!i)return false;const S2=opts(i.s),M=opts(i.m),Q=isBizCard(i)?[100,200,300,500,1000]:qo(i.q);const q=Q.length?+Q[0]:1;const tt=isBizCard(i)?{qty:100,total:140,label:"وش واحد"}:null;const u=tt?tt.total/tt.qty:(i.pm!="quote"?pn(i.p):null);cart.push({id:i.id,n:i.n,q:tt?tt.qty:q,s:S2.length?S2[0]:"حسب الطلب",m:M.length?M[0]:"حسب الطلب",o:tt?tt.label:"",u});mergeCart();sv();rc();return true}
 
 function quickAddVariant(pid,vix){const i=items.find(x=>x.id==pid);if(!i)return false;const V=VARIANTS[pid];if(!V||!V[vix])return false;const vv=V[vix];const key="الشكل: "+vv.v;const ix=cart.findIndex(c=>c.id==pid&&c.o&&c.o.split(" · ").indexOf(key)!==-1);if(ix>=0){cart.splice(ix,1);sv();rc();return true}const S2=opts(i.s),M=opts(i.m);const uu=isStencil(i)?(stencilColor()==="أسود"?STENCIL_BLACK:vv.p):vv.p;const oo=key+(isStencil(i)?" · اللون: "+stencilColor():"");cart.push({id:i.id,n:i.n,q:1,s:S2.length?S2[0]:"حسب الطلب",m:M.length?M[0]:"حسب الطلب",o:oo,u:uu});sv();rc();return true}
@@ -819,7 +825,7 @@ function paintStencil(){var c=stencilColor();document.querySelectorAll(".sten-fi
 function tierInfo(){const ot=$("ot");if(ot&&ot.value=="offset")return{total:OFFSET_PRICE,qty:1000,label:"طباعة أوفست · وشين + سلوفان"};const q=+$("oq").value||100,w=$("ow")?$("ow").value:"1",l=$("ol")?$("ol").value:"0",k=(w=="2"?3:1)+(l=="1"?1:0),t=TIERS[q]||TIERS[100];return{total:t[k],qty:q,label:(w=="2"?"وشين":"وش واحد")+" + "+(l=="1"?"سلوفان":"بدون سلوفان")+" · ديجيتال"}}
 const fromPrice=m=>'<span class="from-wrap"><span class="from-lbl">يبدأ من</span> '+fmt(m)+' جنيه</span>';
 const pc=i=>isBizCard(i)?fromPrice(140):isStencil(i)?fromPrice(55):(pairMin(i)!=null?fromPrice(pairMin(i)):i.p&&i.pm!="quote"?(pn(i.p)!=null?fmt(pn(i.p))+" جنيه":esc(i.p)):"أطلب عرض سعر");
-const img=i=>(i.cut||i.img)?`style="background-image:url(\"${esc(i.cut||i.img)}\")"`:"";
+const img=i=>(i.cut||i.img)?`style="background-image:url('${esc(i.cut||i.img)}')"`:"";
 const imgL=i=>(i.cut||i.img)?`data-bg="${esc(i.cut||i.img)}"`:"";
 let _io=null;
 function lz(){const els=[...document.querySelectorAll(".im[data-bg]")];if(!els.length)return;
@@ -834,6 +840,14 @@ document.addEventListener('mouseover',function(e){var c=e.target.closest?e.targe
 document.addEventListener('mouseout',function(e){var c=e.target.closest?e.target.closest('.p.gcard'):null;if(!c)return;if(c.contains(e.relatedTarget))return;sinkIn(c)});
 document.addEventListener('touchstart',function(e){var c=e.target.closest?e.target.closest('.p.gcard'):null;if(c)popOut(c)},{passive:true});
 document.addEventListener('touchend',function(e){var c=e.target.closest?e.target.closest('.p.gcard'):null;if(c)sinkIn(c)},{passive:true});
+/* v128 (4): the BROWSER must never pinch-zoom the page (especially in
+   the PWA). Two-finger touchmove is cancelled (non-passive) everywhere
+   EXCEPT the studio stage and the measure overlays, which already have
+   touch-action:none and drive their own pinch with Pointer Events —
+   cancelling touchmove there would fire pointercancel and break the
+   studio pinch. Single-finger scroll is never touched. */
+document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>=2){var t=e.target;if(t&&t.closest&&(t.closest('#ds-stage')||t.closest('#measure')||t.closest('#logomeasure')))return;e.preventDefault();}},{passive:false});
+document.addEventListener('gesturestart',function(e){var t=e.target;if(t&&t.closest&&(t.closest('#ds-stage')||t.closest('#measure')||t.closest('#logomeasure')))return;e.preventDefault();},{passive:false});
 document.addEventListener('animationend',function(e){if(e.animationName!=='sinkIn')return;var c=e.target.closest?e.target.closest('.p.gcard'):null;if(c){c.classList.remove('pop');c.classList.remove('sink');c.classList.remove('out');if(c._outT){clearTimeout(c._outT);c._outT=null}}});})();
 const card=i=>{const src=esc(i.cut||i.img||"");const sten=isStencil(i)&&i.cut&&i.dimg;if(!src)return `<div class="p" data-go="${i.id}"><div class="im">${i.f?'<span class="bdg">مميز</span>':""}FP</div><div class="b"><small>${CATS[c0(i)]?esc(CATS[c0(i)][0]):esc(c0(i))}${i.sc?" · "+esc(i.sc):""}</small><h4>${esc(i.n)}</h4><div class="pr">${pc(i)}</div><small class="dsc">${esc(i.d)}</small><br><a href="#product-${i.id}">التفاصيل ←</a></div></div>`;return `<div class="p gcard${sten?' sten-card':''}" data-go="${i.id}">${i.f?'<span class="bdg">مميز</span>':""}<div class="stage">${sten?stenCardImgs(i):`<img class="prod prod-back" loading="lazy" src="${src}" alt=""><img class="prod prod-front" loading="lazy" src="${src}" alt="${esc(i.n)}" onload="markWide(this)">`}</div><div class="glassslab"></div><div class="ring"></div><div class="name">${esc(i.n)}</div><div class="price">${pc(i)}</div></div>`};
 const hero=(t,s)=>`<div class="w" style="padding-top:28px"><h2>${t}</h2><p class="sub">${s}</p></div>`;
@@ -856,7 +870,6 @@ studio(){return `<div id="ds-full">
 <svg id="ds-heartline" viewBox="0 0 100 100" preserveAspectRatio="none" hidden><path d="M50 88 C22 70 10 54 10 36 C10 22 20 12 31 12 C39 12 46 17 50 24 C54 17 61 12 69 12 C80 12 90 22 90 36 C90 54 78 70 50 88 Z" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="2.5" stroke-dasharray="6 4"/></svg>
 <div class="ds-empty" id="ds-empty">ارفع تصميم أو اضغط «أضف نص»<br>عشان يظهر هنا</div>
 <img id="ds-img" src="" alt="" draggable="false" hidden>
-<div id="ds-txt" hidden></div>
 <textarea id="ds-txtedit" rows="1" placeholder="اكتب هنا..." autocomplete="off"></textarea>
 </div>
 <button type="button" id="ds-txtdone" hidden>✓ تم</button>
@@ -900,9 +913,9 @@ studio(){return `<div id="ds-full">
 <div class="ds-row"><input id="ds-imgsize" type="range" min="0.2" max="1.5" step="0.05" value="0.8"><b id="ds-imgsize-lab">80%</b></div>
 <label>النص</label>
 <div class="ds-row"><button type="button" class="btn" id="ds-addtext">✏️ أضف نص</button><span class="ds-hint" style="margin:0">دوس على النص في الشاشة عشان تعدّله</span></div>
-<div class="ds-row"><label style="margin:0">الخط</label><select id="ds-font" style="flex:1"><option value="A Suls">A Suls</option><option value="A Thuluth">A Thuluth</option><option value="Af Diwani">Af Diwani</option><option value="Diwani Letter">Diwani Letter</option><option value="Az Topaz">Az Topaz</option><option value="Abdo Free">Abdo Free</option><option value="Aldahpi">Aldahpi</option><option value="Milkshake">Milkshake</option><option value="Joseph Sophia">Joseph Sophia</option><option value="Alex Brush">Alex Brush</option><option value="Amoresa">Amoresa</option><option value="Amoitar">Amoitar</option><option value="Magnolia Script">Magnolia Script</option><option value="Gista Danes">Gista Danes</option><option value="Halaney Demo">Halaney Demo</option><option value="Getlles">Getlles</option></select></div>
+<div class="ds-row"><label style="margin:0">الخط</label><select id="ds-font" style="flex:1"><option value="A Suls">A Suls</option><option value="A Thuluth">A Thuluth</option><option value="Af Diwani">Af Diwani</option><option value="Az Topaz">Az Topaz</option><option value="Abdo Free">Abdo Free</option><option value="Aldahpi">Aldahpi</option><option value="Milkshake">Milkshake</option><option value="Joseph Sophia">Joseph Sophia</option><option value="Alex Brush">Alex Brush</option><option value="Amoresa">Amoresa</option><option value="Amoitar">Amoitar</option><option value="Magnolia Script">Magnolia Script</option><option value="Gista Danes">Gista Danes</option><option value="Halaney Demo">Halaney Demo</option><option value="Getlles">Getlles</option></select></div>
 <label>حجم النص</label>
-<div class="ds-row"><input id="ds-textsize" type="range" min="12" max="120" step="1" value="28"><b id="ds-textsize-lab">28</b></div>
+<div class="ds-row"><input id="ds-textsize" type="range" min="12" max="200" step="1" value="28"><b id="ds-textsize-lab">28</b></div>
 
 <div class="ds-row" style="margin-top:14px"><button type="button" class="btn" id="ds-save">💾 احفظ وابعت واتساب</button><button type="button" class="btn o" id="ds-retry" hidden>🔄 حاول تاني</button></div>
 <p class="ds-ok" id="ds-ok"></p>
@@ -925,7 +938,7 @@ const h=location.hash.slice(1)||"home",ix=h.indexOf("-"),r=ix<0?h:h.slice(0,ix),
  scrollTo(0,0);$("nav").classList.remove("open");if(r=="products"){ps();pl()}if(r=="portfolio")pf("");lz();}
 function pl(){const q=($("sq").value||"").trim(),c=$("sc").value,sbv=$("ssub").value,s=$("ss").value;let l=items.filter(i=>(!c||inCat(i,c))&&(!sbv||i.sc==sbv)&&(!q||(i.n+i.d).includes(q)));l.sort((a,b)=>s=="n"?a.n.localeCompare(b.n,"ar"):s=="pl"?((pn(a.p)==null?1e9:pn(a.p))-(pn(b.p)==null?1e9:pn(b.p))):s=="ph"?((pn(b.p)==null?-1:pn(b.p))-(pn(a.p)==null?-1:pn(a.p))):(b.t||0)-(a.t||0));$("pg").innerHTML=l.map(card).join("")||"<p class='sub'>مفيش نتائج. جرب كلمة تانية.</p>";if($("pcn"))$("pcn").textContent=l.length+" منتج";lz()}
 function ps(){const c=$("sc").value,L=c?CATS[c][2].split("|").filter(Boolean):[...new Set(items.map(i=>i.sc).filter(Boolean))];$("ssub").innerHTML='<option value="">كل التصنيفات الفرعية</option>'+L.map(x=>`<option>${esc(x)}</option>`).join("")}
-function pf(f){$("mg").innerHTML=WORKS.filter(w=>!f||w[1]==f).map((w,i)=>`<div style="height:${150+(i%3)*60}px;background:${w[2]?`url(\"${esc(w[2])}\") center/cover`:["#6d28d9","#18151f","#8b5cf6"][i%3]}" data-w="${esc(w[0])}">${esc(w[0])}</div>`).join("")||"<p class='sub'>الأعمال قريبًا.</p>"}
+function pf(f){$("mg").innerHTML=WORKS.filter(w=>!f||w[1]==f).map((w,i)=>`<div style="height:${150+(i%3)*60}px;background:${w[2]?`url('${esc(w[2])}') center/cover`:["#6d28d9","#18151f","#8b5cf6"][i%3]}" data-w="${esc(w[0])}">${esc(w[0])}</div>`).join("")||"<p class='sub'>الأعمال قريبًا.</p>"}
 function mod(h){$("modc").innerHTML=h+`<br><button class="btn o" data-x="1">إغلاق</button>`;$("mod").classList.add("on")}
 function rc(){$("cc").textContent=cart.length;const vc=$("vcc");if(vc)vc.textContent=cart.length}
   function cartImg(c){const i=items.find(x=>x.id==c.id);if(!i)return{src:"",ix:0};const V=VARIANTS[c.id];if(V&&c.o){const nm=String(c.o).replace(/^الشكل:\s*/,"");const k=V.findIndex(v=>v.v===nm);if(k>=0){const src=(typeof cutFor==="function")?cutFor(V[k].img):V[k].img;return{src:src,ix:k}}}return{src:(i.cut||i.img||""),ix:0}}
@@ -957,7 +970,7 @@ document.addEventListener("click",e=>{const t=e.target,d=t.dataset;
  if(d.rm){cart.splice(+d.rm,1);sv();rc();cartView();if(typeof refreshVadd==="function")refreshVadd();} if(d.inc){const c=cart[+d.inc];if(c){c.q++;sv();rc();cartView();if(typeof refreshVadd==="function")refreshVadd();}} if(d.dec){const k=+d.dec,c=cart[k];if(c){c.q--;if(c.q<=0)cart.splice(k,1);sv();rc();cartView();if(typeof refreshVadd==="function")refreshVadd();}}
  if(t.closest("#cartBtn")||t.closest("#vcart"))cartView();
  if(d.f!==undefined){document.querySelectorAll("#pf button").forEach(b=>b.classList.toggle("on",b==t));pf(d.f)}
- if(d.w){const w=WORKS.find(x=>x[0]==d.w)||[d.w,"","",""];mod(`<div class="big" style="${w[2]?`background-image:url(\"${esc(w[2])}\")`:"background:var(--acc)"}"></div><h3>${esc(w[0])}</h3><p class="sub">${w[2]?esc(w[3]):"صورة مؤقتة تُستبدل بالعمل الحقيقي."}</p>`)}
+ if(d.w){const w=WORKS.find(x=>x[0]==d.w)||[d.w,"","",""];mod(`<div class="big" style="${w[2]?`background-image:url('${esc(w[2])}')`:"background:var(--acc)"}"></div><h3>${esc(w[0])}</h3><p class="sub">${w[2]?esc(w[3]):"صورة مؤقتة تُستبدل بالعمل الحقيقي."}</p>`)}
  if(d.gi)$("bigi").style.backgroundImage=`url(${d.gi})`;
  if(d.sv!==undefined){document.querySelectorAll("#sch button").forEach(b=>b.classList.toggle("on",b==t));$("sg").innerHTML=sg($("sch").dataset.k,d.sv);lz()}
  
@@ -1721,6 +1734,41 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     window.addEventListener('pointerup',function(){if(dragOn){dragOn=false;logoEl.classList.remove('dragging');}});
     window.addEventListener('pointercancel',function(){if(dragOn){dragOn=false;logoEl.classList.remove('dragging');}});
   }
+  /* v129 (2): two-finger pinch scales the logo (curSize, cm) — exactly
+     like the resize slider. Works on the default logo and on an uploaded
+     logo. Single-finger drag is untouched (it only runs while dragOn,
+     which pinch start cancels). The stage has touch-action:none, and
+     the v128 two-finger touchmove guard exempts #logomeasure, so the
+     browser never takes the gesture and never zooms the page. */
+  var lmPointers=new Map(), lmPinchDist=0, lmPinchSize=0;
+  var lmStage=document.querySelector('#logomeasure .lm-stage');
+  if(lmStage){
+    lmStage.addEventListener('pointerdown',function(e){
+      lmPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(lmPointers.size===2){
+        var ps=Array.from(lmPointers.values());
+        lmPinchDist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+        lmPinchSize=curSize;
+        if(dragOn){dragOn=false;logoEl.classList.remove('dragging');}
+      }
+      e.preventDefault();
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!lmPointers.has(e.pointerId))return;
+      lmPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(lmPointers.size===2&&lmPinchDist>0){
+        var pp=Array.from(lmPointers.values());
+        var d=Math.hypot(pp[0].x-pp[1].x,pp[0].y-pp[1].y);
+        var ratio=d/lmPinchDist;
+        var ns=Math.max(1,Math.min(Math.max(1,surfW()),lmPinchSize*ratio));
+        curSize=Math.round(ns*10)/10;
+        layout();
+      }
+    });
+    var lmEndPinch=function(e){lmPointers.delete(e.pointerId);if(lmPointers.size<2)lmPinchDist=0;};
+    window.addEventListener('pointerup',lmEndPinch);
+    window.addEventListener('pointercancel',lmEndPinch);
+  }
 })();
 </script>
 <script>
@@ -1847,12 +1895,12 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   var DS_JSPDF_URL='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
   /* v125 (8): filename per studio font (for jsPDF embedding) + the
      fonts whose text may go vector. Vector needs a glyf-TTF WITH
-     Arabic presentation forms (A Thuluth, Az Topaz, Diwani Letter)
+     Arabic presentation forms (A Thuluth, Az Topaz, Af Diwani)
      or a Latin glyf-TTF (no shaping needed). NOT vector: A Suls
      (0 pres. forms), Aldahpi (6), CFF-OTFs (Abdo Free, Amoresa,
      Magnolia Script, Halaney Demo, Getlles — jsPDF has no CFF parser). */
-  var DS_FONT_FILES={'A Suls':'a-suls.ttf','A Thuluth':'a-thuluth.ttf','Af Diwani':'af-diwani.ttf','Diwani Letter':'diwani-letter.ttf','Az Topaz':'az-topaz.ttf','Abdo Free':'abdo-free-bold.otf','Aldahpi':'aldhabi.ttf','Milkshake':'milkshake.ttf','Joseph Sophia':'joseph-sophia.ttf','Alex Brush':'alex-brush.ttf','Amoresa':'amoresa.otf','Amoitar':'amoitar.ttf','Magnolia Script':'magnolia-script.otf','Gista Danes':'gista-danes.ttf','Halaney Demo':'halaney-demo.otf','Getlles':'getlles.otf'};
-  var DS_VECTOR_FONTS=['A Thuluth','Az Topaz','Diwani Letter','Milkshake','Joseph Sophia','Alex Brush','Amoitar','Gista Danes'];
+  var DS_FONT_FILES={'A Suls':'a-suls.ttf','A Thuluth':'a-thuluth.ttf','Af Diwani':'af-diwani.ttf','Az Topaz':'az-topaz.ttf','Abdo Free':'abdo-free-bold.otf','Aldahpi':'aldhabi.ttf','Milkshake':'milkshake.ttf','Joseph Sophia':'joseph-sophia.ttf','Alex Brush':'alex-brush.ttf','Amoresa':'amoresa.otf','Amoitar':'amoitar.ttf','Magnolia Script':'magnolia-script.otf','Gista Danes':'gista-danes.ttf','Halaney Demo':'halaney-demo.otf','Getlles':'getlles.otf'};
+  var DS_VECTOR_FONTS=['A Thuluth','Az Topaz','Af Diwani','Milkshake','Joseph Sophia','Alex Brush','Amoitar','Gista Danes']; /* v129 (1): dsVectorEligible() checks by name — 'Af Diwani' must stay vector-eligible */
   var DS_SUBMIT_URL='https://script.google.com/macros/s/AKfycbw5LrHCkkDv-GRDGyDH4hOyVMU-psoWTdaAHLoFUVQbFRIcTTANc_n6l7Gt9tFEVPgh/exec';
   var HEART_PATH='M50 88 C22 70 10 54 10 36 C10 22 20 12 31 12 C39 12 46 17 50 24 C54 17 61 12 69 12 C80 12 90 22 90 36 C90 54 78 70 50 88 Z';
   var SHAPES={
@@ -1867,16 +1915,23 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   var shape='domino', dominoLandscape=true; /* v119: domino is landscape by default — width is the longer side */
   var imgOrig=null, imgProc=null, imgFracW=1, bgRemoved=false, imgActive=false;
   var imgScale=0.8, imgX=0, imgY=0;
-  var txt='', txtFont='A Suls', txtSize=28, txtColor='gold', txtX=0, txtY=0;
-  var txtRot=0, imgRot=0; /* v125 (4): per-element rotation in degrees */
-  var txtSX=1, txtSY=1, imgSX=1, imgSY=1; /* v127: per-axis stretch (screen width/height); 1 = no stretch */
+  /* v130 (1): multiple text elements — one object per text. selTxt is
+     the index of the selected text (-1 = none). DEF_TXT holds the style
+     for the NEXT text (used when nothing is selected); T() returns the
+     selected text, or the defaults when nothing is selected. */
+  var texts=[];
+  var selTxt=-1;
+  var DEF_TXT={text:'',font:'A Suls',size:28,color:'gold',x:0,y:0,rot:0,sx:1,sy:1};
+  function T(){return selTxt>=0?texts[selTxt]:DEF_TXT;}
+  var imgRot=0; /* v125 (4): per-element rotation in degrees */
+  var imgSX=1, imgSY=1; /* v127: per-axis stretch (screen width/height); 1 = no stretch */
   /* v121: selection state + fonts split by language (Arabic vs Latin) */
   var sel=null; /* null | 'img' | 'txt' — the element the user controls */
-  var ARABIC_FONTS=['A Suls','A Thuluth','Af Diwani','Diwani Letter','Az Topaz','Abdo Free','Aldahpi'];
+  var ARABIC_FONTS=['A Suls','A Thuluth','Af Diwani','Az Topaz','Abdo Free','Aldahpi']; /* v129 (1): Ahmed 2026-12-09 — he did NOT want the font removed; it was showing with another font's name/letters. Entry is 'Af Diwani', rendering the real Diwani Letter letterforms */
   var LATIN_FONTS=['Milkshake','Joseph Sophia','Alex Brush','Amoresa','Amoitar','Magnolia Script','Gista Danes','Halaney Demo','Getlles'];
   function dsIsArabic(s){return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(s||'');}
-  function dsFontSet(){if(dsIsArabic(txt))return ARABIC_FONTS;if(/[A-Za-z]/.test(txt||''))return LATIN_FONTS;return ARABIC_FONTS;}
-  function dsSyncFontOptions(){var fs=$('ds-font');if(!fs)return;var set=dsFontSet();if(set.indexOf(txtFont)<0)txtFont=set[0];var cur=[];for(var i=0;i<fs.options.length;i++)cur.push(fs.options[i].value);if(cur.length===set.length&&cur.every(function(v,j){return v===set[j];})){if(fs.value!==txtFont)fs.value=txtFont;return;}fs.innerHTML=set.map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('');fs.value=txtFont;}
+  function dsFontSet(){if(dsIsArabic(T().text))return ARABIC_FONTS;if(/[A-Za-z]/.test(T().text||''))return LATIN_FONTS;return ARABIC_FONTS;}
+  function dsSyncFontOptions(){var fs=$('ds-font');if(!fs)return;var set=dsFontSet();if(set.indexOf(T().font)<0)T().font=set[0];var cur=[];for(var i=0;i<fs.options.length;i++)cur.push(fs.options[i].value);if(cur.length===set.length&&cur.every(function(v,j){return v===set[j];})){if(fs.value!==T().font)fs.value=T().font;return;}fs.innerHTML=set.map(function(f){return '<option value="'+f+'">'+f+'</option>';}).join('');fs.value=T().font;}
   var dsStream=null, dsCamOn=false, dsCamTried=false, dsSnap=null;
   var jspdfLoading=null;
   function $(id){return document.getElementById(id);}
@@ -1895,7 +1950,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   }
   function loadFonts(){
     // @font-face fonts are local (fonts/); make sure the current one is ready.
-    try{if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "'+txtFont+'"');}catch(e){}
+    try{if(document.fonts&&document.fonts.load)document.fonts.load('700 40px "'+T().font+'"').then(function(){if($('ds-stage'))layoutTxt();}).catch(function(){});}catch(e){}
   }
   function imgNat(){
     var im=$('ds-img');if(!im||!im.naturalWidth)return null;
@@ -1934,63 +1989,243 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     im.style.transform='translate(-50%,-50%) scale('+imgSX+','+imgSY+') rotate('+imgRot+'deg)';
     layoutSel();
   }
+    function dsTxtEl(i){
+    var m=$('ds-mold');if(!m)return null;
+    var divs=m.querySelectorAll('.ds-txt');
+    var d=divs[i];
+    if(d)return d;
+    d=document.createElement('div');
+    d.className='ds-txt';
+    d.dataset.i=i;
+    m.appendChild(d);
+    return d;
+  }
+  /* v130 (2): the INK bounding box of a text element — the visible
+     glyphs, not the element box. The element box carries the gold/silver
+     padding (.14em/.18em, kept — it prevents glyph clipping) plus
+     line-height slack, so the outline, the handles and the clamp used an
+     inflated box and the text stopped growing before the ink filled the
+     mold. Measured with canvas measureText (actualBoundingBox*) against
+     the element's own box. Returns {w,h,ox,oy}: ink size and ink-centre
+     offset from the element centre, unscaled/unrotated px. Falls back to
+     the element box when the ink measurement is degenerate. */
+  var _dsInkCv=null;
+    /* v131: the VISIBLE ink bounding box of a text element — measured by
+     rendering the text to an offscreen canvas at the same font/size and
+     scanning pixels, NOT by measureText. Root cause of the v130 gap:
+     the measureText ascent metric overestimates the visible ink for
+     A Suls (+12px at 48px, +19px at 81px — the glyph bounding boxes
+     include space the eye never sees), so the outline was drawn too tall
+     and the text stopped growing before the ink filled the mold. The
+     canvas is padded by one font size on every side so ink that sticks
+     out of the element box is still captured; the baseline is placed
+     where the div puts it (v130 formula, validated within 0.8px for
+     A Suls / Af Diwani / Milkshake). Gold/silver use background-clip:text,
+     so the gradient only exists inside the element's padding box and any
+     ink outside it is invisible on screen — for those colours the scanned
+     box is clipped to the element box. Black/white paint the full glyph.
+     Returns {w,h,ox,oy}: visible ink size and ink-centre offset from the
+     element centre, unscaled/unrotated px. Cached per
+     (text,font,size,colour); never cached while the font is still
+     loading (a fallback-font scan must not stick). */
+  var _dsInkCv=null;
+  var DS_INK_ALPHA=224; /* alpha above this counts as visible ink — matches the screenshot's gold visibility (~0.75-0.9) so the scanned box hugs what the eye sees, not the faint anti-aliased fringe */
+  function dsTextInk(el){
+    var idx=texts.indexOf(el);
+    if(idx<0)return {w:0,h:0,ox:0,oy:0};
+    var key=el.text+'|'+el.font+'|'+el.size+'|'+el.color;
+    var fontOk=false;
+    try{fontOk=!!(document.fonts&&document.fonts.check('700 '+el.size+'px "'+el.font+'"'));}catch(e){}
+    if(fontOk&&el._ink&&el._inkKey===key)return el._ink;
+    var out={w:0,h:0,ox:0,oy:0};
+    var div=dsTxtEl(idx);
+    var W0=div?div.offsetWidth:0,H0=div?div.offsetHeight:0;
+    if(W0>0&&H0>0){
+      var cs=getComputedStyle(div);
+      var padL=parseFloat(cs.paddingLeft)||0,padR=parseFloat(cs.paddingRight)||0;
+      var padT=parseFloat(cs.paddingTop)||0;
+      var lh=parseFloat(cs.lineHeight)||el.size*1.25;
+      if(!_dsInkCv)_dsInkCv=document.createElement('canvas');
+      var cx=_dsInkCv.getContext('2d');
+      var pad=Math.ceil(el.size)+2;
+      var CW=W0+2*pad,CH=H0+2*pad;
+      _dsInkCv.width=CW;_dsInkCv.height=CH;
+      cx.font='700 '+el.size+'px "'+el.font+'",sans-serif';
+      cx.direction=dsFirstDir(el.text);
+      cx.textAlign='center';cx.textBaseline='alphabetic';
+      var cw=W0-padL-padR,ax=pad+padL+cw/2;
+      var m0=cx.measureText('Hg');
+      var fA=m0.fontBoundingBoxAscent||el.size,fD=m0.fontBoundingBoxDescent||el.size*0.25;
+      var lines=el.text.split('\n');
+      cx.fillStyle='#000';
+      for(var li=0;li<lines.length;li++){
+        if(!lines[li])continue;
+        cx.fillText(lines[li],ax,pad+padT+li*lh+(lh-fA-fD)/2+fA);
+      }
+      var img=cx.getImageData(0,0,CW,CH).data;
+      var x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,any=false;
+      for(var y=0;y<CH;y++){
+        var row=y*CW;
+        for(var x=0;x<CW;x++){
+          if(img[(row+x)*4+3]>DS_INK_ALPHA){
+            if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;any=true;
+          }
+        }
+      }
+      if(any){
+        x0-=pad;x1-=pad;y0-=pad;y1-=pad;
+        if(el.color==='gold'||el.color==='silver'){
+          if(x0<0)x0=0;if(x1>W0-1)x1=W0-1;if(y0<0)y0=0;if(y1>H0-1)y1=H0-1;
+          /* v131c (LTR text only, right edge only): the canvas renders a
+             Latin script font's trailing flourish past the advance, but
+             the div's background-clip does not paint it — the scanned box
+             then overhangs the visible ink on the right (Milkshake
+             'Hello': +4.9px; 'Mama': +6px). Pull the right edge back to
+             the laid-out advance box minus the glyph overhang (per line,
+             from measureText). Only the right (trailing) edge: the left
+             edge already matches the visible ink, and subtracting the
+             left overhang overshoots it. Only for LTR text: for Arabic
+             the scan already matches, and the same correction overshrinks
+             Af Diwani (its overhang IS painted). Black/white paint the
+             full glyph, so no correction there. */
+          if(dsFirstDir(el.text)==='ltr'){
+            var _lx1=-Infinity,_cc=(padL+(W0-padR))/2;
+            for(var _li2=0;_li2<lines.length;_li2++){
+              var _ln2=lines[_li2]; if(!_ln2) continue;
+              var _mm=cx.measureText(_ln2);
+              var _ad=_mm.width; if(_ad<=0) continue;
+              var _oR=(_mm.actualBoundingBoxRight||0)-_ad/2;
+              var _b=_cc+_ad/2-_oR;
+              if(_b>_lx1)_lx1=_b;
+            }
+            if(_lx1>-Infinity){ var _nx1=Math.min(x1,_lx1); if(_nx1>=x0){x1=_nx1;} }
+          }
+        }
+        if(x1>=x0&&y1>=y0){
+          out={w:x1-x0+1,h:y1-y0+1,ox:(x0+x1)/2-W0/2,oy:(y0+y1)/2-H0/2};
+        }
+      }
+    }
+    if(fontOk&&out.w>0&&out.h>0){el._ink=out;el._inkKey=key;} /* never cache a degenerate (hidden-div / empty) result */
+    return out;
+  }
+  /* v130 (2): first strong directional character of the text, like
+     unicode-bidi:plaintext on the div — Arabic/Hebrew -> rtl, Latin -> ltr. */
+  function dsFirstDir(s){
+    for(var i=0;i<s.length;i++){
+      var c=s.charCodeAt(i);
+      if((c>=0x0600&&c<=0x06FF)||(c>=0x0590&&c<=0x05FF)||(c>=0xFB50&&c<=0xFEFF))return 'rtl';
+      if((c>=0x0041&&c<=0x005A)||(c>=0x0061&&c<=0x007A))return 'ltr';
+    }
+    return 'rtl';
+  }
   function layoutTxt(){
-    var t=$('ds-txt');if(!t)return;
-    if(editingTxt){t.hidden=true;t.textContent=txt;return;}
-    if(!txt){t.hidden=true;return;}
-    t.hidden=false;
-    t.textContent=txt;
-    t.style.fontFamily='"'+txtFont+'",sans-serif';
-    t.style.fontSize=txtSize+'px';
-    t.style.fontWeight='700';
-    t.className='col-'+txtColor;
-    var mr=moldRect();
-    var tw=t.offsetWidth||0,th=t.offsetHeight||0;
-    /* v121: the text must never grow bigger than the mold (v127: the stretched on-screen size counts) */
-    for(var ci=0;ci<3&&((tw*txtSX)>mr.w||(th*txtSY)>mr.h)&&txtSize>12;ci++){txtSize=Math.max(12,Math.floor(txtSize*Math.min(mr.w/(tw*txtSX),mr.h/(th*txtSY))));t.style.fontSize=txtSize+'px';tw=t.offsetWidth||0;th=t.offsetHeight||0;}
-    var tsl2=$('ds-textsize');if(tsl2)tsl2.value=txtSize;var tlab2=$('ds-textsize-lab');if(tlab2)tlab2.textContent=txtSize;
-    var _ra=Math.abs(txtRot)*Math.PI/180,_rc=Math.cos(_ra),_rs=Math.sin(_ra);
-    /* v127: screen-axis stretch — on-screen bbox is the stretched rotated box */
-    var _denX=tw*_rc+th*_rs,_denY=tw*_rs+th*_rc;
-    var _bw=_denX*txtSX,_bh=_denY*txtSY;
-    if(_bw>mr.w||_bh>mr.h){var _fs2=Math.min(1,mr.w/_bw,mr.h/_bh);txtSX*=_fs2;txtSY*=_fs2;_bw*=_fs2;_bh*=_fs2;}
-    var mx=Math.max(0,(mr.w-_bw)/2),my=Math.max(0,(mr.h-_bh)/2);
-    if(txtX>mx)txtX=mx;if(txtX<-mx)txtX=-mx;
-    if(txtY>my)txtY=my;if(txtY<-my)txtY=-my;
-    t.style.left='calc(50% + '+txtX+'px)';
-    t.style.top='calc(50% + '+txtY+'px)';
-    t.style.transform='translate(-50%,-50%) scale('+txtSX+','+txtSY+') rotate('+txtRot+'deg)';
+    var m=$('ds-mold');
+    if(m){
+      var divs=m.querySelectorAll('.ds-txt');
+      for(var di=texts.length;di<divs.length;di++){divs[di].remove();}
+    }
+    for(var ti=0;ti<texts.length;ti++){
+      var el=texts[ti];
+      var t=dsTxtEl(ti);
+      if(!t)continue;
+      t.dataset.i=ti;
+      if(!el.text){t.hidden=true;continue;}
+      if(editingTxt&&ti===selTxt){t.hidden=true;continue;}
+      t.hidden=false;
+      t.textContent=el.text;
+      t.style.fontFamily='"'+el.font+'",sans-serif';
+      t.style.fontSize=el.size+'px';
+      t.style.fontWeight='700';
+      t.classList.remove('col-gold','col-silver','col-black','col-white');
+      t.classList.add('col-'+el.color);
+      var mr=moldRect();
+      var ink=dsTextInk(el);
+      var tw=t.offsetWidth||0,th=t.offsetHeight||0;
+      /* v130 (2): clamp on the INK box, not the element box — the
+         element box carries gold/silver padding + line-height slack, so
+         the old clamp stopped the text before the ink filled the mold. */
+      var iw=ink.w>0?ink.w:tw,ih=ink.h>0?ink.h:th;
+      for(var ci=0;ci<3&&((iw*el.sx)>mr.w||(ih*el.sy)>mr.h)&&el.size>12;ci++){
+        el.size=Math.max(12,Math.floor(el.size*Math.min(mr.w/(iw*el.sx),mr.h/(ih*el.sy))));
+        t.style.fontSize=el.size+'px';
+        ink=dsTextInk(el);
+        iw=ink.w>0?ink.w:t.offsetWidth||0;ih=ink.h>0?ink.h:t.offsetHeight||0;
+      }
+      if(ti===selTxt){var tsl2=$('ds-textsize');if(tsl2)tsl2.value=el.size;var tlab2=$('ds-textsize-lab');if(tlab2)tlab2.textContent=el.size;}
+      var _ra=Math.abs(el.rot)*Math.PI/180,_rc=Math.cos(_ra),_rs=Math.sin(_ra);
+      var _denX=iw*_rc+ih*_rs,_denY=iw*_rs+ih*_rc;
+      var _bw=_denX*el.sx,_bh=_denY*el.sy;
+      if(_bw>mr.w||_bh>mr.h){var _fs2=Math.min(1,mr.w/_bw,mr.h/_bh);el.sx*=_fs2;el.sy*=_fs2;_bw*=_fs2;_bh*=_fs2;}
+      /* v131: el.x/el.y are the INK centre offset from the mold
+         centre — the ink, not the element box, is centred in the mold.
+         Position the div so its ink centre lands at (el.x, el.y): shift
+         it by the (rotated, scaled) ink-centre offset. Clamp the ink
+         centre directly so the ink stays inside the mold. */
+      var _ox=ink.ox,_oy=ink.oy;
+      var _cs=Math.cos(el.rot*Math.PI/180),_sn=Math.sin(el.rot*Math.PI/180);
+      var _rx=(_ox*_cs-_oy*_sn)*el.sx,_ry=(_ox*_sn+_oy*_cs)*el.sy;
+      var mx=Math.max(0,(mr.w-_bw)/2),my=Math.max(0,(mr.h-_bh)/2);
+      if(el.x>mx)el.x=mx;if(el.x<-mx)el.x=-mx;
+      if(el.y>my)el.y=my;if(el.y<-my)el.y=-my;
+      t.style.left='calc(50% + '+(el.x-_rx)+'px)';
+      t.style.top='calc(50% + '+(el.y-_ry)+'px)';
+      t.style.transform='translate(-50%,-50%) scale('+el.sx+','+el.sy+') rotate('+el.rot+'deg)';
+    }
     layoutSel();
   }
   /* v117: inline on-stage text editing — tap the text to edit it where it is. */
   var editingTxt=false;
   var tapPID=null,tapSX=0,tapSY=0;
   function dsSizeLabel(){var wh=shapeWH();return wh.w+'x'+wh.h;}
+    /* v130 (1): "أضف نص" ALWAYS creates a new text element — even when
+     other texts already exist. The new text starts with the current
+     style (selected text, else the next-text defaults) and is placed
+     slightly offset so it does not sit exactly on top of the last one. */
+  function dsAddText(){
+    if(editingTxt)dsCommitTxt();
+    var k=texts.length%3;
+    var _ox2=[0,26,-26][k],_oy2=[0,20,-20][k]; /* v131: first text centred; later texts staggered */
+    var el={text:'',font:T().font,size:T().size,color:T().color,x:_ox2,y:_oy2,rot:0,sx:1,sy:1};
+    texts.push(el);
+    sel='txt';selTxt=texts.length-1;
+    dsLayout();
+    dsEditTxt();
+  }
+  /* v117: inline on-stage text editing — tap the text to edit it where it is. */
   function dsEditTxt(){
     var ed=$('ds-txtedit');if(!ed||editingTxt)return;
+    if(selTxt<0){dsAddText();return;}
+    var el=T();
     editingTxt=true;
-    var t=$('ds-txt');
-    ed.value=txt;
-    ed.style.fontFamily='"'+txtFont+'",sans-serif';
-    ed.style.fontSize=txtSize+'px';
+    ed.value=el.text;
+    ed.style.fontFamily='"'+el.font+'",sans-serif';
+    ed.style.fontSize=el.size+'px';
     ed.style.fontWeight='700';
-    ed.style.left='calc(50% + '+(txt?txtX:0)+'px)';
-    ed.style.top='calc(50% + '+(txt?txtY:0)+'px)';
+    ed.style.left='calc(50% + '+el.x+'px)';
+    ed.style.top='calc(50% + '+el.y+'px)';
     ed.style.transform='translate(-50%,-50%)';
-    var _mr=moldRect();ed.style.width=_mr.w+'px';dsGrowEd();
+    var _mr=moldRect();ed.style.width=_mr.w+'px';
     var _dn=$('ds-txtdone');if(_dn)_dn.hidden=false;
-    if(t)t.hidden=true;
     ed.classList.add('on');
     dsLayout();
-    setTimeout(function(){try{ed.focus();ed.select();}catch(e){}},40);
+    dsGrowEd(); /* v128 (2): grow AFTER the editor is visible — scrollHeight is 0 while display:none, which opened it as a 0px strip */
+    setTimeout(function(){try{ed.focus();ed.select();}catch(e){}dsGrowEd();},40);
   }
-  function dsGrowEd(){var ed=$('ds-txtedit');if(!ed)return;ed.style.height='auto';ed.style.height=ed.scrollHeight+'px';}
-  function dsCommitTxt(){
+  function dsGrowEd(){var ed=$('ds-txtedit');if(!ed)return;ed.style.height='auto';var h=ed.scrollHeight||0,lh=0;try{lh=parseFloat(getComputedStyle(ed).lineHeight)||0;}catch(e){}if(!(lh>0))lh=Math.round(parseFloat(ed.style.fontSize||'28')*1.25);ed.style.height=Math.max(h,lh+4)+'px';} /* v128 (2): one line minimum — never a 0px strip */
+    function dsCommitTxt(){
     var ed=$('ds-txtedit');if(!ed||!editingTxt)return;
     editingTxt=false;
-    txt=ed.value.trim();
+    var v=ed.value.trim();
     ed.classList.remove('on');
     var _dn2=$('ds-txtdone');if(_dn2)_dn2.hidden=true;
+    if(!v){
+      /* v130 (1): an empty text is removed — "أضف نص" then cancel leaves nothing behind */
+      texts.splice(selTxt,1);
+      sel=null;selTxt=-1;
+    }else{
+      T().text=v;
+    }
     layoutTxt();dsLayout();
   }
   function setImgSrc(u){var im=$('ds-img');if(im)im.setAttribute('src',u);}
@@ -2036,8 +2271,8 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var ilab=$('ds-imgsize-lab');if(ilab)ilab.textContent=Math.round(imgScale*100)+'%';
     /* v117: panel text input removed — text is edited on the stage */
     dsSyncFontOptions(); /* v121: font list follows the text language */
-    var tsl=$('ds-textsize');if(tsl&&parseInt(tsl.value,10)!==txtSize)tsl.value=txtSize;
-    var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;
+    var tsl=$('ds-textsize');if(tsl&&parseInt(tsl.value,10)!==T().size)tsl.value=T().size;
+    var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=T().size;
     document.querySelectorAll('.ds-shape').forEach(function(x){x.classList.toggle('on',x.dataset.shape===shape);});
     document.querySelectorAll('.ds-dot').forEach(function(x){x.classList.toggle('on',x.dataset.col===dsActiveColor());});
     var b=$('ds-bgbtn');if(b){b.disabled=!imgActive;b.textContent=bgRemoved?'✓ الخلفية متشالة':'شيل الخلفية';}
@@ -2050,27 +2285,38 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     }
     var im=$('ds-img');if(im)im.onload=function(){layoutImg();};
     layoutImg();layoutTxt();
-    var emp=$('ds-empty');if(emp)emp.style.display=(imgActive||txt||editingTxt)?'none':'block';
+    var emp=$('ds-empty');if(emp)emp.style.display=(imgActive||texts.length||editingTxt)?'none':'block';
     dsCamUI();dsSnapUI();
     layoutStageChrome();
   }
   /* v121 (1): selection outline — a dashed border around the selected
      element (text or design), positioned over it on the stage. */
-  function layoutSel(){
+    function layoutSel(){
     var s=$('ds-sel');if(!s)return;
-    if(editingTxt||!sel||(sel==='txt'&&!txt)||(sel==='img'&&!imgActive)){s.hidden=true;return;}
+    if(editingTxt||!sel||(sel==='txt'&&selTxt<0)||(sel==='img'&&!imgActive)){s.hidden=true;return;}
     var st=$('ds-stage');if(!st){s.hidden=true;return;}
     var mr=moldRect();
     var ml=(st.clientWidth-mr.w)/2,mt=(st.clientHeight-mr.h)/2;
     var w,h,ox,oy;
     if(sel==='img'){var d=imgDims();var _ir=Math.abs(imgRot)*Math.PI/180;w=(d.w*Math.cos(_ir)+d.h*Math.sin(_ir))*imgSX;h=(d.w*Math.sin(_ir)+d.h*Math.cos(_ir))*imgSY;ox=imgX;oy=imgY;}
-    else{var t=$('ds-txt');if(!t){s.hidden=true;return;}var _tr=Math.abs(txtRot)*Math.PI/180,_tw0=t.offsetWidth,_th0=t.offsetHeight;w=(_tw0*Math.cos(_tr)+_th0*Math.sin(_tr))*txtSX;h=(_tw0*Math.sin(_tr)+_th0*Math.cos(_tr))*txtSY;ox=txtX;oy=txtY;}
+    else{
+      var el=T();if(!el||!el.text){s.hidden=true;return;}
+      var ink=dsTextInk(el);
+      if(!(ink.w>0&&ink.h>0)){s.hidden=true;return;}
+      var _tr=Math.abs(el.rot)*Math.PI/180;
+      w=(ink.w*Math.cos(_tr)+ink.h*Math.sin(_tr))*el.sx;
+      h=(ink.w*Math.sin(_tr)+ink.h*Math.cos(_tr))*el.sy;
+      /* v131: the ink centre IS (el.x, el.y) — layoutTxt positions
+         the div so its ink centre lands there. No ink offset to add. */
+      ox=el.x;
+      oy=el.y;
+    }
     if(!(w>0&&h>0)){s.hidden=true;return;}
     s.hidden=false;
-    s.style.left=(ml+mr.w/2+ox-w/2-6)+'px';
-    s.style.top=(mt+mr.h/2+oy-h/2-6)+'px';
-    s.style.width=(w+12)+'px';
-    s.style.height=(h+12)+'px';
+    s.style.left=(ml+mr.w/2+ox-w/2-2)+'px'; /* v131: 2px margin — the outline hugs the visible ink; with the scan accurate to ~±1px, a 2px margin keeps the measured gaps within the 3px target (a 3px margin measured up to 4px) */
+    s.style.top=(mt+mr.h/2+oy-h/2-2)+'px';
+    s.style.width=(w+4)+'px';
+    s.style.height=(h+4)+'px';
   }
   /* v121 (7)(5): colour dots float just above the mold's top edge;
      the "غيّر الفونت" button sits just below the mold's bottom edge. */
@@ -2081,25 +2327,28 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var cols=$('ds-colors');
     if(cols)cols.style.top=Math.max(44,mTop-38)+'px';
     var fb=$('ds-fontbtn');
-    if(fb){fb.hidden=!txt;fb.style.top=(mBot+8)+'px';}
+    if(fb){fb.hidden=texts.length===0;fb.style.top=(mBot+8)+'px';}
     layoutSel();
   }
   /* v121 (3): delete the selected element (text or design). */
+    /* v121 (3): delete the selected element (text or design). */
   function dsDeleteSel(){
-    if(sel==='txt'){txt='';txtX=0;txtY=0;txtRot=0;txtSX=1;txtSY=1;}
+    if(sel==='txt'&&selTxt>=0){texts.splice(selTxt,1);}
     else if(sel==='img'){imgActive=false;imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgScale=0.8;imgX=0;imgY=0;imgRot=0;imgSX=1;imgSY=1;imgColor=null;imgRecolored=null;imgRecolorFor=null;imgRecolorBusy=null;imgRecolorCol=null;}
     else return;
-    sel=null;dsLayout();
+    sel=null;selTxt=-1;dsLayout();
   }
   /* v121 (10): start over — everything back to the initial state. */
+    /* v121 (10): start over — everything back to the initial state. */
   function dsReset(){
     shape='domino';dominoLandscape=true;
     SHAPES.box.w=18;SHAPES.box.h=10;SHAPES.stand.w=25;SHAPES.stand.h=11;
     SHAPES.circle.w=10;SHAPES.circle.h=10;SHAPES.square.w=10;SHAPES.square.h=10;
     SHAPES.rect.w=15;SHAPES.rect.h=10;SHAPES.heart.w=10;SHAPES.heart.h=10;
     imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=false;imgColor=null;imgRecolored=null;imgRecolorFor=null;imgRecolorBusy=null;imgRecolorCol=null;
-    imgScale=0.8;imgX=0;imgY=0;
-    txt='';txtFont='A Suls';txtSize=28;txtColor='gold';txtX=0;txtY=0;txtRot=0;imgRot=0;txtSX=1;txtSY=1;imgSX=1;imgSY=1;handleDrag=null;
+    imgScale=0.8;imgX=0;imgY=0;imgRot=0;imgSX=1;imgSY=1;handleDrag=null;
+    texts=[];selTxt=-1; /* v130 (1): clear ALL texts */
+    DEF_TXT.font='A Suls';DEF_TXT.size=28;DEF_TXT.color='gold';DEF_TXT.x=0;DEF_TXT.y=0;DEF_TXT.rot=0;DEF_TXT.sx=1;DEF_TXT.sy=1;
     sel=null;editingTxt=false;pinchDist=0;pinchTarget=null;dragTarget=null;pointers.clear();
     var ed=$('ds-txtedit');if(ed)ed.classList.remove('on');
     dsSnap=null;
@@ -2255,26 +2504,31 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
      starting on the empty stage keep the selection. */
   /* v123 (1): what the current pinch scales. */
   var pinchTarget=null;
+  var pinchSel=null; /* v129 (2): the selection frozen when the first finger of a gesture goes down — the pinch scales the SELECTED element even when a finger lands on the other (overlapping) element */
   /* v123 (2): tap-on-empty-stage candidate (opens the editor if the tap
      ends with no text yet). */
   var tapStagePID=null,tapStageSX=0,tapStageSY=0;
-  function dsPinchTarget(){
+    function dsPinchTarget(){
     if(sel)return sel;
-    if(txt)return 'txt';
+    if(texts.length)return 'txt';
     if(imgActive)return 'img';
     return null;
   }
-  function dsMaybeStartPinch(){
+    function dsMaybeStartPinch(){
     if(pointers.size!==2)return;
     tapPID=null;tapStagePID=null;
-    var pt=dsPinchTarget();
+    var pt=pinchSel||dsPinchTarget(); /* v129 (2): the pinch scales the element selected BEFORE the gesture — a finger landing on the overlapping element must not re-select mid-pinch */
     if(!pt){pinchDist=0;pinchTarget=null;return;}
+    /* v130 (1): a pinch with no selection scales the most recent text —
+       resolve it to a real element so the pinch writes to texts[], not
+       to the next-text defaults. The selection sticks after the pinch. */
+    if(pt==='txt'&&selTxt<0){sel='txt';selTxt=texts.length-1;}
     var ps=Array.from(pointers.values());
     pinchTarget=pt;
     pinchDist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
-    pinchSize=(pt==='txt'?txtSize:imgScale);
+    pinchSize=(pt==='txt'?T().size:imgScale);
     pinchMidX=(ps[0].x+ps[1].x)/2;pinchMidY=(ps[0].y+ps[1].y)/2;
-    pinchTX=(pt==='txt'?txtX:imgX);pinchTY=(pt==='txt'?txtY:imgY);
+    pinchTX=(pt==='txt'?T().x:imgX);pinchTY=(pt==='txt'?T().y:imgY);
     dragTarget=null;
   }
   /* v123 (3c): the 4 colours work on the DESIGN too — recolour ALL of the
@@ -2312,15 +2566,15 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
      selection, the text if it exists, else the design. */
   function dsActiveColor(){
     if(sel==='img')return imgColor;
-    if(sel==='txt')return txtColor;
-    if(txt)return txtColor;
+    if(sel==='txt')return T().color;
+    if(T().text)return T().color;
     if(imgActive)return imgColor;
-    return txtColor;
+    return T().color;
   }
   function dsApplyColor(col){
-    var target=sel||(txt?'txt':(imgActive?'img':null));
+    var target=sel||(T().text?'txt':(imgActive?'img':null));
     if(target==='img'){imgColor=col;dsLayout();}
-    else{txtColor=col;layoutTxt();dsLayout();}
+    else{T().color=col;layoutTxt();dsLayout();}
   }
   var pointers=new Map();
   var pinchDist=0,pinchSize=0,pinchMidX=0,pinchMidY=0,pinchTX=0,pinchTY=0;
@@ -2329,29 +2583,35 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   function dsHandleCenter(){
     var st=$('ds-stage');if(!st)return null;
     var r=st.getBoundingClientRect();
-    var ox=(sel==='img'?imgX:txtX),oy=(sel==='img'?imgY:txtY);
+    var ox=(sel==='img'?imgX:T().x),oy=(sel==='img'?imgY:T().y);
     return {x:r.left+st.clientWidth/2+ox,y:r.top+st.clientHeight/2+oy};
   }
   document.addEventListener('pointerdown',function(e){
     var h=e.target.closest?e.target.closest('.ds-handle'):null;
     if(!h||!sel||editingTxt)return;
+    if(pointers.size>=1){ /* v129 (2): a second finger landing on a handle joins the pinch instead of starting a handle drag — otherwise no pinch ever starts when a finger lands on a handle (common on small elements) */
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:sel});
+      dsMaybeStartPinch();
+      e.preventDefault();
+      return;
+    }
     var c=dsHandleCenter();if(!c)return;
     /* v127: side handles stretch one screen axis only (sx = width, sy =
        height); the corner handle stays proportional, rotate untouched.
-       The element is centred on (txtX/txtY), so moving one edge by d
+       The element is centred on (T().x/T().y), so moving one edge by d
        changes the box by 2d — hence the factor 2 in the drag math. */
     var _hdKind=(h.id==='ds-handle-rot'?'rot':(h.id==='ds-handle-sx'?'sx':(h.id==='ds-handle-sy'?'sy':'resize')));
-    var _hdRot=Math.abs((sel==='txt'?txtRot:imgRot))*Math.PI/180,_hdC=Math.cos(_hdRot),_hdS=Math.sin(_hdRot);
+    var _hdRot=Math.abs((sel==='txt'?T().rot:imgRot))*Math.PI/180,_hdC=Math.cos(_hdRot),_hdS=Math.sin(_hdRot);
     var _hdBW=0,_hdBH=0;
-    if(sel==='txt'){var _ht=$('ds-txt');if(_ht){_hdBW=_ht.offsetWidth||0;_hdBH=_ht.offsetHeight||0;}}
+    if(sel==='txt'){var _ink=dsTextInk(T());_hdBW=_ink.w||0;_hdBH=_ink.h||0;if(!(_hdBW>0&&_hdBH>0)){var _ht2=dsTxtEl(selTxt);if(_ht2){_hdBW=_ht2.offsetWidth||0;_hdBH=_ht2.offsetHeight||0;}}}
     else{var _hd=imgDims();_hdBW=_hd.w;_hdBH=_hd.h;}
     handleDrag={kind:_hdKind,pid:e.pointerId,cx:c.x,cy:c.y,
       startDist:Math.max(5,Math.hypot(e.clientX-c.x,e.clientY-c.y)),
       startAngle:Math.atan2(e.clientY-c.y,e.clientX-c.x)*180/Math.PI,
-      startSize:(sel==='txt'?txtSize:imgScale),
-      startRot:(sel==='txt'?txtRot:imgRot),
+      startSize:(sel==='txt'?T().size:imgScale),
+      startRot:(sel==='txt'?T().rot:imgRot),
       startX:e.clientX,startY:e.clientY,
-      startSX:(sel==='txt'?txtSX:imgSX),startSY:(sel==='txt'?txtSY:imgSY),
+      startSX:(sel==='txt'?T().sx:imgSX),startSY:(sel==='txt'?T().sy:imgSY),
       denX:_hdBW*_hdC+_hdBH*_hdS,denY:_hdBW*_hdS+_hdBH*_hdC};
     e.preventDefault();
   });
@@ -2364,24 +2624,24 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       if(handleDrag.kind==='sx'){
         var maxSX=Math.max(0.25,mr2.w/Math.max(1,handleDrag.denX));
         var nsx=Math.max(0.25,Math.min(maxSX,handleDrag.startSX+2*mdx/Math.max(1,handleDrag.denX)));
-        if(sel==='txt'){txtSX=nsx;layoutTxt();}else{imgSX=nsx;layoutImg();}
+        if(sel==='txt'){T().sx=nsx;layoutTxt();}else{imgSX=nsx;layoutImg();}
       }else{
         var maxSY=Math.max(0.25,mr2.h/Math.max(1,handleDrag.denY));
         var nsy=Math.max(0.25,Math.min(maxSY,handleDrag.startSY+2*mdy/Math.max(1,handleDrag.denY)));
-        if(sel==='txt'){txtSY=nsy;layoutTxt();}else{imgSY=nsy;layoutImg();}
+        if(sel==='txt'){T().sy=nsy;layoutTxt();}else{imgSY=nsy;layoutImg();}
       }
     }else if(handleDrag.kind==='resize'){
       var ratio=Math.hypot(dx,dy)/handleDrag.startDist;
-      if(sel==='txt'){txtSize=Math.max(12,Math.min(120,Math.round(handleDrag.startSize*ratio)));layoutTxt();}
+      if(sel==='txt'){T().size=Math.max(12,Math.min(200,Math.round(handleDrag.startSize*ratio)));layoutTxt();}
       else{imgScale=Math.max(0.2,Math.min(1.5,handleDrag.startSize*ratio));layoutImg();}
-      var tsl=$('ds-textsize');if(tsl)tsl.value=txtSize;
-      var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;
+      var tsl=$('ds-textsize');if(tsl)tsl.value=T().size;
+      var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=T().size;
       var isl=$('ds-imgsize');if(isl)isl.value=imgScale;
       var ilab=$('ds-imgsize-lab');if(ilab)ilab.textContent=Math.round(imgScale*100)+'%';
     }else{
       var a=handleDrag.startRot+(Math.atan2(dy,dx)*180/Math.PI-handleDrag.startAngle);
       while(a>180)a-=360;while(a<=-180)a+=360;
-      if(sel==='txt'){txtRot=a;layoutTxt();}else{imgRot=a;layoutImg();}
+      if(sel==='txt'){T().rot=a;layoutTxt();}else{imgRot=a;layoutImg();}
     }
   });
   window.addEventListener('pointerup',function(e){if(handleDrag&&e.pointerId===handleDrag.pid)handleDrag=null;});
@@ -2394,10 +2654,11 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   }
   document.addEventListener('pointerdown',function(e){
     if(!e.target.closest)return;
-    var im=e.target.closest('#ds-img'),tx=e.target.closest('#ds-txt');
+    if(pointers.size===0)pinchSel=sel; /* v129 (2): freeze the pre-gesture selection before this finger re-selects by what it lands on */
+    var im=e.target.closest('#ds-img'),tx=e.target.closest('.ds-txt');
     var target=null;
     if(im&&imgActive)target='img';
-    else if(tx&&txt)target='txt';
+    else if(tx)target='txt';
     else{
       /* v123 (2): tap on empty stage (not on a stage control). The tap is
          acted on at release (dsEndPointer) — NOT on touch-down, so a
@@ -2408,11 +2669,12 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       return;
     }
     sel=target;
+    if(target==='txt'){selTxt=parseInt(tx.dataset.i,10);if(!(selTxt>=0))selTxt=0;} /* v130 (1): the tap selects THAT text */
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,target:target});
     dsMaybeStartPinch();
     if(!(pinchDist>0&&pinchTarget)){
       dragTarget=target;dragSX=e.clientX;dragSY=e.clientY;
-      dragOX=(target==='txt'?txtX:imgX);dragOY=(target==='txt'?txtY:imgY);
+      dragOX=(target==='txt'?T().x:imgX);dragOY=(target==='txt'?T().y:imgY);
       if(target==='txt'){tx.classList.add('dragging');tapPID=e.pointerId;tapSX=e.clientX;tapSY=e.clientY;}
       else im.classList.add('dragging');
     }
@@ -2431,12 +2693,12 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       var ratio=d/pinchDist;
       if(pinchTarget==='txt'){
         var ns=Math.round(pinchSize*ratio);
-        txtSize=Math.max(12,Math.min(120,ns));
-        txtX=pinchTX+(midX-pinchMidX);
-        txtY=pinchTY+(midY-pinchMidY);
+        T().size=Math.max(12,Math.min(200,ns));
+        T().x=pinchTX+(midX-pinchMidX);
+        T().y=pinchTY+(midY-pinchMidY);
         layoutTxt();
-        var tsl=$('ds-textsize');if(tsl)tsl.value=txtSize;
-        var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;
+        var tsl=$('ds-textsize');if(tsl)tsl.value=T().size;
+        var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=T().size;
       }else{
         var ns2=pinchSize*ratio;
         imgScale=Math.max(0.2,Math.min(1.5,ns2));
@@ -2448,7 +2710,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       return;
     }
     if(dragTarget==='img'){imgX=dragOX+(e.clientX-dragSX);imgY=dragOY+(e.clientY-dragSY);layoutImg();}
-    else if(dragTarget==='txt'){txtX=dragOX+(e.clientX-dragSX);txtY=dragOY+(e.clientY-dragSY);layoutTxt();}
+    else if(dragTarget==='txt'){T().x=dragOX+(e.clientX-dragSX);T().y=dragOY+(e.clientY-dragSY);layoutTxt();}
   });
   function dsEndPointer(e){
     var wasTap=(tapPID===e.pointerId);
@@ -2456,19 +2718,20 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     tapPID=null;tapStagePID=null;
     pointers.delete(e.pointerId);
     if(pointers.size<2){pinchDist=0;pinchTarget=null;}
-    if(wasTap&&txt&&e.type==='pointerup')dsEditTxt();
+    if(wasTap&&T().text&&e.type==='pointerup')dsEditTxt();
     /* v123 (2): a tap on the empty stage acts on release (not on
        touch-down, so a two-finger pinch starting on the empty stage keeps
        the selection): with no text yet it opens the inline editor right
        away — no need to press "أضف نص" first; otherwise it deselects. */
     if(wasStageTap&&e.type==='pointerup'){
-      if(!txt&&!editingTxt){if(sel){sel=null;}dsEditTxt();}
-      else if(sel){sel=null;layoutSel();}
+      if(texts.length===0&&!editingTxt){if(sel){sel=null;selTxt=-1;}dsAddText();}
+      else if(sel){sel=null;selTxt=-1;layoutSel();}
     }
     if(pointers.size===0){
-      dragTarget=null;
-      var im=$('ds-img'),tx=$('ds-txt');
-      if(im)im.classList.remove('dragging');if(tx)tx.classList.remove('dragging');
+      dragTarget=null;pinchSel=null;
+      var im=$('ds-img');
+      if(im)im.classList.remove('dragging');
+      document.querySelectorAll('.ds-txt').forEach(function(d){d.classList.remove('dragging');});
     }
   }
   window.addEventListener('pointerup',dsEndPointer);
@@ -2483,8 +2746,8 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       return;
     }
     var sh=t.closest?t.closest('.ds-shape'):null;
-    if(sh){shape=sh.dataset.shape;imgX=0;imgY=0;txtX=0;txtY=0;txtRot=0;imgRot=0;txtSX=1;txtSY=1;imgSX=1;imgSY=1;sel=null;dsLayout();return;}
-    if(t.id==='ds-rotate'){if(shape==='domino')dominoLandscape=!dominoLandscape;else if(shape==='box'||shape==='rect'){var s2=SHAPES[shape];var tw=s2.w;s2.w=s2.h;s2.h=tw;}imgX=0;imgY=0;txtX=0;txtY=0;sel=null;dsLayout();return;}
+    if(sh){shape=sh.dataset.shape;imgX=0;imgY=0;imgRot=0;imgSX=1;imgSY=1;texts.forEach(function(el){el.x=0;el.y=0;el.rot=0;el.sx=1;el.sy=1;});sel=null;selTxt=-1;dsLayout();return;}
+    if(t.id==='ds-rotate'){if(shape==='domino')dominoLandscape=!dominoLandscape;else if(shape==='box'||shape==='rect'){var s2=SHAPES[shape];var tw=s2.w;s2.w=s2.h;s2.h=tw;}imgX=0;imgY=0;texts.forEach(function(el){el.x=0;el.y=0;});sel=null;selTxt=-1;dsLayout();return;}
     if(t.id==='ds-cam'){dsStartCamera();return;}
     if(t.id==='ds-camoff'){dsStopCamera();return;}
     if(t.id==='ds-snap'){dsSnapshot();return;}
@@ -2507,8 +2770,8 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     if(t.id==='ds-save'){dsSend();return;}
     if(t.id==='ds-retry'){dsSend();return;}
     if(t.id==='ds-txtdone'){var _ed=$('ds-txtedit');if(_ed)_ed.blur();return;}
-    if(t.id==='ds-addtext'){dsEditTxt();return;}
-    if(t.id==='ds-fontbtn'){if(!txt)return;var fset=dsFontSet();var fi=fset.indexOf(txtFont);txtFont=fset[(fi+1)%fset.length];loadFonts();layoutTxt();dsLayout();return;}
+    if(t.id==='ds-addtext'){dsAddText();return;}
+    if(t.id==='ds-fontbtn'){if(!T().text)return;var fset=dsFontSet();var fi=fset.indexOf(T().font);T().font=fset[(fi+1)%fset.length];loadFonts();layoutTxt();dsLayout();return;}
     var del=t.closest?t.closest('#ds-del'):null;
     if(del){dsDeleteSel();return;}
   });
@@ -2529,9 +2792,9 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       dsLayout();return;
     }
     if(id==='ds-imgsize'){var s2=parseFloat(e.target.value);if(s2>0){imgScale=s2;layoutImg();var ilab=$('ds-imgsize-lab');if(ilab)ilab.textContent=Math.round(imgScale*100)+'%';}return;}
-    if(id==='ds-txtedit'){txt=e.target.value;layoutTxt();dsSyncFontOptions();dsGrowEd();return;}
-    if(id==='ds-font'){txtFont=e.target.value;loadFonts();layoutTxt();return;}
-    if(id==='ds-textsize'){var ts=parseInt(e.target.value,10);if(ts>0){txtSize=ts;layoutTxt();var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=txtSize;}return;}
+    if(id==='ds-txtedit'){T().text=e.target.value;layoutTxt();dsSyncFontOptions();dsGrowEd();return;}
+    if(id==='ds-font'){T().font=e.target.value;loadFonts();layoutTxt();return;}
+    if(id==='ds-textsize'){var ts=parseInt(e.target.value,10);if(ts>0){T().size=ts;layoutTxt();var tlab=$('ds-textsize-lab');if(tlab)tlab.textContent=T().size;}return;}
   });
   document.addEventListener('focusout',function(e){if(e.target&&e.target.id==='ds-txtedit')dsCommitTxt();});
   document.addEventListener('keydown',function(e){if(e.target&&e.target.id==='ds-txtedit'&&e.key==='Escape'){e.preventDefault();e.target.blur();}});
@@ -2563,19 +2826,20 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     jspdfLoading.catch(function(){jspdfLoading=null;});
     return jspdfLoading;
   }
-  function dsTextFill(cx,x,y,fs,top,bottom){
+    function dsTextFill(cx,x,y,fs,top,bottom,col){
+    var c=(col==null?T().color:col);
     var y0=(top!=null?top:y-fs*0.5),y1=(bottom!=null?bottom:y+fs*0.5);
-    if(txtColor==='gold'){
+    if(c==='gold'){
       var g=cx.createLinearGradient(x,y0,x,y1);
       g.addColorStop(0,'#f9e08a');g.addColorStop(0.35,'#b8860b');g.addColorStop(0.55,'#fff3b0');g.addColorStop(0.75,'#c9a227');g.addColorStop(1,'#8a6d1a');
       return g;
     }
-    if(txtColor==='silver'){
+    if(c==='silver'){
       var g2=cx.createLinearGradient(x,y0,x,y1);
       g2.addColorStop(0,'#ffffff');g2.addColorStop(0.35,'#9ca3af');g2.addColorStop(0.55,'#f8fafc');g2.addColorStop(0.75,'#c0c0c0');g2.addColorStop(1,'#6b7280');
       return g2;
     }
-    return txtColor==='white'?'#ffffff':'#111111';
+    return c==='white'?'#ffffff':'#111111';
   }
   function heartClipPath(W,H){
     try{
@@ -2584,7 +2848,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       return p;
     }catch(e){return null;}
   }
-  function renderExport(withText){if(withText==null)withText=true;
+    function renderExport(filter){ /* filter: undefined = all texts; false = no texts; function(el) = texts where filter(el) is true — v130 (1): per-text export */
     var PXCM=300/2.54;
     var wh=shapeWH();
     var W=Math.max(1,Math.round(wh.w*PXCM));
@@ -2602,17 +2866,25 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       var dw=d.w*k,dh=d.h*k;
       try{cx.save();cx.translate(W/2+imgX*k,H/2+imgY*k);cx.scale(imgSX,imgSY);cx.rotate(imgRot*Math.PI/180);cx.drawImage(im,-dw/2,-dh/2,dw,dh);cx.restore();}catch(err){}
     }
-    if(withText&&txt){
-      var fs=txtSize*k;
-      var lines=txt.split('\n');
+    var list=(filter===false)?[]:texts.filter(typeof filter==='function'?filter:function(){return true;});
+    for(var ti2=0;ti2<list.length;ti2++){
+      var el=list[ti2];
+      var fs=el.size*k;
+      var lines=el.text.split('\n');
       var lh=fs*1.25,totalH=lines.length*lh;
-      var tcx=W/2+txtX*k,tcy=H/2+txtY*k;
-      cx.direction=dsIsArabic(txt)?'rtl':'ltr';
+      var tcx=W/2+el.x*k,tcy=H/2+el.y*k;
+      cx.direction=dsFirstDir(el.text);
       cx.textAlign='center';cx.textBaseline='middle';
-      cx.font='700 '+fs+'px "'+txtFont+'",sans-serif';
-      cx.save();cx.translate(tcx,tcy);cx.scale(txtSX,txtSY);cx.rotate(txtRot*Math.PI/180);
-      cx.fillStyle=dsTextFill(cx,0,0,fs,-totalH/2,totalH/2);
-      for(var li=0;li<lines.length;li++){cx.fillText(lines[li],0,-totalH/2+lh*(li+0.5));}
+      cx.font='700 '+fs+'px "'+el.font+'",sans-serif';
+      /* v131: the ink centre is at (el.x, el.y) on screen, so the
+         export must draw the INK centred there too — shift the draw by
+         the ink offset (in export px) so the ink, not the line-box
+         middle, lands on the anchor. */
+      var inkE=dsTextInk(el);
+      var iox=(inkE.w>0?inkE.ox:0)*k,ioy=(inkE.w>0?inkE.oy:0)*k;
+      cx.save();cx.translate(tcx,tcy);cx.scale(el.sx,el.sy);cx.rotate(el.rot*Math.PI/180);
+      cx.fillStyle=dsTextFill(cx,0,0,fs,-totalH/2-ioy,totalH/2-ioy,el.color);
+      for(var li=0;li<lines.length;li++){cx.fillText(lines[li],-iox,-totalH/2+lh*(li+0.5)-ioy);}
       cx.restore();
     }
     if(clipped)cx.restore();
@@ -2623,12 +2895,12 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     if(c===0xFE0F||c===0x200D)return true; /* variation selector / ZWJ */
     if((c>=0x2190&&c<=0x21FF)||(c>=0x2300&&c<=0x23FF)||(c>=0x25A0&&c<=0x25FF)||(c>=0x2600&&c<=0x27BF)||(c>=0x2B00&&c<=0x2BFF))return true; /* BMP symbols/dingbats incl. U+2764 */
   }return false;}
-  function dsVectorEligible(){
-    if(!txt)return false;
-    if(DS_VECTOR_FONTS.indexOf(txtFont)<0)return false;
-    if(txtColor==='gold'||txtColor==='silver')return false; /* jsPDF has no gradient text fill */
-    if(txtSX!==1||txtSY!==1)return false; /* v127: jsPDF cannot stretch vector text non-uniformly — stretched text falls back to the raster PDF */
-    if(dsHasEmoji(txt))return false; /* no text font contains colour emoji */
+    function dsVectorEligible(el){ /* v130 (1): per-text eligibility — a stretched, gold/silver or emoji text goes raster, the others can stay vector */
+    if(!el||!el.text)return false;
+    if(DS_VECTOR_FONTS.indexOf(el.font)<0)return false;
+    if(el.color==='gold'||el.color==='silver')return false; /* jsPDF has no gradient text fill */
+    if(el.sx!==1||el.sy!==1)return false; /* v127: jsPDF cannot stretch vector text non-uniformly — stretched text falls back to the raster PDF */
+    if(dsHasEmoji(el.text))return false; /* no text font contains colour emoji */
     return true;
   }
   function dsBufToB64(buf){
@@ -2636,17 +2908,25 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     for(i=0;i<bytes.length;i+=CH){out+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));}
     return btoa(out);
   }
-  async function dsTryVectorPdf(jsPDF,wh){
-    var file=DS_FONT_FILES[txtFont];if(!file)return null;
-    var resp=await fetch('fonts/'+file);
-    if(!resp.ok)return null;
-    var buf=await resp.arrayBuffer();
+    async function dsTryVectorPdf(jsPDF,wh){
+    /* v130 (1): hybrid — the raster layer carries the design + the
+       vector-INELIGIBLE texts; the vector layer carries only the
+       eligible texts, each in its own embedded font. */
+    var vecTexts=texts.filter(function(el){return dsVectorEligible(el);});
+    if(!vecTexts.length)return null;
+    var fontsNeeded={};
+    vecTexts.forEach(function(el){fontsNeeded[el.font]=DS_FONT_FILES[el.font];});
     var doc=new jsPDF({unit:'cm',format:[wh.w,wh.h],orientation:(wh.w>=wh.h?'landscape':'portrait'),compress:true});
-    doc.addFileToVFS(file,dsBufToB64(buf));
-    doc.addFont(file,txtFont,'normal');
-    doc.setFont(txtFont);
-    if(imgActive){ /* raster design-photo layer (photos are bitmaps, always raster) */
-      var cvNoTxt=renderExport(false);
+    for(var fn in fontsNeeded){
+      var file=fontsNeeded[fn];if(!file)return null;
+      var resp=await fetch('fonts/'+file);
+      if(!resp.ok)return null;
+      var buf=await resp.arrayBuffer();
+      doc.addFileToVFS(file,dsBufToB64(buf));
+      doc.addFont(file,fn,'normal');
+    }
+    if(imgActive||texts.some(function(el){return !dsVectorEligible(el);})){
+      var cvNoTxt=renderExport(function(el){return !dsVectorEligible(el);});
       doc.addImage(cvNoTxt.toDataURL('image/png'),'PNG',0,0,wh.w,wh.h);
     }
     /* vector mold outline (dashed white) — the export canvas IS the mold */
@@ -2668,22 +2948,31 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     var Wpx=Math.max(1,Math.round(wh.w*PXCM)),Hpx=Math.max(1,Math.round(wh.h*PXCM));
     var mr=moldRect();if(!(mr.w>0))mr={w:300,h:300};
     var k=Wpx/mr.w;
-    var fsPt=txtSize*k*72/300;
-    var lines=txt.split('\n');
-    var lhPt=fsPt*1.25,totalPt=lines.length*lhPt;
-    var cmPerPt=2.54/72;
-    var xCm=(Wpx/2+txtX*k)*2.54/300;
-    var yCCm=(Hpx/2+txtY*k)*2.54/300;
-    doc.setFontSize(fsPt);
-    if(txtColor==='white')doc.setTextColor(255,255,255);else doc.setTextColor(17,17,17);
-    for(var li=0;li<lines.length;li++){
-      var yCm=yCCm-totalPt*cmPerPt/2+lhPt*cmPerPt*(li+0.5);
-      doc.text(lines[li],xCm,yCm,{align:'center',baseline:'middle',angle:txtRot});
+    for(var vi=0;vi<vecTexts.length;vi++){
+      var el=vecTexts[vi];
+      var fsPt=el.size*k*72/300;
+      var lines=el.text.split('\n');
+      var lhPt=fsPt*1.25,totalPt=lines.length*lhPt;
+      var cmPerPt=2.54/72;
+      /* v131: shift the vector anchor by the (rotated) ink offset so
+         the INK centre, not the line-box middle, lands on the anchor. */
+      var inkV=dsTextInk(el);
+      var vox=(inkV.w>0?inkV.ox:0)*k,voy=(inkV.w>0?inkV.oy:0)*k;
+      var _vca=Math.cos(el.rot*Math.PI/180),_vsa=Math.sin(el.rot*Math.PI/180);
+      var xCm=(Wpx/2+el.x*k)*2.54/300-((vox*_vca-voy*_vsa)*2.54/300);
+      var yCCm=(Hpx/2+el.y*k)*2.54/300-((vox*_vsa+voy*_vca)*2.54/300);
+      doc.setFont(el.font);
+      doc.setFontSize(fsPt);
+      if(el.color==='white')doc.setTextColor(255,255,255);else doc.setTextColor(17,17,17);
+      for(var li=0;li<lines.length;li++){
+        var yCm=yCCm-totalPt*cmPerPt/2+lhPt*cmPerPt*(li+0.5);
+        doc.text(lines[li],xCm,yCm,{align:'center',baseline:'middle',angle:el.rot});
+      }
     }
     return doc.output('datauristring').split(',')[1];
   }
   async function dsSend(){
-    if(!imgActive&&!txt){dsErr('ارفع تصميم أو اكتب نص الأول');return;}
+    if(!imgActive&&!texts.length){dsErr('ارفع تصميم أو اكتب نص الأول');return;}
     if(!DS_SUBMIT_URL){dsErr('الإرسال مش متاح دلوقتي — جرّب تاني بعد شوية');return;}
     dsErr('');
     var okEl=$('ds-ok');if(okEl)okEl.textContent='';
@@ -2692,7 +2981,8 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     try{
       var imEl=$('ds-img');
       if(imgActive&&imEl){try{await imEl.decode();}catch(e){}}
-      if(txt){try{await document.fonts.load('700 40px "'+txtFont+'"');await document.fonts.ready;}catch(e){}}
+      for(var fi=0;fi<texts.length;fi++){try{await document.fonts.load('700 40px "'+texts[fi].font+'"');}catch(e){}}
+      try{await document.fonts.ready;}catch(e){}
       var cv=renderExport();
       var wh=shapeWH();
       var shapeAr=SHAPES[shape].name;
@@ -2703,7 +2993,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
         var jsPDF=await loadJsPDF();
         if(jsPDF){
           var vecB64=null;
-          if(dsVectorEligible()){try{vecB64=await dsTryVectorPdf(jsPDF,wh);}catch(ve){vecB64=null;}}
+          if(texts.some(function(el){return dsVectorEligible(el);})){try{vecB64=await dsTryVectorPdf(jsPDF,wh);}catch(ve){vecB64=null;}}
           if(vecB64){b64=vecB64;kind='pdf';}
           else{
             var doc=new jsPDF({unit:'cm',format:[wh.w,wh.h],orientation:(wh.w>=wh.h?'landscape':'portrait'),compress:true});
@@ -2728,7 +3018,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       if(btn){btn.disabled=false;btn.textContent='💾 احفظ وابعت واتساب';}
     }
   }
-  window.addEventListener('resize',function(){if($('ds-stage'))dsLayout();});
+  window.addEventListener('resize',function(){if($('ds-stage'))dsLayout();if(editingTxt)dsGrowEd();}); /* v128 (2): keyboard open/close resizes the stage — keep the editor at full height */
 })();
 
 </script>
@@ -2739,7 +3029,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
    no network calls, no console errors, no permission prompts. */
 (function(){
   'use strict';
-  var FP_ONESIGNAL_APP_ID = '__ONESIGNAL_APP_ID__';
+  var FP_ONESIGNAL_APP_ID = 'ef623413-6114-4c15-9189-4766644cd80d';
 
   /* --- service worker (scope ./ = /Foush.Print/) --- */
   if ('serviceWorker' in navigator) {
@@ -2779,6 +3069,53 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     };
     document.head.appendChild(osScript);
   }
+
+  /* --- v130: notification opt-in prompt (only when OneSignal is loaded) ---
+     The real App ID is set, so the SDK is injected and this banner is
+     live: it appears a few seconds after load IF Notification.permission
+     is 'default'. Tapping the button calls
+     OneSignal.Notifications.requestPermission() (v16) from the tap gesture.
+     Everything is guarded with typeof checks, so if OneSignal fails to
+     load there is no banner, no call, no error. At most once per session;
+     never again after the user decides (permission !== 'default').
+     Never auto-called on page load. */
+  (function(){
+    var nBanner=document.getElementById('fp-notify');
+    if(!nBanner)return;
+    var nBtn=document.getElementById('fp-notify-btn');
+    var nClose=document.getElementById('fp-notify-close');
+    var nKey='fp-notify-shown';
+    var nShown=false;
+    try{nShown=!!sessionStorage.getItem(nKey);}catch(e){}
+    function nMarkShown(){nShown=true;try{sessionStorage.setItem(nKey,'1');}catch(e){}}
+    if(nClose)nClose.addEventListener('click',function(){nBanner.hidden=true;nMarkShown();});
+    if(nBtn)nBtn.addEventListener('click',function(){
+      nBanner.hidden=true;nMarkShown();
+      try{
+        if(window.OneSignal&&window.OneSignal.Notifications&&typeof window.OneSignal.Notifications.requestPermission==='function'){
+          window.OneSignal.Notifications.requestPermission();
+        }
+      }catch(e){}
+    });
+    function nShow(){
+      if(nShown)return;
+      try{if(sessionStorage.getItem(nKey))return;}catch(e){}
+      if(typeof window.OneSignal==='undefined'||!window.OneSignal||!window.OneSignal.Notifications)return;
+      if(typeof Notification==='undefined'||Notification.permission!=='default')return;
+      var iBanner=document.getElementById('fp-install');
+      nBanner.style.bottom=(iBanner&&!iBanner.hidden)?'calc(76px + env(safe-area-inset-bottom,0px))':'calc(12px + env(safe-area-inset-bottom,0px))';
+      nMarkShown();
+      nBanner.hidden=false;
+    }
+    /* OneSignal init is async (SDK loads, then OneSignalDeferred runs
+       init). Poll briefly so the banner can appear once the SDK is ready. */
+    var nTries=0;
+    var nTimer=setInterval(function(){
+      nTries++;
+      if(typeof window.OneSignal!=='undefined'&&window.OneSignal&&window.OneSignal.Notifications){clearInterval(nTimer);nShow();}
+      else if(nTries>=10){clearInterval(nTimer);}
+    },1000);
+  })();
 
   /* --- install prompt: at most ONCE per session, never auto-prompted --- */
   var banner = document.getElementById('fp-install');
