@@ -243,6 +243,7 @@ header .w{height:60px}
 .mstrip::-webkit-scrollbar{display:none}
 .mstrip button{flex:0 0 44px;width:44px;height:44px;border-radius:12px;border:2px solid transparent;background-color:#241f31;background-size:cover;background-position:center;cursor:pointer;padding:0}
 .mstrip button.on{border-color:var(--gold)}
+.mstrip button.sten-strip{background-color:transparent;filter:url(#stenFGold)} /* v132: stencil thumbs gold like the fan — the same #stenFGold filter (gold gradient clipped to SourceAlpha) applied to the button filters its background-image too; the background must be transparent, because the opaque #241f31 fallback would make SourceAlpha solid and turn the whole thumb into a gold square */
 .show-trust{margin-top:18px;font-size:13px;font-weight:700;color:#ffffffb3}
 @media(max-width:640px){.pcard{max-width:340px}.pname{font-size:18px}.pprice{font-size:20px}}
 
@@ -471,7 +472,7 @@ html,body{overflow-x:clip;touch-action:pan-x pan-y} /* v128 (4): scroll kept, br
 #logomeasure .lm-sizebtn.on{background:#fff;color:#111}
 #logomeasure .lm-stage{position:relative;width:min(92vw,460px);height:min(52vh,360px);margin:14px auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;overflow:hidden;touch-action:none} /* v129 (2): two-finger pinch on the stage scales the logo — the browser must not take the gesture */
 #lm-rect{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.95);background:transparent;border-radius:6px}
-#lm-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:none}
+#lm-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;pointer-events:auto;cursor:grab;touch-action:none} /* v132: the DEFAULT logo is draggable too — pointer-events:none meant it never received pointerdown (only .draggable, added on custom upload, had pointer-events:auto), so a touch hit #lm-rect and no drag ever started */
 #logomeasure .lm-hint{font-size:13px;opacity:.9;max-width:420px;margin:10px auto 0;line-height:1.7}
 #lm-close{margin-top:14px;padding:10px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;font:800 15px/1 inherit;cursor:pointer}
 /* v113 update: a second FAB (logo measure) stacks below the mold FAB instead of overlapping it */
@@ -810,7 +811,7 @@ function renderTicker(list){const tk=document.getElementById("ticker");if(!tk)re
 
 
 function cutFor(u){const f=s=>{const m=String(s).match(/[?&]id=([\w-]+)/);return m?m[1]:""};const id=f(u);const it=id?items.find(x=>f(x.img)===id):null;return (it&&it.cut)||u}
-function showcase(){const F=items.filter(x=>x.f);if(!F.length)return"";return `<section class="show"><div class="w"><div class="show-tag">✦ الأكثر طلباً</div><h1 class="show-h">${S.ht?esc(S.ht):"بنطبع <span>فكرتك</span><br>وتبقى حقيقة في إيدك"}</h1><div class="fan-stage" id="fanstage"><div class="fan-stack" id="fanstack">${F.map((i,k)=>`<div class="rcard" data-go="${i.id}" data-k="${k}">${i.f?'<span class="bdg2">مميز</span>':""}${(isStencil(i)&&i.cut&&i.dimg)?stenFanImg(i):`<img class="pcut" src="${i.cut?esc(i.cut):esc(i.img)}" alt="">`}<div class="pname">${esc(i.n)}</div><div class="pprice">${pc(i)}</div><button class="radd" data-qa="${i.id}" aria-label="أضف لقائمة الطلب"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button></div>`).join("")}</div></div><div class="fan-nav"><button class="rnav" data-fan-prev aria-label="السابق">›</button><button class="rnav" data-fan-next aria-label="التالي">‹</button></div><div class="morebar"><span>تسوق المزيد</span><div class="mstrip" id="mstrip">${F.map((i,k)=>`<button data-fan="${k}" class="${k===0?"on":""}" style="background-image:url('${esc(i.cut||i.img)}')" aria-label="${esc(i.n)}"></button>`).join("")}</div></div><div class="show-trust">توصيل لجميع أنحاء الجمهورية · الدفع عند الاستلام داخل الإسكندرية أو إنستا باي</div></div></section>`}
+function showcase(){const F=items.filter(x=>x.f);if(!F.length)return"";return `<section class="show"><div class="w"><div class="show-tag">✦ الأكثر طلباً</div><h1 class="show-h">${S.ht?esc(S.ht):"بنطبع <span>فكرتك</span><br>وتبقى حقيقة في إيدك"}</h1><div class="fan-stage" id="fanstage"><div class="fan-stack" id="fanstack">${F.map((i,k)=>`<div class="rcard" data-go="${i.id}" data-k="${k}">${i.f?'<span class="bdg2">مميز</span>':""}${(isStencil(i)&&i.cut&&i.dimg)?stenFanImg(i):`<img class="pcut" src="${i.cut?esc(i.cut):esc(i.img)}" alt="">`}<div class="pname">${esc(i.n)}</div><div class="pprice">${pc(i)}</div><button class="radd" data-qa="${i.id}" aria-label="أضف لقائمة الطلب"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 8h12l-1.2 12.2a1 1 0 0 1-1 .8H8.2a1 1 0 0 1-1-.8L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></button></div>`).join("")}</div></div><div class="fan-nav"><button class="rnav" data-fan-prev aria-label="السابق">›</button><button class="rnav" data-fan-next aria-label="التالي">‹</button></div><div class="morebar"><span>تسوق المزيد</span><div class="mstrip" id="mstrip">${F.map((i,k)=>`<button data-fan="${k}" class="${(k===0?"on ":"")+(isStencil(i)&&i.cut&&i.dimg?"sten-strip":"")}" style="background-image:url('${esc(i.cut||i.img)}')" aria-label="${esc(i.n)}"></button>`).join("")}</div></div><div class="show-trust">توصيل لجميع أنحاء الجمهورية · الدفع عند الاستلام داخل الإسكندرية أو إنستا باي</div></div></section>`}
 function quickAdd(id){const i=items.find(x=>x.id==id);if(!i)return false;const S2=opts(i.s),M=opts(i.m),Q=isBizCard(i)?[100,200,300,500,1000]:qo(i.q);const q=Q.length?+Q[0]:1;const tt=isBizCard(i)?{qty:100,total:140,label:"وش واحد"}:null;const u=tt?tt.total/tt.qty:(i.pm!="quote"?pn(i.p):null);cart.push({id:i.id,n:i.n,q:tt?tt.qty:q,s:S2.length?S2[0]:"حسب الطلب",m:M.length?M[0]:"حسب الطلب",o:tt?tt.label:"",u});mergeCart();sv();rc();return true}
 
 function quickAddVariant(pid,vix){const i=items.find(x=>x.id==pid);if(!i)return false;const V=VARIANTS[pid];if(!V||!V[vix])return false;const vv=V[vix];const key="الشكل: "+vv.v;const ix=cart.findIndex(c=>c.id==pid&&c.o&&c.o.split(" · ").indexOf(key)!==-1);if(ix>=0){cart.splice(ix,1);sv();rc();return true}const S2=opts(i.s),M=opts(i.m);const uu=isStencil(i)?(stencilColor()==="أسود"?STENCIL_BLACK:vv.p):vv.p;const oo=key+(isStencil(i)?" · اللون: "+stencilColor():"");cart.push({id:i.id,n:i.n,q:1,s:S2.length?S2[0]:"حسب الطلب",m:M.length?M[0]:"حسب الطلب",o:oo,u:uu});sv();rc();return true}
@@ -915,7 +916,7 @@ studio(){return `<div id="ds-full">
 <div class="ds-row"><button type="button" class="btn" id="ds-addtext">✏️ أضف نص</button><span class="ds-hint" style="margin:0">دوس على النص في الشاشة عشان تعدّله</span></div>
 <div class="ds-row"><label style="margin:0">الخط</label><select id="ds-font" style="flex:1"><option value="A Suls">A Suls</option><option value="A Thuluth">A Thuluth</option><option value="Af Diwani">Af Diwani</option><option value="Az Topaz">Az Topaz</option><option value="Abdo Free">Abdo Free</option><option value="Aldahpi">Aldahpi</option><option value="Milkshake">Milkshake</option><option value="Joseph Sophia">Joseph Sophia</option><option value="Alex Brush">Alex Brush</option><option value="Amoresa">Amoresa</option><option value="Amoitar">Amoitar</option><option value="Magnolia Script">Magnolia Script</option><option value="Gista Danes">Gista Danes</option><option value="Halaney Demo">Halaney Demo</option><option value="Getlles">Getlles</option></select></div>
 <label>حجم النص</label>
-<div class="ds-row"><input id="ds-textsize" type="range" min="12" max="200" step="1" value="28"><b id="ds-textsize-lab">28</b></div>
+<div class="ds-row"><input id="ds-textsize" type="range" min="12" max="200" step="1" value="48"><b id="ds-textsize-lab">48</b></div>
 
 <div class="ds-row" style="margin-top:14px"><button type="button" class="btn" id="ds-save">💾 احفظ وابعت واتساب</button><button type="button" class="btn o" id="ds-retry" hidden>🔄 حاول تاني</button></div>
 <p class="ds-ok" id="ds-ok"></p>
@@ -1720,7 +1721,11 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
   var logoEl=$('lm-logo');
   if(logoEl){
     logoEl.addEventListener('pointerdown',function(e){
-      if(!customActive)return;
+      /* v132: no customActive gate — the DEFAULT logo drags too.
+         (The gate meant only an uploaded logo could ever start a drag;
+         the default logo stayed centred. The bg-removal/restore buttons
+         keep their own customActive gates — they only make sense for a
+         custom logo.) */
       dragOn=true;dragSX=e.clientX;dragSY=e.clientY;dragOX=dragX;dragOY=dragY;
       logoEl.classList.add('dragging');
       e.preventDefault();
@@ -1921,7 +1926,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
      selected text, or the defaults when nothing is selected. */
   var texts=[];
   var selTxt=-1;
-  var DEF_TXT={text:'',font:'A Suls',size:28,color:'gold',x:0,y:0,rot:0,sx:1,sy:1};
+  var DEF_TXT={text:'',font:'A Suls',size:48,color:'gold',x:0,y:0,rot:0,sx:1,sy:1}; /* v132: default text size 48 (was 28) — Ahmed: text comes out too small after writing */
   function T(){return selTxt>=0?texts[selTxt]:DEF_TXT;}
   var imgRot=0; /* v125 (4): per-element rotation in degrees */
   var imgSX=1, imgSY=1; /* v127: per-axis stretch (screen width/height); 1 = no stretch */
@@ -2212,7 +2217,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     dsGrowEd(); /* v128 (2): grow AFTER the editor is visible — scrollHeight is 0 while display:none, which opened it as a 0px strip */
     setTimeout(function(){try{ed.focus();ed.select();}catch(e){}dsGrowEd();},40);
   }
-  function dsGrowEd(){var ed=$('ds-txtedit');if(!ed)return;ed.style.height='auto';var h=ed.scrollHeight||0,lh=0;try{lh=parseFloat(getComputedStyle(ed).lineHeight)||0;}catch(e){}if(!(lh>0))lh=Math.round(parseFloat(ed.style.fontSize||'28')*1.25);ed.style.height=Math.max(h,lh+4)+'px';} /* v128 (2): one line minimum — never a 0px strip */
+  function dsGrowEd(){var ed=$('ds-txtedit');if(!ed)return;ed.style.height='auto';var h=ed.scrollHeight||0,lh=0;try{lh=parseFloat(getComputedStyle(ed).lineHeight)||0;}catch(e){}if(!(lh>0))lh=Math.round(parseFloat(ed.style.fontSize||'48')*1.25);ed.style.height=Math.max(h,lh+4)+'px';} /* v128 (2): one line minimum — never a 0px strip */
     function dsCommitTxt(){
     var ed=$('ds-txtedit');if(!ed||!editingTxt)return;
     editingTxt=false;
@@ -2348,7 +2353,7 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     imgOrig=null;imgProc=null;imgFracW=1;bgRemoved=false;imgActive=false;imgColor=null;imgRecolored=null;imgRecolorFor=null;imgRecolorBusy=null;imgRecolorCol=null;
     imgScale=0.8;imgX=0;imgY=0;imgRot=0;imgSX=1;imgSY=1;handleDrag=null;
     texts=[];selTxt=-1; /* v130 (1): clear ALL texts */
-    DEF_TXT.font='A Suls';DEF_TXT.size=28;DEF_TXT.color='gold';DEF_TXT.x=0;DEF_TXT.y=0;DEF_TXT.rot=0;DEF_TXT.sx=1;DEF_TXT.sy=1;
+    DEF_TXT.font='A Suls';DEF_TXT.size=48;DEF_TXT.color='gold';DEF_TXT.x=0;DEF_TXT.y=0;DEF_TXT.rot=0;DEF_TXT.sx=1;DEF_TXT.sy=1;
     sel=null;editingTxt=false;pinchDist=0;pinchTarget=null;dragTarget=null;pointers.clear();
     var ed=$('ds-txtedit');if(ed)ed.classList.remove('on');
     dsSnap=null;
