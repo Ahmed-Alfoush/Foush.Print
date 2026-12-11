@@ -422,6 +422,20 @@ body.novhead .vshow{min-height:calc(100svh - 40px)}
 #fp-notify span{flex:1}
 #fp-notify-btn{flex:none;background:#fff;color:#7c3aed;border:0;border-radius:999px;padding:8px 16px;font:800 13px/1 var(--fd);cursor:pointer}
 #fp-notify-close{flex:none;background:transparent;color:#fff;border:0;font-size:18px;line-height:1;cursor:pointer;padding:4px}
+/* v134 first-visit tour: blur everything except the explained element */
+#fp-tour{position:fixed;inset:0;z-index:1005;display:none}
+#fp-tour.on{display:block}
+.fp-tour-shade{position:fixed;background:rgba(8,5,18,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);touch-action:none}
+#fp-tour-ring{position:fixed;z-index:1006;border:2px solid #fff;border-radius:14px;box-shadow:0 0 0 4px rgba(139,92,246,.55),0 0 26px rgba(139,92,246,.5);pointer-events:none}
+#fp-tour-shield{position:fixed;z-index:1006;background:transparent;cursor:pointer;touch-action:none}
+#fp-tour-tip{position:fixed;z-index:1007;left:12px;right:12px;max-width:340px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+#fp-tour-tip p{margin:0 0 12px;font:400 14px/1.7 var(--fd)}
+#fp-tour-dots{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
+#fp-tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+#fp-tour-dots i.on{background:var(--acc)}
+#fp-tour-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#fp-tour-next{background:var(--acc);color:#fff;border:0;border-radius:999px;padding:9px 20px;font:800 14px var(--fd);cursor:pointer}
+#fp-tour-skip{background:transparent;border:0;color:var(--mut);font:700 13px var(--fd);cursor:pointer;padding:9px 4px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#171207;color:#fff;padding:12px 20px;border-radius:999px;font:700 15px var(--fd);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.5);max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -752,6 +766,7 @@ img,.im,.big,.pimg,.vimg{-webkit-touch-callout:none;-webkit-user-select:none;use
 <script>setTimeout(function(){var l=document.getElementById("ld");if(l)l.classList.add("off")},6000)</script>
 <div id="fp-install" hidden><span id="fp-install-text">ثبّت تطبيق فوش برنت على موبايلك</span><button type="button" id="fp-install-btn">ثبّت التطبيق</button><button type="button" id="fp-install-close" aria-label="إغلاق">×</button></div>
 <div id="fp-notify" hidden><span>فعّل الإشعارات عشان توصلك عروض وخصومات فوش برنت</span><button type="button" id="fp-notify-btn">فعّل الإشعارات</button><button type="button" id="fp-notify-close" aria-label="إغلاق">×</button></div>
+<div id="fp-tour"><div class="fp-tour-shade" id="fp-tour-t"></div><div class="fp-tour-shade" id="fp-tour-b"></div><div class="fp-tour-shade" id="fp-tour-l"></div><div class="fp-tour-shade" id="fp-tour-r"></div><div id="fp-tour-ring"></div><div id="fp-tour-shield"></div><div id="fp-tour-tip" role="dialog" aria-label="جولة تعريفية"><p id="fp-tour-text"></p><div id="fp-tour-dots"></div><div id="fp-tour-row"><button type="button" id="fp-tour-skip">تخطي الجولة</button><button type="button" id="fp-tour-next">التالي</button></div></div></div>
 <header><div class="w">
 <a class="logo" href="#home" aria-label="Foush Print"><img class="li" src="https://raw.githubusercontent.com/Ahmed-Alfoush/Foush.Print/main/images/logo-icon.png" alt="Foush Print"><img class="lt" src="https://raw.githubusercontent.com/Ahmed-Alfoush/Foush.Print/main/images/logo-text.png" alt="Foush Print"></a>
 <nav id="nav"><a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#products">المنتجات</a><a href="#portfolio">أعمالنا</a><a href="#about">من نحن</a><a href="https://ahmed-alfoush.github.io/foush-print/">تواصل</a></nav>
@@ -941,7 +956,12 @@ function pl(){const q=($("sq").value||"").trim(),c=$("sc").value,sbv=$("ssub").v
 function ps(){const c=$("sc").value,L=c?CATS[c][2].split("|").filter(Boolean):[...new Set(items.map(i=>i.sc).filter(Boolean))];$("ssub").innerHTML='<option value="">كل التصنيفات الفرعية</option>'+L.map(x=>`<option>${esc(x)}</option>`).join("")}
 function pf(f){$("mg").innerHTML=WORKS.filter(w=>!f||w[1]==f).map((w,i)=>`<div style="height:${150+(i%3)*60}px;background:${w[2]?`url('${esc(w[2])}') center/cover`:["#6d28d9","#18151f","#8b5cf6"][i%3]}" data-w="${esc(w[0])}">${esc(w[0])}</div>`).join("")||"<p class='sub'>الأعمال قريبًا.</p>"}
 function mod(h){$("modc").innerHTML=h+`<br><button class="btn o" data-x="1">إغلاق</button>`;$("mod").classList.add("on")}
-function rc(){$("cc").textContent=cart.length;const vc=$("vcc");if(vc)vc.textContent=cart.length}
+function rc(){$("cc").textContent=cart.length;const vc=$("vcc");if(vc)vc.textContent=cart.length;syncFl();}
+  /* v134: the floating WhatsApp button sends the cart order when the
+     cart has items (same message as the cart's own "إرسال على واتساب"
+     button), else just the greeting. Before, it always sent only
+     "أهلاً فوش برنت" — no order at all. */
+  function syncFl(){var f=document.getElementById('fl');if(!f)return;if(cart.length){var t=cart.every(function(c){return c.u!=null;})?cart.reduce(function(a,c){return a+c.u*c.q;},0):null;f.href=wl(waCartMsg(t));}else{f.href=wl("أهلاً فوش برنت");}}
   function cartImg(c){const i=items.find(x=>x.id==c.id);if(!i)return{src:"",ix:0};const V=VARIANTS[c.id];if(V&&c.o){const nm=String(c.o).replace(/^الشكل:\s*/,"");const k=V.findIndex(v=>v.v===nm);if(k>=0){const src=(typeof cutFor==="function")?cutFor(V[k].img):V[k].img;return{src:src,ix:k}}}return{src:(i.cut||i.img||""),ix:0}}
   function cartThumb(c){const im=cartImg(c);return im.src?`<img class="ci-img" src="${esc(im.src)}" data-lb-pid="${c.id}" data-lb-ix="${im.ix}" alt="">`:""}
   function cartSame(a,b){if(!a||!b||typeof a!=="object"||typeof b!=="object")return false;return a.id===b.id&&a.o===b.o&&a.s===b.s&&a.m===b.m&&a.u===b.u;}
@@ -980,7 +1000,7 @@ document.addEventListener("scroll",e=>{const sl=e.target;if(!sl||(sl.id!=="slide
 document.addEventListener("input",e=>{const i=e.target.id;if(i=="sc")ps();if(["sq","sc","ssub","ss"].includes(i))pl();if(["om","oq","ow","ol","ot","oc","os"].includes(i)){tot();paintStencil()}});document.addEventListener("change",e=>{if(["om","oq","ow","ol","ot","oc","os"].includes(e.target.id)){tot();paintStencil()}});
 document.addEventListener("click",e=>{var d=e.target.closest(".sten-dot");if(!d)return;var oc=$("oc");if(oc)oc.value=d.dataset.col;paintStencil();tot();});
 document.addEventListener("contextmenu",e=>{if(e.target.closest("img,.im,.big,.pimg,.vimg"))e.preventDefault()});document.addEventListener("dragstart",e=>{if(e.target.closest("img,.im,.big,.pimg,.vimg"))e.preventDefault()});addEventListener("hashchange",route);
-$("fl").href=wl("أهلاً فوش برنت");rc();
+syncFl();rc();
 /* ===== design layer (visual editor) ===== */
 let PW="",PH=document.querySelector("header").innerHTML,PF=document.querySelector("footer").innerHTML,dirty=false,sel=null,hist=[];
 const HX=c=>{c=String(c).trim();if(/^#[0-9a-f]{6}$/i.test(c))return c;const m=c.match(/\d+(\.\d+)?/g);if(!m||m.length<3)return"#000000";return"#"+m.slice(0,3).map(x=>(+x|0).toString(16).padStart(2,"0")).join("")};
@@ -1102,7 +1122,7 @@ function hasLogoMeasure(i){const h=hasOpt(i,'logo_measure');return h==null?false
 function hasSheet2d(i){const h=hasOpt(i,'sheet_2d');return h==null?false:h;}
 function mapP(rows){return rows.filter(r=>r.name&&!NO.test(r.visible||"")).map((r,k)=>{const imgs=(r.image_urls||r.images||"").split(/\s*[|\n;]\s*|\s*,\s+(?=\S)/).map(iu).filter(Boolean),c=String(r.category||"").split(/[,،]/).map(x=>ck(x.trim())).filter(Boolean).join(",");return{id:/^[\w-]+$/.test(r.id||"")?r.id:"p"+k,n:r.name,c,sc:sb(c.split(",")[0],r.subcategory),d:r.description||"",p:r.price||"",pm:r.price?"fixed":"quote",s:r.sizes||"",m:r.materials||"",q:r.quantities||"",qbs:(r.qty_by_size||"").trim(),f:YES.test(r.featured||""),o:+r.order||0,t:k,imgs,img:imgs[0]||"",cut:(r.cutout_url||"").trim(),dimg:(r.design_image_url||"").trim(),po:YES.test(r.pick_one||""),ol:(r.opt_label||"").trim()||"الأشكال"}}).sort((a,b)=>(a.o||999)-(b.o||999)||a.t-b.t)}
 function mapW(rows){return rows.filter(r=>r.title&&!NO.test(r.visible||"")).sort((a,b)=>(YES.test(b.featured||"")?1:0)-(YES.test(a.featured||"")?1:0)).map(r=>[r.title,ck(r.category),iu(r.image||""),r.description||""])}
-function ap(){if(S.wa)WA=String(S.wa).replace(/\D/g,"");$("fl").href=wl("أهلاً فوش برنت");$("ft").innerHTML=esc(S.addr||ADDR)+"<br>"+(S.ig&&/^(https?:\/\/)/.test(S.ig)?`<a href="${esc(S.ig)}" target="_blank" rel="noopener">Instagram</a> `:"")+(S.fb&&/^(https?:\/\/)/.test(S.fb)?`<a href="${esc(S.fb)}" target="_blank" rel="noopener">Facebook</a> `:"")+`<a href="#faq">الأسئلة الشائعة</a>`;const pl=document.querySelector('#nav a[href="#portfolio"]');if(pl)pl.style.display=rw?"":"none"}
+function ap(){if(S.wa)WA=String(S.wa).replace(/\D/g,"");syncFl();$("ft").innerHTML=esc(S.addr||ADDR)+"<br>"+(S.ig&&/^(https?:\/\/)/.test(S.ig)?`<a href="${esc(S.ig)}" target="_blank" rel="noopener">Instagram</a> `:"")+(S.fb&&/^(https?:\/\/)/.test(S.fb)?`<a href="${esc(S.fb)}" target="_blank" rel="noopener">Facebook</a> `:"")+`<a href="#faq">الأسئلة الشائعة</a>`;const pl=document.querySelector('#nav a[href="#portfolio"]');if(pl)pl.style.display=rw?"":"none"}
 /* ===== fast boot: cache + progressive load ===== */
 const CACHE_KEY="fpd",CACHE_TTL=10*60*1000,t0=Date.now();
 function hideLoader(inst){const l=$("ld");if(!l)return;if(inst){l.remove();return}if(l.classList.contains("off"))return;const d=Math.max(0,350-(Date.now()-t0));setTimeout(()=>{l.classList.add("off");setTimeout(()=>l.remove(),600)},d)}
@@ -3181,6 +3201,286 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     try { p.prompt(); } catch (e) {}
   });
 })();
+
+  /* v134 first-visit tour — blur everything except the explained
+     element, one step at a time. Seven tours share the overlay:
+     home (5 steps, flag 'fp-tour-done'), stencil product pages
+     (3 steps: colour, measure, order — flag
+     'fp-tour-stencil-done'), sticker product pages (3 steps: shape
+     fan, measure, order — flag 'fp-tour-sticker-done'), logo
+     product pages (3 steps: logo measure, size+material, order —
+     flag 'fp-tour-logo-done'), the mold measure tool (4 steps:
+     size first, circle, sheet, colour — flag
+     'fp-tour-moldmeasure-done'), the logo measure tool
+     (4 steps: size first, rect, try your logo, order — flag
+     'fp-tour-logomeasure-done') and the Design Studio (6 steps:
+     shape, mold, camera, design, add text, save — flag
+     'fp-tour-studio-done'). Each shows once; finishing or
+     skipping sets its flag. Waits for the page to render and for
+     the notify/install banners to be gone (or 20s), so the tour
+     never covers them. */
+  (function(){
+    var root=document.getElementById('fp-tour');
+    if(!root)return;
+    var HOME_KEY='fp-tour-done', STEN_KEY='fp-tour-stencil-done',
+        STICKER_KEY='fp-tour-sticker-done', LOGO_KEY='fp-tour-logo-done',
+        MOLD_KEY='fp-tour-moldmeasure-done', LM_KEY='fp-tour-logomeasure-done',
+        STUDIO_KEY='fp-tour-studio-done';
+    /* detailed, plain-worded texts (Ahmed 2026-12-11 21:30: the
+       explanations must be detailed and correct so anyone
+       understands them). */
+    var HOME_STEPS=[
+      {sels:['#fanstage','.fan-nav'],txt:'دي المنتجات المميزة — قلّب بينها بالأسهم اللي على الجنب، ودوس على أي منتج عشان تشوف تفاصيله.'},
+      {sel:'#app .grid .p',txt:'دوس على أي منتج عشان تشوف تفاصيله وأشكاله وأسعاره، وتختار اللي يعجبك.'},
+      {sel:'#cartBtn',txt:'المنتجات اللي اخترتها بتتجمع في قائمة الطلب هنا — دوس عليها عشان تراجع طلبك وتبعته.'},
+      {sel:'#app .ds-banner',txt:'من هنا تقدر تصمّم الدومينو بتاعك بنفسك — اختار الشكل، وحط اسم أو تصميم، واحفظه وابعت واتساب.'},
+      {sel:'#fl',txt:'الطلب بيتبعت واتساب على طول — دوس هنا وابعت طلبك، وهنأكد معاك.'}
+    ];
+    var STEN_STEPS=[
+      {sel:'.sten-pick',txt:'اختار اللون اللي تحبه — أسود أو دهبي أو فضي. السعر بيتغير على حسب اللون اللي تختاره.'},
+      {sel:'.measurebtn-fab',txt:'قيس الاستنسل على القالب بتاعك قبل ما تطلب — شوف المقاس على شغلك الحقيقي بالكاميرا.'},
+      {sels:['[data-add]','#owa'],txt:'اطلب من هنا — ضيف للسلة عشان تكمل تسوق، أو ابعت واتساب على طول.'}
+    ];
+    var STICKER_STEPS=[
+      {sel:'#vfanstack .vcard',txt:'دي أشكال الاستيكر — دوس على الشكل اللي تحبه عشان تختاره، والسعر بيتغير على حسب الشكل.'},
+      {sel:'.measurebtn-fab',txt:'قيس الاستيكر على القالب بتاعك قبل ما تطلب — شوف المقاس على شغلك الحقيقي بالكاميرا.'},
+      {sels:['[data-add]','#owa'],txt:'اطلب من هنا — ضيف للسلة عشان تكمل تسوق، أو ابعت واتساب على طول.'}
+    ];
+    var LOGO_STEPS=[
+      {sel:'.measurebtn-fab.logomeasurebtn',txt:'شوف المقاس المناسب للوجو بتاعك — ارفع اللوجو وجرّبه على العبوة قبل ما تطلب.'},
+      {sels:['#os','#om'],txt:'اختار المقاس ونوع الشيت — السعر وعدد الاستيكرات في الشيت بيتغيروا على حسب اختيارك.'},
+      {sels:['[data-add]','#owa'],txt:'اطلب من هنا — ضيف للسلة عشان تكمل تسوق، أو ابعت واتساب على طول.'}
+    ];
+    /* measure-tool tours (Ahmed 2026-12-11 21:06: size adjustment
+       FIRST). They run inside the overlays, which open on demand —
+       the starter watches for the overlay becoming visible.
+       Ahmed 2026-12-11 21:30: the user must adjust the dots to the
+       EDGES — of the mold in the mold preview, of the package in
+       the logo preview. */
+    var MOLD_STEPS=[
+      {sels:['#measure-ui .mrow:nth-child(1)','#measure-ui .mrow:nth-child(2)'],txt:'ظبط مقاس القالب الأول — اختار من المقاسات الجاهزة أو اكتب قطر القالب بالسنتيمتر. الدايرة المنقطة اللي فوق هتكبر وتصغر معاك.'},
+      {sel:'#measure-circle',txt:'الدايرة المنقطة دي هي مقاس القالب — حط القالب بتاعك عليها في الكاميرا، وظبط النقط على أطراف القالب بالظبط عشان المقاس يطلع صح.'},
+      {sel:'#measure-sheet',txt:'اسحب الشيت عشان تشوف باقي الأشكال — الشيت بيتحرك والدايرة ثابتة مكانها.'},
+      {sel:'#measure-dots',txt:'اختار اللون المناسب للريزن بتاعك — أسود أو دهبي أو فضي، والسعر بيتغير على حسب اللون.'}
+    ];
+    var LM_STEPS=[
+      {sels:['.lm-surfaces','.lm-sizerow'],txt:'ظبط المقاسات الأول — اكتب طول وعرض العبوة اللي هتحط عليها الاستيكر، وغيّر مقاس اللوجو بالسلايدر لحد ما يعجبك.'},
+      {sel:'#lm-rect',txt:'المستطيل المنقط ده هو سطح العبوة بتاعتك — ظبط النقط على أطراف العبوة بالظبط، واللوجو اللي في النص هو مقاس الاستيكر اللي اخترته.'},
+      {sel:'#lm-trybtn',txt:'جرّب باللوجو بتاعك — ارفعه وشوف هيطلع قد إيه على العبوة.'},
+      {sel:'#lm-order',txt:'لما يعجبك المقاس اطلب بيه على طول — السعر وعدد الاستيكرات بيتغيروا على حسب اختيارك.'}
+    ];
+    /* Design Studio tour (Ahmed 2026-12-11 21:30, after confirming
+       the two measure tours). Starts on first entry to #studio;
+       readiness is the stage #ds-stage. Step 2 targets #ds-mold
+       (the design surface) rather than the whole #ds-stage, so the
+       hole stays small. */
+    var STUDIO_STEPS=[
+      {sel:'#ds-shapes',txt:'اختار الشكل اللي عايز تصمّمه — دومينو، علبة، استاند، دايرة، مربع، مستطيل أو قلب.'},
+      {sel:'#ds-mold',txt:'ده المسرح بتاعك — دوس عليه عشان تكتب نص، واسحب النص عشان تحركه، وكبّر وصغّر بإصبعين.'},
+      {sels:['#ds-cam','#ds-snap'],txt:'شغّل الكاميرا وخد لقطة لشغلك الحقيقي، عشان تشوف التصميم عليه قبل ما تطلب.'},
+      {sels:['#ds-trybtn','#ds-bgbtn'],txt:'ارفع تصميمك من هنا، ودوس "شيل الخلفية" عشان الخلفية تتشال ويتبقى التصميم بس.'},
+      {sel:'#ds-addtext',txt:'دوس هنا عشان تضيف نص تاني، وغيّر الخط واللون والحجم من اللوحة اللي تحت.'},
+      {sel:'#ds-save',txt:'لما تخلص دوس هنا — التصميم هيتحفظ ويتبعت واتساب على طول، وهتستلم كود التصميم.'}
+    ];
+    var STEPS=null, KEY=null, CTX=null;
+    var shadeT=document.getElementById('fp-tour-t'),
+        shadeB=document.getElementById('fp-tour-b'),
+        shadeL=document.getElementById('fp-tour-l'),
+        shadeR=document.getElementById('fp-tour-r'),
+        ring=document.getElementById('fp-tour-ring'),
+        shield=document.getElementById('fp-tour-shield'),
+        tip=document.getElementById('fp-tour-tip'),
+        txt=document.getElementById('fp-tour-text'),
+        dots=document.getElementById('fp-tour-dots'),
+        nextBtn=document.getElementById('fp-tour-next'),
+        skipBtn=document.getElementById('fp-tour-skip');
+    var cur=0, started=false;
+    function isHome(){var h=location.hash;return h===''||h==='#home';}
+    function bannersGone(){
+      var n=document.getElementById('fp-notify'), b=document.getElementById('fp-install');
+      return (!n||n.hidden)&&(!b||b.hidden);
+    }
+    function loaderGone(){
+      var l=document.getElementById('ld');
+      return !l||l.classList.contains('off');
+    }
+    /* User scrolling is blocked by event prevention on the tour
+       overlay — NOT by body overflow:hidden, which breaks the sticky
+       header (the cart button scrolls away from its step). */
+    function stopScroll(e){e.preventDefault();}
+    function stopKeys(e){
+      var k=e.key;
+      if(k===' '||k==='ArrowUp'||k==='ArrowDown'||k==='PageUp'||k==='PageDown'||k==='Home'||k==='End')e.preventDefault();
+    }
+    function teardown(){
+      root.classList.remove('on');
+      root.removeEventListener('wheel',stopScroll,{passive:false});
+      root.removeEventListener('touchmove',stopScroll,{passive:false});
+      document.removeEventListener('keydown',stopKeys);
+      window.removeEventListener('resize',reposition);
+      started=false;
+    }
+    function finish(){
+      try{localStorage.setItem(KEY,'1');}catch(e){}
+      teardown();
+    }
+    /* navigating away mid-tour (back button) closes it WITHOUT
+       setting the done flag, so it can show again later. */
+    function abort(){if(started)teardown();}
+    function next(){if(cur>=STEPS.length-1){finish();return;}showStep(cur+1);}
+    function elFor(st){
+      if(st.sels){for(var k=0;k<st.sels.length;k++){var e=document.querySelector(st.sels[k]);if(e)return e;}return null;}
+      return document.querySelector(st.sel);
+    }
+    /* union rect of all selectors of a step (step 1: fan stage + its
+       nav buttons, which are siblings — one hole covers both). */
+    function rectFor(st){
+      var list=st.sels?st.sels:[st.sel], x=null, y=null, r=null, b=null;
+      for(var k=0;k<list.length;k++){
+        var e=document.querySelector(list[k]);
+        if(!e)continue;
+        var q=e.getBoundingClientRect();
+        if(x===null){x=q.left;y=q.top;r=q.right;b=q.bottom;}
+        else{x=Math.min(x,q.left);y=Math.min(y,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom);}
+      }
+      if(x===null)return null;
+      return {left:x,top:y,width:r-x,height:b-y};
+    }
+    function reposition(){if(started)place(rectFor(STEPS[cur]));}
+    function place(rc){
+      if(!rc){next();return;}
+      var pad=8, vw=window.innerWidth, vh=window.innerHeight;
+      var x=Math.max(4,rc.left-pad), y=Math.max(4,rc.top-pad);
+      var w=Math.min(vw-8,rc.width+pad*2), h=Math.min(vh-8,rc.height+pad*2);
+      shadeT.style.cssText='left:0;top:0;width:100vw;height:'+y+'px';
+      shadeB.style.cssText='left:0;top:'+(y+h)+'px;width:100vw;height:'+Math.max(0,vh-(y+h))+'px';
+      shadeL.style.cssText='left:0;top:'+y+'px;width:'+x+'px;height:'+h+'px';
+      shadeR.style.cssText='left:'+(x+w)+'px;top:'+y+'px;width:'+Math.max(0,vw-(x+w))+'px;height:'+h+'px';
+      ring.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
+      shield.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px';
+      txt.textContent=STEPS[cur].txt;
+      dots.innerHTML=STEPS.map(function(_,i){return '<i class="'+(i===cur?'on':'')+'"></i>';}).join('');
+      nextBtn.textContent=(cur===STEPS.length-1)?'فهمت ✓':'التالي';
+      tip.style.top='';
+      var th=tip.offsetHeight;
+      if(y+h+12+th<=vh-8){tip.style.top=(y+h+12)+'px';}
+      else{tip.style.top=Math.max(8,y-12-th)+'px';}
+    }
+    function showStep(i){
+      cur=i;
+      var token=cur;
+      var el=elFor(STEPS[i]);
+      if(!el){next();return;}
+      if(!started){
+        started=true;
+        root.classList.add('on');
+        window.addEventListener('resize',reposition);
+        root.addEventListener('wheel',stopScroll,{passive:false});
+        root.addEventListener('touchmove',stopScroll,{passive:false});
+        document.addEventListener('keydown',stopKeys);
+      }
+      place(rectFor(STEPS[i]));
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(function(){if(token!==cur)return;place(rectFor(STEPS[i]));},650);
+      setTimeout(function(){if(token!==cur)return;place(rectFor(STEPS[i]));},1400);
+    }
+    nextBtn.addEventListener('click',next);
+    skipBtn.addEventListener('click',finish);
+    shield.addEventListener('click',next);
+    function flagDone(k){try{return !!localStorage.getItem(k);}catch(e){return true;}}
+    /* whether each measure overlay is currently visible. */
+    function overlayVis(){
+      var mv=document.getElementById('measure'), lv=document.getElementById('logomeasure');
+      return {mold:!!(mv&&!mv.hidden), lm:!!(lv&&!lv.hidden)};
+    }
+    /* A measure tour starts only on a FRESH open of its overlay
+       (visible now, wasn't when the tour last started or the overlay
+       last closed). Without this, pressing back mid-tour would
+       restart it forever: route() does not close the overlay on
+       navigation, so it stays visible after the hashchange abort. */
+    var prevMold=false, prevLm=false;
+    /* which tour (if any) applies to the current state, and is its
+       page rendered? The overlays come FIRST (they sit on top of
+       the page): a freshly opened measure overlay means its tour.
+       Home: product cards exist. Product page: the order form #of
+       exists (a step whose element is missing is skipped, so a tour
+       still shows its other steps). Kind order matters: stencil
+       first, then logo (its name also contains 'ستيكر'), then
+       sticker. */
+    function routeTour(fresh){
+      var v=overlayVis();
+      if(v.mold&&fresh.mold)return {steps:MOLD_STEPS,key:MOLD_KEY,ctx:'measure'};
+      if(v.lm&&fresh.lm)return {steps:LM_STEPS,key:LM_KEY,ctx:'logomeasure'};
+      if(v.mold||v.lm)return null; /* an overlay covers the page — a
+        page tour would spotlight elements hidden behind it; it
+        starts once the overlay closes. */
+      if(location.hash==='#studio'){
+        if(!document.querySelector('#ds-stage'))return null;
+        return {steps:STUDIO_STEPS,key:STUDIO_KEY,ctx:'studio'};
+      }
+      if(isHome()){
+        if(!document.querySelector('#app .grid .p'))return null;
+        return {steps:HOME_STEPS,key:HOME_KEY,ctx:'home'};
+      }
+      var m=location.hash.match(/^#product-(.+)$/);
+      if(m&&typeof items!=='undefined'){
+        var it=null;
+        for(var k=0;k<items.length;k++){if(items[k].id===m[1]){it=items[k];break;}}
+        if(it&&document.querySelector('#of')){
+          if(typeof isStencil==='function'&&isStencil(it)){
+            return {steps:STEN_STEPS,key:STEN_KEY,ctx:'product'};
+          }
+          if(/لوجو/.test(it.n||'')){
+            return {steps:LOGO_STEPS,key:LOGO_KEY,ctx:'product'};
+          }
+          if(typeof isSticker==='function'&&isSticker(it)){
+            return {steps:STICKER_STEPS,key:STICKER_KEY,ctx:'product'};
+          }
+        }
+      }
+      return null;
+    }
+    /* a running tour whose context disappeared: closing a measure
+       overlay mid-tour aborts WITHOUT setting the done flag (page
+       tours abort on hashchange instead). */
+    function ctxGone(){
+      if(!started)return false;
+      if(CTX==='measure'){var e=document.getElementById('measure');return !e||e.hidden;}
+      if(CTX==='logomeasure'){var e=document.getElementById('logomeasure');return !e||e.hidden;}
+      return false;
+    }
+    /* starter: polls for the current state's tour; also re-checks on
+       hashchange (the user may open a product page or a measure tool
+       minutes later). Banners must be gone, or 20s since this tour
+       was first seen (a stuck banner never blocks the tour). Stops
+       entirely once all six tours are done. */
+    var seenRoute='', seenAt=0, timer=null;
+    function maybeStart(){
+      if(started)return;
+      if(flagDone(HOME_KEY)&&flagDone(STEN_KEY)&&flagDone(STICKER_KEY)&&flagDone(LOGO_KEY)&&flagDone(MOLD_KEY)&&flagDone(LM_KEY)&&flagDone(STUDIO_KEY)){if(timer)clearInterval(timer);return;}
+      var v=overlayVis();
+      var fresh={mold:v.mold&&!prevMold, lm:v.lm&&!prevLm};
+      var rt=routeTour(fresh);
+      if(!rt)return;
+      if(flagDone(rt.key))return;
+      if(rt.key!==seenRoute){seenRoute=rt.key;seenAt=Date.now();}
+      if(!loaderGone())return;
+      if(!bannersGone()&&(Date.now()-seenAt<20000))return;
+      STEPS=rt.steps;KEY=rt.key;CTX=rt.ctx;
+      if(rt.ctx==='measure')prevMold=true;
+      if(rt.ctx==='logomeasure')prevLm=true;
+      showStep(0);
+    }
+    function tick(){
+      var v=overlayVis();
+      if(!v.mold)prevMold=false;
+      if(!v.lm)prevLm=false;
+      if(started){if(ctxGone())abort();return;}
+      maybeStart();
+    }
+    timer=setInterval(tick,500);
+    window.addEventListener('hashchange',function(){abort();maybeStart();});
+  })();
 </script>
 </body>
 </html>

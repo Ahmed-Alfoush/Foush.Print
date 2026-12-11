@@ -10,7 +10,7 @@ try {
   importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 } catch (e) { /* OneSignal CDN unreachable — PWA caching still works. */ }
 
-var CACHE_NAME = 'foush-print-v133';
+var CACHE_NAME = 'foush-print-v134';
 var APP_SHELL = [
   './',
   'index.html',
