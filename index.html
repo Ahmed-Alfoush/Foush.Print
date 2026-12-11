@@ -3030,11 +3030,12 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
 
 <script>
 /* v126 PWA — service worker + OneSignal push + install prompt.
-   OneSignal init is INERT while the placeholder App ID is present:
-   no network calls, no console errors, no permission prompts. */
+   A real App ID is set (v130+), so the SDK is injected and init runs.
+   (With the placeholder, init was inert: no network calls, no console
+   errors, no permission prompts.) */
 (function(){
   'use strict';
-  var FP_ONESIGNAL_APP_ID = 'ef623413-6114-4c15-9189-4766644cd80d';
+  var FP_ONESIGNAL_APP_ID = '725b1922-d33b-4147-8cde-55f6ccd90663';
 
   /* --- service worker (scope ./ = /Foush.Print/) --- */
   if ('serviceWorker' in navigator) {
@@ -3045,11 +3046,10 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
     });
   }
 
-  /* --- OneSignal v16 (skipped entirely until a real App ID is set) ---
+  /* --- OneSignal v16 ---
      The page SDK is injected dynamically ONLY here, after the real
-     App ID check: with the placeholder, no OneSignal script tag is
-     ever created and no OneSignal request fires. Init runs only
-     after the SDK script has loaded. */
+     App ID check (a '__...' placeholder value would skip it: no script
+     tag, no request). Init runs only after the SDK script has loaded. */
   if (FP_ONESIGNAL_APP_ID && FP_ONESIGNAL_APP_ID.indexOf('__') !== 0) {
     var osScript = document.createElement('script');
     osScript.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
@@ -3113,12 +3113,15 @@ async function fetchAll(){const[p,w,s,dz,n,v,co]=await Promise.all([ld(C.PRODUCT
       nBanner.hidden=false;
     }
     /* OneSignal init is async (SDK loads, then OneSignalDeferred runs
-       init). Poll briefly so the banner can appear once the SDK is ready. */
+       init). Poll up to 60s so the banner can appear once the SDK is
+       ready. v133: was 10x1s and gave up while the SDK was still loading
+       (v132 live check: purple banner never appeared, OneSignal's own
+       white card showed instead). */
     var nTries=0;
     var nTimer=setInterval(function(){
       nTries++;
       if(typeof window.OneSignal!=='undefined'&&window.OneSignal&&window.OneSignal.Notifications){clearInterval(nTimer);nShow();}
-      else if(nTries>=10){clearInterval(nTimer);}
+      else if(nTries>=60){clearInterval(nTimer);}
     },1000);
   })();
 
