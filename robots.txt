@@ -1,0 +1,8 @@
+# Foush Print
+# ملحوظة: الموقع على مسار فرعي في GitHub Pages، ومحركات البحث بتقرأ robots.txt
+# من جذر الدومين، فالملف ده مش مؤثر طول ما الموقع على الدومين الفرعي الحالي.
+# هيبقى فعّال مع دومين خاص. الاعتماد الحالي على sitemap.xml + Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmed-alfoush.github.io/Foush.Print/sitemap.xml
